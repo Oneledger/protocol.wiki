@@ -5,6 +5,8 @@ OneLedger is a cross-ledger agnostic protocol that enables high-performance scal
 sharded and modified practical Byzantine Fault Tolerant consensus scheme -- which allows for either
 a permissionless or permissioned setting. 
 
+It features:
+
 * Smart Identity Management
 * dApps
 * Master Smart Contracts
