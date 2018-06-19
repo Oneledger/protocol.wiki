@@ -33,6 +33,7 @@ $ echo export PATH=\"\$PATH:\$GOPATH/bin\" >> ~/.bash_profile
 Now set up the environment variables for the Oneledger Protocol:
 
 ```
+$ echo export OLROOT="$GOPATH/src/github.com/Oneledger" >> ~/.bash_profile
 $ echo export OLREPO="$OLROOT/protocol" >> ~/.bash_profile
 $ echo export OLDATA="$GOPATH/test" >> ~/.bash_profile
 $ echo export OLTEST="$OLREPO/node/tests" >> ~/.bash_profile
