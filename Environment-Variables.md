@@ -1,5 +1,3 @@
-# Environment Variables
-
 Make sure these environment variables are set properly to ensure the OneLedger Protocol runs properly on your system.
 
 First check that you have a valid GOPATH set for your current profile:
