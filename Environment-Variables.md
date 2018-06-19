@@ -34,10 +34,10 @@ Now set up the environment variables for the Oneledger Protocol:
 
 ```
 $ echo export OLROOT="$GOPATH/src/github.com/Oneledger" >> ~/.bash_profile
-$ echo export OLREPO="$OLROOT/protocol" >> ~/.bash_profile
+$ echo export OLTEST="$OLROOT/protocol/node/scripts" >> ~/.bash_profile
+$ echo export OLSCRIPT="$OLROOT/protocol/node/scripts" >> ~/.bash_profile
+$ echo export OLSETUP=$OLROOT/protocol/node/setup" >> ~/.bash_profile
 $ echo export OLDATA="$GOPATH/test" >> ~/.bash_profile
-$ echo export OLTEST="$OLREPO/node/tests" >> ~/.bash_profile
-$ echo export OLSCRIPT="$OLREPO/node/scripts" >> ~/.bash_profile
 ```
 
 You can log out and log back in to reflect these changes on your system, **or** you can immediately add these variables by sourcing your startup script.
