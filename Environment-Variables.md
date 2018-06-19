@@ -21,10 +21,10 @@ Set a GOPATH environment variable in your shell startup script. On macOS, this i
 
 For the following examples, we'll assume your shell startup script is in `~/.bash_profile`.
 
-Add the GOPATH environment variables:
+Add the GOPATH environment variables (make sure it matches the directory you created above):
 
 ```
-$ echo export GOPATH=\"\$HOME/gocode\" >> ~/.bash_profile
+$ echo export GOPATH=\"\$HOME/go\" >> ~/.bash_profile
 $ echo export PATH=\"\$PATH:\$GOPATH/bin\" >> ~/.bash_profile
 ```
 
