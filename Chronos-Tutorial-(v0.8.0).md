@@ -20,16 +20,16 @@ $ olclient list
 ### Request Tokens
 Send an email request to <chronos@oneledger.io> to ask for tokens. An automated faucet will be added later
 
-### Send Tokens
-An account or an identity can send tokens to another account or identity on the chain. 
-```
-$ olclient send --party {id|account} --counterparty {id|account} --amount {amount} --fee {fee} --currency
-```
-
 ### Register an Identity
 To see all of the accounts on a given node, and all of the global identities that have been properly registered with the chain. 
 ```
 $ olclient register --identity "GlobalIdentity" --account "LocalAccountName" --node "MyNodeName"
+```
+
+### Send Tokens
+An account or an identity can send tokens to another account or identity on the chain. 
+```
+$ olclient send --party {id|account} --counterparty {id|account} --amount {amount} --fee {fee} --currency
 ```
 
 ### Check the Logs
