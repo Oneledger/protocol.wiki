@@ -67,6 +67,9 @@ You can stop the node at any time with the scripts stopNode, and clean your volu
 ```
 $ stopNode
 ```
+```
+$ cleanNode
+```
 ### Hardening the Node
 The Chronos testnet will be visible to the public. All nodes should take precautions to insure that their nodes are not compromised. As well, DDOS protection is highly recommended. 
 
