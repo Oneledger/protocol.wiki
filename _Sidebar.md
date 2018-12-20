@@ -2,5 +2,6 @@
 
 [Environment Variables](Environment-Variables)
 
-[Chronos Set Up Instructions (v.0.8.0)](Chronos-Set-Up-Instructions-(v.0.8.0))
+### Chronos Testnet
+[Set Up Instructions (v.0.8.0)](Chronos-Set-Up-Instructions-(v.0.8.0))
 
