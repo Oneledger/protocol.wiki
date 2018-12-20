@@ -133,7 +133,7 @@ Telegram (Chronos): https://t.me/joinchat/Iu1vKxPXLqUdhUqtuDTD5w
 
 For any other community issues, please see our general OneLedger sites:
 
- 	Website: https://oneledger.io
+Website: https://oneledger.io
 Telegram (official): https://oneledger.io
 Telegram (announcement): https://t.me/oneledger_official
 Twitter: https://twitter.com/OneLedgerTech
