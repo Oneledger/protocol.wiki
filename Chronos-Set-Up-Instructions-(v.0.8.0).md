@@ -1,5 +1,5 @@
 # OneLedger Chronos Setup Instructions
-Dec 19th, 2018<br/>
+Dec 19th, 2018
 v0.8.0
 
 <br/>
