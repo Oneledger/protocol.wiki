@@ -8,7 +8,7 @@ There are two basic ways of setting up a OneLedger node (olfullnode). The prefer
 
 <br/>
 
-## Docker Setup
+### Docker Setup
 1. Install Docker:<br/>
 <https://docs.docker.com/install/><br/>
 <https://docs.docker.com/install/linux/linux-postinstall/>
@@ -25,6 +25,10 @@ $ cd ~
 ```
 $ mkdir testnet
 ```
+Note: For some setups, the docker container doesn’t have permission to access the mounted volume, as a temporary workaround for this issue, we can open up the permissions on testnet to allow any process on the machine access. In the future we’ll find a more secure means of accomplishing this:
+```
+$ chmod 777 testnet
+```
 ```
 $ cd testnet
 ```
@@ -36,9 +40,9 @@ $ docker run -it -d --name oneledgernode --volume $(pwd):/home/oneledger/.olfull
 ```
 $ docker attach oneledgernode
 ```
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;CTRL-P + CTRL-Q quits the attached container without killing it)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**CTRL-P + CTRL-Q quits the attached container without killing it)**
 
-5. In the container, there is a script to make it easy to copy in the config files and initilaize the node:
+5. In the container, there is a script to make it easy to copy in the config files and initialize the node:
 ```
 $ bootstrapNode
 ```
