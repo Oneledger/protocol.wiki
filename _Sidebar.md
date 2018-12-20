@@ -2,4 +2,4 @@ Sidebar
 
 `Test`
 
-[Home]
+[Home](Home)
