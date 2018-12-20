@@ -1,13 +1,12 @@
 # OneLedger Chronos Setup Instructions
-Dec 19th, 2018
+Dec 19th, 2018<br/>
 v0.8.0
 
-<br/>
-##Summary
+
+## Summary
 This document explains how to download and setup a OneLedger node for the Chronos testnet.
-<br/>
-<br/>
-##Download and Installation Instructions
+
+## Download and Installation Instructions
 There are two basic ways of setting up a OneLedger node (olfullnode). The preferred method is to set up with a docker container (available for v0.8.0+). An alternative method is set up the code direct from the github source code repo, which is discussed at the end. 
 
 ###Docker Setup
