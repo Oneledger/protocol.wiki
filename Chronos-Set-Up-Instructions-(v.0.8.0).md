@@ -1,8 +1,7 @@
-<center>
 #OneLedger Chronos Setup Instructions
 Dec 19th, 2018<br/>
 v0.8.0
-</center>
+
 <br/>
 ##Summary
 This document explains how to download and setup a OneLedger node for the Chronos testnet.
