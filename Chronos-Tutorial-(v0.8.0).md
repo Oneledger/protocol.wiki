@@ -65,12 +65,12 @@ $ olclient swap --party “PartyName” --counterparty “CounterPartyName” --
 ### Contact Information
 Please feel free to contact us with any suggestions, comments, bugs, issues or questions. For Chronos specific issues please use to following mediums:
 
-Chronos Email: chronos@oneledger.io
+Chronos Email: chronos@oneledger.io<br/>
 Telegram (Chronos): https://t.me/joinchat/Iu1vKxPXLqUdhUqtuDTD5w
 
 For any other community issues, please see our general OneLedger mediums:
 
-Website: https://oneledger.io
+Website: https://oneledger.io<br/>
 Telegram (official): https://oneledger.io
 Telegram (announcement): https://t.me/oneledger_official
 Twitter: https://twitter.com/OneLedgerTech
