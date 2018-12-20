@@ -71,14 +71,14 @@ Telegram (Chronos): https://t.me/joinchat/Iu1vKxPXLqUdhUqtuDTD5w
 For any other community issues, please see our general OneLedger mediums:
 
 Website: https://oneledger.io<br/>
-Telegram (official): https://oneledger.io
-Telegram (announcement): https://t.me/oneledger_official
-Twitter: https://twitter.com/OneLedgerTech
-Github: https://github.com/Oneledger/
-Medium: https://medium.com/@OneLedger
-Linkedin: https://www.linkedin.com/company/oneledger-innovative-tech-inc/
-Youtube: https://www.youtube.com/channel/UCqazyMCaD7lH-IBZrb33WPg
-Reddit: https://www.reddit.com/r/Oneledger
+Telegram (official): https://oneledger.io<br/>
+Telegram (announcement): https://t.me/oneledger_official<br/>
+Twitter: https://twitter.com/OneLedgerTech<br/>
+Github: https://github.com/Oneledger/<br/>
+Medium: https://medium.com/@OneLedger<br/>
+Linkedin: https://www.linkedin.com/company/oneledger-innovative-tech-inc/<br/>
+Youtube: https://www.youtube.com/channel/UCqazyMCaD7lH-IBZrb33WPg<br/>
+Reddit: https://www.reddit.com/r/Oneledger<br/>
 Facebook: https://www.facebook.com/OneLedgerTech/
 
 
