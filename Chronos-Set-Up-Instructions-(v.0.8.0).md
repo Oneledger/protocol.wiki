@@ -15,6 +15,7 @@ There are two basic ways of setting up a OneLedger node (olfullnode). The prefer
 ```
 $ docker pull oneledger/chronos
 ```
+
 3. Make a directory for the node to store it’s files<br/>
 ```
 $ cd ~
@@ -63,7 +64,9 @@ $ more consensus.log
 ### Stopping/Cleaning the Node
 
 You can stop the node at any time with the scripts stopNode, and clean your volume with cleanNode (if we have to do a reset)
-
+```
+$ stopNode
+```
 ### Hardening the Node
 The Chronos testnet will be visible to the public. All nodes should take precautions to insure that their nodes are not compromised. As well, DDOS protection is highly recommended. 
 
