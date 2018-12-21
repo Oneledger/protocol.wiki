@@ -35,7 +35,7 @@ OneLedger will issue test OLT tokens to the validator on request.
 
 These issued tokens will be available online and will be large enough to cover:
 
-*Staking costs
+* Staking costs
 * Fees for unlimited transactions
 * Slashing for PoS is disabled
 
@@ -46,7 +46,7 @@ The testnet installation is designed for simple installation and low maintenance
 * OneLedger will provide documentation and installation assistance.
 * OneLedger will reply to emails and Telegram inquiries within a reasonable timeframe.
 * OneLedger will provide access to the software via the Internet.
-* Enterprise Installation (available in v1.2.0)
+* Enterprise Installation (available in v1.2.0).
 
 Many internal Enterprise setups require that a lightweight component is installed in the demilitarized zone (DMZ) to provide consistent access to systems using the SDK in production. This is an optional setup to support central systems access to the gateway.
 
