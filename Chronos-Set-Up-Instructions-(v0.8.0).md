@@ -13,12 +13,12 @@ There are two basic ways of setting up a OneLedger node (olfullnode). The prefer
 <https://docs.docker.com/install/><br/>
 <https://docs.docker.com/install/linux/linux-postinstall/>
 
-2. Download the OneLedger docker container from DocketHub 
+2. Download the OneLedger docker container from DocketHub: 
 ```
 $ docker pull oneledger/chronos
 ```
 
-3. Make a directory for the node to store it’s files<br/>
+3. Make a directory for the node to store it’s files:<br/>
 ```
 $ cd ~
 ```
@@ -47,31 +47,31 @@ $ docker attach oneledgernode
 $ bootstrapNode
 ```
 
-6. In the container, there is also a script to start both the olvm and fullnode<br/>
+6. In the container, there is also a script to start both the olvm and fullnode:<br/>
 ```
 $ startNode
 ```
-7. All of the data and the log files are store under the container’s home directory in the .olfullnode config directory<br/>
+7. All of the data and the log files are store under the container’s home directory in the .olfullnode config directory:<br/>
 ```
 $ cd ~/.olfullnode
 ```
 ```
 $ ls
 ```
-8. The two primary log files to check the health of the system are olfullnode.log that lists the olfullnode output as the node handled transactions and committed blocks, and consensus.log which lists out the consensus process as the node interacts with the rest of the chain, 
+8. The two primary log files to check the health of the system are olfullnode.log that lists the olfullnode output as the node handled transactions and committed blocks, and consensus.log which lists out the consensus process as the node interacts with the rest of the chain: 
 ```
 $ more olfullnode.log
 ```
 ```
 $ more consensus.log
 ```
-9. For getting tokens, Account and Identity creation, as well as listing the node data, working with contracts and issues swaps, please see the OneLedger Chronos Tutorial.
+9. For getting tokens, Account and Identity creation, as well as listing the node data, working with contracts and issues swaps, please see the OneLedger Chronos Tutorial:
 
 <br/>
 
 ### Stopping/Cleaning the Node
 
-You can stop the node at any time with the scripts stopNode, and clean your volume with cleanNode (if we have to do a reset)
+You can stop the node at any time with the scripts stopNode, and clean your volume with cleanNode (if we have to do a reset):
 ```
 $ stopNode
 ```
