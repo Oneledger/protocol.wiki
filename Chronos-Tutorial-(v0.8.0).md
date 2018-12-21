@@ -1,5 +1,5 @@
 ## Summary
-This document includes a tutorial on how to interact with the OneLedger Chronos testnet.
+This page includes a tutorial on how to interact with the OneLedger Chronos testnet.
 <br/><br/>
 
 ## Main Instructions
