@@ -2,7 +2,7 @@
 This page includes a tutorial on how to interact with the OneLedger Chronos testnet.
 <br/><br/>
 
-[Contact Information](Contact-Information)
+
 
 ## Main Instructions
 OneLedger is a full blockchain that supports cross-chain functionality and smart contracts. For instructions on how to set up, start and stop a node please see our OneLedger Chronos Setup Instructions.
@@ -64,5 +64,5 @@ Issue a swap between two parties and two chains. For this to work, both parties 
 $ olclient swap --party “PartyName” --counterparty “CounterPartyName” --nonce 28 --amount 10.0 --currency “BTC” --exchange 30.2 --excurrency “ETH” --fee “0.1”
 ```
 
-
+[Contact Information](Contact-Information)
 
