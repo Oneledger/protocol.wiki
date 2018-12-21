@@ -64,5 +64,4 @@ Issue a swap between two parties and two chains. For this to work, both parties 
 $ olclient swap --party “PartyName” --counterparty “CounterPartyName” --nonce 28 --amount 10.0 --currency “BTC” --exchange 30.2 --excurrency “ETH” --fee “0.1”
 ```
 
-[Contact Information](Contact-Information)
 
