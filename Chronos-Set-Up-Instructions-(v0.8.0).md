@@ -63,8 +63,6 @@ $ more consensus.log
 ```
 9. For getting tokens, Account and Identity creation, as well as listing the node data, working with contracts and issues swaps, please see the OneLedger Chronos Tutorial:
 
-<br/>
-
 ### Stopping/Cleaning the Node
 
 You can stop the node at any time with the scripts stopNode, and clean your volume with cleanNode (if we have to do a reset):
