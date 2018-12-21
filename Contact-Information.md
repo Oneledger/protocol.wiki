@@ -1,4 +1,3 @@
-## Contact Information
 Please feel free to contact us with any suggestions, comments, bugs, issues or questions. For Chronos specific issues please use to following mediums:
 
 Chronos Email: <chronos@oneledger.io><br/>
