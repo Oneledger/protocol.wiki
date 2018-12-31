@@ -31,7 +31,7 @@ $ olclient register --identity "GlobalIdentity" --account "LocalAccountName" --n
 ### Send Tokens
 An account or an identity can send tokens to another account or identity on the chain. For the party it can be account name, identity name or account key (in hex). For the counterparty it can be a global identity or the account key (in hex). The request must be sent to a node that has access to the local account for signing.
 ```
-$ olclient send --party {id|account} --counterparty {id|account} --amount {amount} --fee {fee} --currency
+$ olclient send --party {id|account} --counterparty {id|account} --amount {amount} --fee {fee} --currency --fee 0.1
 ```
 
 ### Check the Logs
@@ -55,13 +55,13 @@ $ olclient install --owner “OwnerName” --name “ScriptName” --version “
 ### Execute a Script
 To execute a smart contract on the blockchain.
 ```
-$ olclient execute --owner “OwnerName” --name “Test” --version “v0.0.1” --fee “0.1”
+$ olclient execute --owner “OwnerName” --name “Test” --version “v0.0.1” --fee 0.1 --gas 100
 ```
 
 ### Perform a Swap
 Issue a swap between two parties and two chains. For this to work, both parties need to have both respective chain nodes setup. Both parties have to issue the same swap, with the same parameters so that the chain will match them and start the processing.
 ```
-$ olclient swap --party “PartyName” --counterparty “CounterPartyName” --nonce 28 --amount 10.0 --currency “BTC” --exchange 30.2 --excurrency “ETH” --fee “0.1”
+$ olclient swap --party “PartyName” --counterparty “CounterPartyName” --nonce 28 --amount 10.0 --currency “BTC” --exchange 30.2 --excurrency “ETH” --fee 0.1 --gas 100
 ```
 
 
