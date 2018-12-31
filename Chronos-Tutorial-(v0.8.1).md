@@ -25,7 +25,7 @@ Send an email request to <chronos@oneledger.io> to ask for tokens. An automated 
 ### Register an Identity
 Register an identity globally on the chain. These identities should like to an account, so that any transactions against them can be processed properly. 
 ```
-$ olclient register --identity "GlobalIdentity" --account "LocalAccountName" --node "MyNodeName"
+$ olclient register --identity "GlobalIdentity" --account "LocalAccountName" --node "MyNodeName" --fee 0.1
 ```
 
 ### Send Tokens
