@@ -1,5 +1,5 @@
 ## Summary
-This document outlines the requirements and expectations for the hosting of OneLedger validator full nodes that can access the OneLedger v0.8.0 Chronos release.
+This document outlines the requirements and expectations for the hosting of OneLedger validator full nodes that can access the OneLedger v0.8.1 Chronos release.
 
 This document includes instructions for the base setup, integrating the testnet back to larger enterprise environments, and a full explanation for the staking and fees as they relate to this environment.
 
