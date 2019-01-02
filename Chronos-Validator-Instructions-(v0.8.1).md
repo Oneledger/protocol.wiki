@@ -29,15 +29,15 @@ $ olclient register --identity {NewIdentity} --account {ExistingLocalAccount} --
 
 1. Issue an apply validator command. The node will become a validator in the next round. 
 ```
-$ olclient apply_validator --account {Account}
+$ olclient applyvalidator --id {Identity} --amount {1}
 ```
 
 ## Deactivation
 
-If, for any reason, the fullnode is expected to be done for a long period of time, we request that validators remove themselves out of the validator set before shutting down.
+If, for any reason, the fullnode is expected to be down for a long period of time, we request that validators remove themselves out of the validator set before shutting down.
 
 1. Issue an apply validator command. The node will become a validator in the next round. 
 ```
-$ olclient apply_validator --purge --account {Account}
+$ olclient applyvalidator --purge --id {Identity}
 ```
 
