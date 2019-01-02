@@ -1,7 +1,7 @@
 ## Summary
 This document explains how to become a validator for the Chronos testnet.
 
-Please NOTE that being a validator, means having to ensure the node is running 24/7 as well as responding to any testnet issues in a timely manner. Anyone can apply for this role by sending email to chronos@oneledger.io, but we reserve the right to only let nodes with reasonable operational environments become validators.
+NOTE that being a validator, means having to ensure the node is running 24/7 as well as responding to any testnet issues in a timely manner. Anyone can apply for this role by sending email to chronos@oneledger.io, but we reserve the right to only let nodes with reasonable operational environments become validators.
 
 Validators will earn a portion of the test OLT tokens as fees are processed by Chronos. 
 
