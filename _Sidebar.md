@@ -9,4 +9,6 @@
 
 [Tutorial](Chronos-Tutorial-(v0.8.1))
 
+[Validator Instructions](Chronos-Validator-Instructions-(v0.8.1))
+
 [Contact Information](Contact-Information)
