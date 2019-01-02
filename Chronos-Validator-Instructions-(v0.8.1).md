@@ -36,8 +36,8 @@ $ olclient applyvalidator --id {Identity} --amount {1}
 
 If, for any reason, the fullnode is expected to be down for a long period of time, we request that validators remove themselves out of the validator set before shutting down.
 
-1. Issue an apply validator command. The node will become a validator in the next round. 
+1. Issue an apply validator command with the purge flag set to true. The node will be removed as a validator in the next round. 
 ```
-$ olclient applyvalidator --purge --id {Identity}
+$ olclient applyvalidator --id {Identity} --purge true
 ```
 
