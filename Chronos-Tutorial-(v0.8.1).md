@@ -31,7 +31,7 @@ $ olclient register --identity "GlobalIdentity" --account "LocalAccountName" --n
 ### Send Tokens
 An account or an identity can send tokens to another account or identity on the chain. For the party it can be account name, identity name or account key (in hex). For the counterparty it can be a global identity or the account key (in hex). The request must be sent to a node that has access to the local account for signing.
 ```
-$ olclient send --party {id|account} --counterparty {id|account} --amount {amount} --fee {fee} --currency OLT
+$ olclient send --party {id|account} --counterparty {id|account} --amount {amount} --currency OLT --fee 0.1
 ```
 
 ### Check the Logs
