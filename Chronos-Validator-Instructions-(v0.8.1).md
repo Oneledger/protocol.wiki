@@ -1,0 +1,43 @@
+## Summary
+This document explains how to become a validator for the Chronos testnet.
+
+Please NOTE that being a validator, means having to ensure the node is running 24/7 as well as responding to any testnet issues in a timely manner. Anyone can apply for this role by sending email to chronos@oneledger.io, but we reserve the right to only let nodes with reasonable operational environments become validators.
+
+Validators will earn a portion of the test OLT tokens as fees are processed by Chronos. 
+
+## Installation
+
+Validators should follow the fullnode installation instructions located at: 
+
+## Application
+
+Validators should send email to chronos@oneledger.io with:
+* Node and account information
+* Information about who they are, why they want to be a validator and what their current operations environment is. 
+
+If their application is accepted, they will receive a VT token through the Chronos chain.
+
+## Identity
+
+Validators need to have an identity on the chain:
+
+```
+$ olclient register --identity {NewIdentity} --account {ExistingLocalAccount} --fee 0.1
+```
+
+## Activation
+
+1. Issue an apply validator command. The node will become a validator in the next round. 
+```
+$ olclient apply_validator --account {Account}
+```
+
+## Deactivation
+
+If, for any reason, the fullnode is expected to be done for a long period of time, we request that validators remove themselves out of the validator set before shutting down.
+
+1. Issue an apply validator command. The node will become a validator in the next round. 
+```
+$ olclient apply_validator --purge --account {Account}
+```
+
