@@ -8,6 +8,7 @@ Validators will earn a portion of the test OLT tokens as fees are processed by C
 ## Installation
 
 Validators should follow the fullnode installation instructions located at: 
+[Set Up Instructions](Chronos-Set-Up-Instructions-(v0.8.1))
 
 ## Application
 
