@@ -13,64 +13,49 @@ There are two basic ways of setting up a OneLedger node (olfullnode). The prefer
 ```
 $ docker pull oneledger/chronos
 ```
-
-3. Make a directory for the node to store it’s files:<br/>
+3. Start the container:
 ```
-$ cd ~
+$ docker run -it -d --name fullnode oneledger/chronos:latest /bin/bash
 ```
+By starting the container, the fullnode will also start automatically, no additional set up required. To interact with fullnode 
 ```
-$ mkdir testnet
+$ docker exec -it fullnode /bin/bash
 ```
-Note: For some setups, the docker container doesn’t have permission to access the mounted volume, as a temporary workaround for this issue, we can open up the permissions on testnet to allow any process on the machine access. In the future we’ll find a more secure means of accomplishing this:
+4. All of the data and the log files are store under the directory stored in OLDATA environment variable: <br/>
 ```
-$ chmod 777 testnet
+$ cd $OLDATA
 ```
+5. In the container, there are scripts to make it easy to stop and start the node if its required to restart the fullnode without a hard reset(erase the block data):
 ```
-$ cd testnet
-```
-
-4. Start the container using a local testnet directory (can be ~/testnet), specify an open port (26611, but it can be changed) and attach to its console:
-```
-$ docker run -it -d --name oneledgernode --volume $(pwd):/home/oneledger/.olfullnode -p 26611:26611 oneledger/chronos
+$ startNode 
 ```
 ```
-$ docker attach oneledgernode
+$ stopNode
 ```
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;**CTRL-P + CTRL-Q quits the attached container without killing it)**
-
-5. In the container, there is a script to make it easy to copy in the config files and initialize the node:
-```
-$ bootstrapNode
-```
-
-6. In the container, there is also a script to start both the olvm and fullnode:<br/>
-```
-$ startNode
-```
-7. All of the data and the log files are store under the container’s home directory in the .olfullnode config directory:<br/>
-```
-$ cd ~/.olfullnode
-```
-```
-$ ls
-```
-8. The two primary log files to check the health of the system are olfullnode.log that lists the olfullnode output as the node handled transactions and committed blocks, and consensus.log which lists out the consensus process as the node interacts with the rest of the chain: 
+6. The two primary log files to check the health of the system are olfullnode.log that lists the olfullnode output as the node handled transactions and committed blocks, and consensus.log which lists out the consensus process as the node interacts with the rest of the chain: 
 ```
 $ more olfullnode.log
 ```
 ```
 $ more consensus.log
 ```
-9. For getting tokens, Account and Identity creation, as well as listing the node data, working with contracts and issues swaps, please see the OneLedger Chronos Tutorial:
+7. For getting tokens, Account and Identity creation, as well as listing the node data, working with contracts and issues swaps, please see the OneLedger Chronos Tutorial:
 
-### Stopping/Cleaning the Node
+### Stopping/Cleaning the Node (Hard Reset)
 
-You can stop the node at any time with the scripts stopNode, and clean your volume with cleanNode (if we have to do a reset):
+To do a hard reset, we can just stop the container
 ```
-$ stopNode
+$ docker stop fullnode 
 ```
+then do a quick clear on the stopped containers and delete its volumes assigned by docker engine by default upon running the container    
 ```
-$ cleanNode
+$ docker system prune --volumes
+```
+Note/Warning: the command above will delete all the stopped containers. dangling images and volumes not used by at least one container. Therefore, if we want to be more cautious with deleting the stopped container, we need to delete the container and its volume individually, however, this is not necessary in most cases. 
+ 
+Lastly, start a new container 
+```
+$ docker run -it -d --name fullnode oneledger/chronos:latest /bin/bash
 ```
 ### Hardening the Node
 The Chronos testnet will be visible to the public. All nodes should take precautions to insure that their nodes are not compromised. As well, DDOS protection is highly recommended. 
