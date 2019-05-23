@@ -27,6 +27,11 @@ Add the GOPATH environment variables (make sure it matches the directory you cre
 $ echo export GOPATH=\"\$HOME/go\" >> ~/.bash_profile
 $ echo export PATH=\"\$PATH:\$GOPATH/bin\" >> ~/.bash_profile
 ```
+#### By default, go will be installed into the directory below:
+```
+/usr/local/go
+```
+#### make sure that not using this directory as the $GOPATH as it will cause permission denial issue when you start running make commands.
 
 ## Setting up Oneledger Protocol environment variables
 
