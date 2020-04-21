@@ -11,5 +11,6 @@
 
 [Validator Instructions](Kainos-Validator-Instructions-v0.14.0)
 
-[RPC] (Kainos-RPC-v0.14.0)
+[RPC](Kainos-RPC-v0.14.0)
+
 [Contact Information](Contact-Information)
