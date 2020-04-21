@@ -48,7 +48,8 @@ and then put these binary to under any place of your executable $PATH
 
 2. Initialize the node 
 ```
-cd $OLDATA # replace $OLDATA to any place that you want to run the node.
+export OLDATA="any place that you want to run the node"
+cd $OLDATA 
 wget github.com/Oneledger/kainos-genesis/blob/master/v0.14.0/genesis.json
 wget github.com/Oneledger/kainos-genesis/blob/master/v0.14.0/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
