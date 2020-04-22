@@ -4,30 +4,35 @@ This document explains how to download and setup a OneLedger node for the Kainos
 ## Download and Installation Instructions
 There are 3 ways to setup OneLedger node: 
 
-1. [Build Source Code](https://github.com/Oneledger/protocol/wiki/Kainos-Set-Up-Instructions-v0.14.0#build-source-code)
-2. [Download Released Binary](https://github.com/Oneledger/protocol/wiki/Kainos-Set-Up-Instructions-v0.14.0#build-source-code)
-3. [Docker Image](https://github.com/Oneledger/protocol/wiki/Kainos-Set-Up-Instructions-v0.14.0#docker-image)
+1. [Build Source Code](#build-source-code)
+2. [Download Released Binary](#build-source-code)
+3. [Docker Image](#docker-image)
 
 ### Build source code
 This document is draft based on Ubuntu 18.04,
 1. Install golang v0.13+ following [instruction](https://golang.org/doc/install)
-2. Clone OneLedger protocol repo 
+2. Install libraries
+```
+sudo apt-get install libleveldb-dev libsnappy-dev
+```
+3. Clone OneLedger protocol repo 
+
 ```
 git clone "https://github.com/Oneledger/protocol.git"
 ```
-3. build the binary 
+4. build the binary 
 ```
 cd protocol
 export GO111MODULE=on && make update && make install_c
 ```
-4. Initialize the node 
+5. Initialize the node 
 ```
 cd $OLDATA # replace $OLDATA to any place that you want to run the node.
 wget github.com/Oneledger/kainos-genesis/blob/master/v0.14.0/genesis.json
 wget github.com/Oneledger/kainos-genesis/blob/master/v0.14.0/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
-5. Run the nodes
+6. Run the nodes
 ```
 olfullnode node --root ./ 
 # if you configured OLDATA="the folder where the node should be running at"
