@@ -1,7 +1,9 @@
-# Services
+# JSONRPC Backend
 
-tx
-query
-owner
-node
-eth
+## Services
+* `broadcast`
+* `tx`
+* `query`
+* `owner`
+* `node`
+* `eth`
