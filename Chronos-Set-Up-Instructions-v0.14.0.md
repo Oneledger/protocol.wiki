@@ -1,5 +1,5 @@
 ## Summary
-This document explains how to download and setup a OneLedger node for the Kainos Mainnet.
+This document explains how to download and setup a OneLedger node for the Chronos Testnet.
 
 ## Download and Installation Instructions
 There are 3 ways to setup OneLedger node: 
@@ -35,8 +35,11 @@ olfullnode init --genesis genesis.json --node_name "your preferred name" --root 
 6. Run the nodes
 ```
 olfullnode node --root ./ 
+```
+or 
+```
 # if you configured OLDATA="the folder where the node should be running at"
-wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/blob/master/v0.14.0/start.sh
+wget github.com/Oneledger/chronos-genesis/blob/master/v0.14.0/start.sh
 ./start.sh
 
 ```
@@ -73,8 +76,8 @@ should get
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
-wget github.com/Oneledger/kainos-genesis/blob/master/v0.14.0/genesis.json
-wget github.com/Oneledger/kainos-genesis/blob/master/v0.14.0/config.toml
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/blob/master/v0.14.0/genesis.json
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/blob/master/v0.14.0/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 
@@ -85,7 +88,7 @@ olfullnode node --root ./
 or 
 ```
 # if you configured OLDATA="the folder where the node should be running at"
-wget github.com/Oneledger/kainos-genesis/blob/master/v0.14.0/start.sh
+wget github.com/Oneledger/chronos-genesis/blob/master/v0.14.0/start.sh
 ./start.sh
 
 ```
