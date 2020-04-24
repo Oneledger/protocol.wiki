@@ -51,7 +51,14 @@ wget https://github.com/Oneledger/protocol/releases/download/v0.14.0/olfullnode
 ```
 and then put these binary to under any place of your executable $PATH
 
-2. Initialize the node 
+2. Verify the binary md5 
+```
+md5sum olfullnode # should get "1e4b1f9b9de52e240fbcb8ebda5dee54  olfullnode"
+# and 
+md5sum olclient # should get "1450d4564a53b054afdd1f1ef1fe52b1  olclient"
+```
+
+3. Initialize the node 
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
@@ -59,7 +66,8 @@ wget github.com/Oneledger/kainos-genesis/blob/master/v0.14.0/genesis.json
 wget github.com/Oneledger/kainos-genesis/blob/master/v0.14.0/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
-5. Run the nodes
+
+4. Run the nodes
 ```
 olfullnode node --root ./ 
 ```
