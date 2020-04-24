@@ -73,8 +73,8 @@ should get
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/blob/master/v0.14.0/genesis.json
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/blob/master/v0.14.0/config.toml
+wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/blob/master/v0.14.0/genesis.json
+wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/blob/master/v0.14.0/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 
