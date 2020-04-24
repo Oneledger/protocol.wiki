@@ -87,3 +87,15 @@
     * Signs a raw transaction provided in the request and returns the signature and public key of the account used to sign.
   * `owner.NewAccount`
     * Creates new account by generating a new key pair and setting the name provided in the request. 
+
+### Node [`node`]
+  * **Public** service for querying public information about the current node
+
+**Methods:**
+  * `node.NodeName`
+    * Returns the name of the current node. 
+  * `node.Address`
+    * Returns the address of the current node.
+  * `node.ID`
+    * Returns the ID of the current node.
+    * This will be retrieved internally using the tendermint node key. 
