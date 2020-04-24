@@ -66,3 +66,24 @@
       * Creates a transaction that can send funds from an address to a particular domain.
     * `tx.ONS_CreateRawDeleteSub`
       * Creates a transaction to delete a subdomain. 
+
+### Owner [`owner`]
+  * **Private** service to maintain accounts on the current node.
+  * Provides service to sign transactions using specific accounts. 
+
+**Methods:**
+  * `owner.AddAccount`
+    * Adds an account to the node wallet.
+  * `owner.GenerateNewAccount`
+    * Generates new account on the node wallet given a name. 
+    * An address will be generated internally.
+  * `owner.DeleteAccount`
+    * Deletes an account from the node wallet.
+  * `owner.ListAccounts`
+    * Lists all accounts currently on the node wallet.
+  * `owner.ListAccountAddresses`
+    * Lists the addresses of each account currently on the node wallet.
+  * `owner.SignWithAddress`
+    * Signs a raw transaction provided in the request and returns the signature and public key of the account used to sign.
+  * `owner.NewAccount`
+    * Creates new account by generating a new key pair and setting the name provided in the request. 
