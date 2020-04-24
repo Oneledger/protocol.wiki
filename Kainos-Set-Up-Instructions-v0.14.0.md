@@ -48,6 +48,8 @@ ps: make sure $GOPATH/bin is in your executable $PATH
 ```
 wget https://github.com/Oneledger/protocol/releases/download/v0.14.0/olclient
 wget https://github.com/Oneledger/protocol/releases/download/v0.14.0/olfullnode
+chmod +x olclient
+chmod +x olfullnode
 ```
 and then put these binary to under any place of your executable $PATH
 
