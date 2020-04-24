@@ -66,7 +66,7 @@
     * `tx.CreateRawSend`
       * Creates a transaction that will allow the user to send funds from one address to another.
 <pre><code>
-           //Request
+           //Parameter List
            {     
 	       "from":[From Address]
 	       "to":[To Address]
@@ -75,7 +75,10 @@
 	       "gas":[Gas Limit]
            }
            //Response
-           
+           {
+               "rawTx":[Raw Send Transaction (Base64 encoded)]
+           }
+           //Example
 </code></pre>
 
   * Staking 
