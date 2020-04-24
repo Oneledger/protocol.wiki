@@ -41,4 +41,28 @@
       * Creates a transaction that will allow the user to send funds from one address to another.
   * Staking 
     * `tx.ApplyValidator`
-      *
+      * Creates a transaction allowing the user's node to apply to become a validator. 
+      * User needs to provide a staking address and an amount to contribute. 
+    * `tx.WithdrawReward`
+      * Creates a transaction to withdraw any of the block rewards accumulated by a given validator. 
+      * User needs to provide an address for the rewards to be sent to. 
+    * `tx.PurgeValidator`
+      * Creates a transaction to purge a validator from the network.
+      * This transaction can only be sent by an administrator.
+  * ONS (Oneledger Name Service)
+    * `tx.ONS_CreateRawCreate`
+      * Creates a transaction that creates a new domain given a beneficiary address.
+    * `tx.ONS_CreateRawUpdate`
+      * Creates a transaction to update the domain specified.
+    * `tx.ONS_CreateRawRenew`
+      * Creates a transaction to renew a domain by a certain number of blocks. 
+      * The number of blocks are determined by the amount of OLT contributed in the request.
+    * `tx.ONS_CreateRawSale`
+      * Creates a transaction that changes the status of a domain to be "on sale". 
+      * Once the domain is put "on sale", other users will be allowed to purchase the domain.
+    * `tx.ONS_CreateRawBuy`
+      * Creates a transaction that attempts to purchase the domain given in the request.
+    * `tx.ONS_CreateRawSend`
+      * Creates a transaction that can send funds from an address to a particular domain.
+    * `tx.ONS_CreateRawDeleteSub`
+      * Creates a transaction to delete a subdomain. 
