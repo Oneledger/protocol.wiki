@@ -57,22 +57,22 @@ md5sum olfullnode
 ```
 should get
 ```
- 1e4b1f9b9de52e240fbcb8ebda5dee54  olfullnode
+ 836def56a53e6b80e92e3d311e859c68  olfullnode
 ```
 ```
 md5sum olclient 
 ```
 should get 
 ```
-1450d4564a53b054afdd1f1ef1fe52b1  olclient
+ 1450d4564a53b054afdd1f1ef1fe52b1  olclient
 ```
 
 3. Initialize the node 
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
-wget github.com/Oneledger/kainos-genesis/blob/master/v0.14.0/genesis.json
-wget github.com/Oneledger/kainos-genesis/blob/master/v0.14.0/config.toml
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/blob/master/v0.14.0/genesis.json
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/blob/master/v0.14.0/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 
