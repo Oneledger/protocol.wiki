@@ -32,3 +32,13 @@
     * Waits until the transaction to be committed is committed to the block. Does not guarantee a return if the transaction fails
 
 ### Transaction [`tx`]
+  * **Public** service for building and retrieving raw transactions which a user can sign locally on their end.
+  * Each method returns a `rawTx` that can be signed by the user.
+
+**Methods:**
+  * Send
+    * `tx.CreateRawSend`
+      * Creates a transaction that will allow the user to send funds from one address to another.
+  * Staking 
+    * `tx.ApplyValidator`
+      *
