@@ -17,6 +17,23 @@
 * `node`
 * `eth`
 
+<pre><code>
+    //Request 
+    {
+        "method": [Service Method],
+        "params": [Parameter List ...],
+        "id": [Caller ID],
+        "jsonrpc": "2.0"
+    }
+    
+    //Response
+    {
+        "jsonrpc":"2.0", 
+        "id": [Caller ID], 
+        "result": [Method Response]
+    }
+</code></pre>
+
 ### Broadcast [`broadcast`]
 * Used for broadcasting transactions to other nodes in the network 
 
@@ -48,6 +65,19 @@
   * Send
     * `tx.CreateRawSend`
       * Creates a transaction that will allow the user to send funds from one address to another.
+<pre><code>
+           //Request
+           {     
+	       "from":[From Address]
+	       "to":[To Address]
+	       "amount":[Amount]
+	       "gasPrice":[Gas Price]
+	       "gas":[Gas Limit]
+           }
+           //Response
+           
+</code></pre>
+
   * Staking 
     * `tx.ApplyValidator`
       * Creates a transaction allowing the user's node to apply to become a validator. 
