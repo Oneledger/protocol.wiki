@@ -53,9 +53,18 @@ and then put these binary to under any place of your executable $PATH
 
 2. Verify the binary md5 
 ```
-md5sum olfullnode # should get "1e4b1f9b9de52e240fbcb8ebda5dee54  olfullnode"
-# and 
-md5sum olclient # should get "1450d4564a53b054afdd1f1ef1fe52b1  olclient"
+md5sum olfullnode 
+```
+should get
+```
+ 1e4b1f9b9de52e240fbcb8ebda5dee54  olfullnode
+```
+```
+md5sum olclient 
+```
+should get 
+```
+1450d4564a53b054afdd1f1ef1fe52b1  olclient
 ```
 
 3. Initialize the node 
