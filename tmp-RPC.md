@@ -55,7 +55,7 @@
    * List Currencies 
     * `query.ListCurrencies`
       * Returns a list of all the currencies supported by the network.
-   * Tx 
+   * Tx *
     * `query.Tx`
       * Takes a oneledger transaction as input.
       * Return the details for the transaction 
