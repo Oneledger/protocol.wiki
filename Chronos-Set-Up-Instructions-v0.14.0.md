@@ -99,3 +99,41 @@ wget github.com/Oneledger/chronos-genesis/blob/master/v0.14.0/start.sh
 
 ### Docker Image
 TBA
+
+
+### P2P configuration
+1. if you want your node to be connectable by others through p2p
+
+```
+  # Main address for P2P connections
+  p2p_address = "tcp://<your-internal-ip>:26605"
+  # Address to advertise for incoming peers to connect to
+  external_p2p_address = "tcp://<your-external-ip>:26605"
+
+```
+
+2. if you want to hide one node with a sentry node 
+Get node id with
+```
+oflullnode show_node_id --ip
+```
+you will get id like 
+```
+3c498d34846159daa9fcf265d8a3f4dcd46641d1@127.0.0.1:26605 
+```
+configure the sentry and protected node like 
+sentry:
+```
+  # List of peers to maintain a persistent connection to
+  persistent_peers = ["<protected-node-id>@<protected-node-ip>:26605"]
+  # List of peer IDs to keep private (will not be gossiped to other peers)
+  private_peer_ids = ["<protected-node-id>"]
+
+```
+protected node:
+```
+  # List of peers to maintain a persistent connection to
+  persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:26605"]
+```
+
+
