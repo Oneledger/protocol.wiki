@@ -22,9 +22,8 @@ import (
 
 func main() {
 
-	// connect to the node running at localhost or directly connect to https://fullnode-sdk.chronos.oneledger.network
-	conn := "http://127.0.0.1:26602"
-	//conn := "https://fullnode-sdk.chronos.oneledger.network"
+	// connect to the node running at localhost (testnet port: 26606, mainnet port 38606)
+	conn := "http://127.0.0.1:26606"
 
 	//connect to the sdk port (26606 for testnet, 38606 for mainnet)
 	cli, err := client.NewServiceClient(conn)
