@@ -25,10 +25,12 @@
 	       "Gas": Gas for this Oneledger transaction
 	 
            }
+
            Response
            {
                "RawTX : Unsigned Oneledger transaction 
            }
+
            Example
            {
               "rawTx":" +GyBhoUEqBfIAINmkbaUwI5VibG3qjkvYhwuLhHgabqtPpNkhPg9CLqCCpagOg17y4f5Gq4QBA70WBtYfKmponAxH7UGqyqtLnwiL/KgdZ+Ta/0G4JpAaXpOU/D53kNz/97gFehPIjiLpBE6TRw=",
