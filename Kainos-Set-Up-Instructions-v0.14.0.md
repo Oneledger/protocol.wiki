@@ -36,13 +36,6 @@ olfullnode init --genesis genesis.json --node_name "your preferred name" --root 
 ```
 olfullnode node --root ./ 
 ```
-or 
-```
-# if you configured OLDATA="the folder where the node should be running at"
-wget github.com/Oneledger/kainos-genesis/blob/master/v0.14.0/start.sh
-./start.sh
-
-```
 ps: make sure $GOPATH/bin is in your executable $PATH
 
 
