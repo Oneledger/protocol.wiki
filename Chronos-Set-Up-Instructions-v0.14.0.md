@@ -28,20 +28,13 @@ export GO111MODULE=on && make update && make install_c
 5. Initialize the node 
 ```
 cd $OLDATA # replace $OLDATA to any place that you want to run the node.
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/blob/master/v0.14.0/genesis.json
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/blob/master/v0.14.0/config.toml
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/v0.14.0/genesis.json
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/v0.14.0/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 6. Run the nodes
 ```
 olfullnode node --root ./ 
-```
-or 
-```
-# if you configured OLDATA="the folder where the node should be running at"
-wget github.com/Oneledger/chronos-genesis/blob/master/v0.14.0/start.sh
-./start.sh
-
 ```
 ps: make sure $GOPATH/bin is in your executable $PATH
 
@@ -88,13 +81,6 @@ olfullnode init --genesis genesis.json --node_name "your preferred name" --root 
 5. Run the nodes
 ```
 olfullnode node --root ./ 
-```
-or 
-```
-# if you configured OLDATA="the folder where the node should be running at"
-wget github.com/Oneledger/chronos-genesis/blob/master/v0.14.0/start.sh
-./start.sh
-
 ```
 
 ### Docker Image
