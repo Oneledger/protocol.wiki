@@ -27,7 +27,7 @@ Request
 
 Response
 {
-"RawTX : Unsigned Oneledger transaction 
+"RawTX : Unsigned Oneledger transaction which can be signed and broadcast for lock
 }
 
 Example
@@ -43,34 +43,35 @@ Example
 </code></pre> 
   * Redeem 
     * `eth.CreateRawExtRedeem`
-      * Takes a signed ethereum redeem transaction as input .
+      * Takes a signed Ethereum redeem transaction as input .
       * Create and returns a raw oneledger transaction for redeem.
 <code><pre>
+Request
+{
+"UserOLTaddress": Oneledger address from which ether will be deducted on Onledger network .
+"UserETHaddress": Ethereum address which receives ether on Ethereum network.
+"ETHTxn": Broadcasted Ethereum transaction for calling redeem() function in smart contract .
+"Fee": Fee for this Oneledger transaction paid in olt  
+"Gas": Gas for this Oneledger transaction
+}
 
-           Request
-           {     
-	       "RawTx": Signed Ethereum transaction which for calling lock() function in smart contract
-	       "Address": Locking address to get Ethereum on Oneledger network .
-	       "Fee": Fee for this Oneledger transaction paid in olt  
-	       "Gas": Gas for this Oneledger transaction
-	 
-           }
+Response
+{
+"RawTX : Unsigned Oneledger transaction which can be signed and broadcast for redeem
+}
 
-           Response
-           {
-              "RawTX : Unsigned Oneledger transaction 
-           }
+Example
+{
+"userOLTAddress": "0ltd97c69531169bf142ef40279ff2a00a0802e5df2",
+"userETHAddress": "0x3760136a6327e6e3f6e6284e2173da2414e89894",
+"ethTxn": "+JOBh4UEqBfIAINgdzaUwI5VibG3qjkvYhwuLhHgabqtPpOHI4byb8EAAKTbAGp1AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqCCpWgOXW9h5ECVid19oikWZgNfPveTE0qKlyCJaurPa8qRjCgUU3Okp2N1YS0dpVqDqLFSLA3pT7Nlp2F+xBOBqmo00s=",
+"fee": {
+       "currency": "OLT",
+        "value": "10000000000"
+},
+"gas": 400000
+}
 
-           Example
-           {
-             "rawTx":" +GyBhoUEqBfIAINmkbaUwI5VibG3qjkvYhwuLhHgabqtPpNkhPg9CLqCCpagOg17y4f5Gq4QBA70WBtYfKmponAxH7UGqyqtLnwiL/KgdZ+Ta/0G4JpAaXpOU/D53kNz/97gFehPIjiLpBE6TRw=",
-             "Address": "0ltd97c69531169bf142ef40279ff2a00a0802e5df2",
-             "fee": {
-                "currency": "OLT",
-                "value": "10000000000"
-             },
-             "gas": 400000
-           }
 </code></pre>
   * Tracker Status 
     * `eth.GetTrackerStatus`
