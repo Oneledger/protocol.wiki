@@ -45,7 +45,7 @@ Example
     * `eth.CreateRawExtRedeem`
       * Takes a signed Ethereum redeem transaction as input .
       * Create and returns a raw oneledger transaction for redeem.
-<code><pre>
+   <code><pre>
 Request
 {
 "UserOLTaddress": Oneledger address from which ether will be deducted on Onledger network .
@@ -71,8 +71,8 @@ Example
 },
 "gas": 400000
 }
+   </code></pre>
 
-</code></pre>
   * Tracker Status 
     * `eth.GetTrackerStatus`
       * Returns the status of the tracker provided.
