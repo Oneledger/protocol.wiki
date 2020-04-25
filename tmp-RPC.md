@@ -51,8 +51,8 @@ Request
 "UserOLTaddress": Oneledger address from which ether will be deducted on Onledger network .
 "UserETHaddress": Ethereum address which receives ether on Ethereum network.
 "ETHTxn": Broadcasted Ethereum transaction for calling redeem() function in smart contract .
-"Fee": Fee for this Oneledger transaction paid in olt  
-"Gas": Gas for this Oneledger transaction
+"Fee": Fee for this Oneledger transaction paid in olt .
+"Gas": Gas for this Oneledger transaction.
 }
 
 Response
