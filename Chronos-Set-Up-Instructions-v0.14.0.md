@@ -47,7 +47,11 @@ ps: make sure $GOPATH/bin is in your executable $PATH
 
 
 ### Download Released Binary 
-1. Download the binary
+1. Install necessary libraries
+```
+sudo apt-get install libleveldb-dev -y
+```
+2. Download the binary
 ```
 wget https://github.com/Oneledger/protocol/releases/download/v0.14.0/olclient
 wget https://github.com/Oneledger/protocol/releases/download/v0.14.0/olfullnode
@@ -56,7 +60,7 @@ chmod +x olfullnode
 ```
 and then put these binary to under any place of your executable $PATH
 
-2. Verify the binary md5 
+3. Verify the binary md5 
 ```
 md5sum olfullnode 
 ```
@@ -72,7 +76,7 @@ should get
  171360b33cb0af2fb5537d76f238fc6c  olclient
 ```
 
-3. Initialize the node 
+4. Initialize the node 
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
@@ -81,7 +85,7 @@ wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/v0.14.0/
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 
-4. Run the nodes
+5. Run the nodes
 ```
 olfullnode node --root ./ 
 ```
