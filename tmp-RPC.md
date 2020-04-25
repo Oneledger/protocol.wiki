@@ -30,15 +30,16 @@
                "RawTX : Unsigned Oneledger transaction 
            }
            Example
-           `{
-        "rawTx": "+GyBhoUEqBfIAINmkbaUwI5VibG3qjkvYhwuLhHgabqtPpNkhPg9CLqCCpagOg17y4f5Gq4QBA70WBtYfKmponAxH7UGqyqtLnwiL/KgdZ+Ta/0G4JpAaXpOU/D53kNz/97gFehPIjiLpBE6TRw=",
-        "Address": "0ltd97c69531169bf142ef40279ff2a00a0802e5df2",
-        "fee": {
+           {
+              "rawTx":" +GyBhoUEqBfIAINmkbaUwI5VibG3qjkvYhwuLhHgabqtPpNkhPg9CLqCCpagOg17y4f5Gq4QBA70WBtYfKmponAxH7UGqyqtLnwiL/KgdZ+Ta/0G4JpAaXpOU/D53kNz/97gFehPIjiLpBE6TRw=",
+             "Address": "0ltd97c69531169bf142ef40279ff2a00a0802e5df2",
+             "fee": {
                 "currency": "OLT",
                 "value": "10000000000"
-        },
-        "gas": 400000
-}
+             },
+             "gas": 400000
+           }
+
 `
 
 
