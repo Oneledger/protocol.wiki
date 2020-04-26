@@ -61,53 +61,100 @@
   * **Public** service for building and retrieving raw transactions which a user can sign locally on their end.
   * Each method returns a `rawTx` that can be signed by the user.
 
-**Methods:**
-  * Send
-    * `tx.CreateRawSend`
-      * Creates a transaction that will allow the user to send funds from one address to another.
+**Methods:**  
+Send:  
+* `tx.CreateRawSend`
+  * Creates a transaction that will allow the user to send funds from one address to another.
 <pre><code>
-       //Parameter List
-       {     
-           "from":[From Address]
-	   "to":[To Address]
-	   "amount":[Amount]
-	   "gasPrice":[Gas Price]
-	   "gas":[Gas Limit]
-       }
-       //Response
-       {
-           "rawTx":[Raw Send Transaction (Base64 encoded)]
-       }
-       //Example
+//Parameter List
+{     
+    "from":[From Address]
+    "to":[To Address]
+    "amount":[Amount]
+    "gasPrice":[Gas Price]
+    "gas":[Gas Limit]
+}
+//Response
+{
+    "rawTx":[Raw Send Transaction (Base64 encoded)]
+}
+//Example
 </code></pre>
 
-  * Staking 
-    * `tx.ApplyValidator`
-      * Creates a transaction allowing the user's node to apply to become a validator. 
-      * User needs to provide a staking address and an amount to contribute. 
-    * `tx.WithdrawReward`
-      * Creates a transaction to withdraw any of the block rewards accumulated by a given validator. 
-      * User needs to provide an address for the rewards to be sent to. 
-    * `tx.PurgeValidator`
-      * Creates a transaction to purge a validator from the network.
-      * This transaction can only be sent by an administrator.
-  * ONS (Oneledger Name Service)
-    * `tx.ONS_CreateRawCreate`
-      * Creates a transaction that creates a new domain given a beneficiary address.
-    * `tx.ONS_CreateRawUpdate`
-      * Creates a transaction to update the domain specified.
-    * `tx.ONS_CreateRawRenew`
-      * Creates a transaction to renew a domain by a certain number of blocks. 
-      * The number of blocks are determined by the amount of OLT contributed in the request.
-    * `tx.ONS_CreateRawSale`
-      * Creates a transaction that changes the status of a domain to be "on sale". 
-      * Once the domain is put "on sale", other users will be allowed to purchase the domain.
-    * `tx.ONS_CreateRawBuy`
-      * Creates a transaction that attempts to purchase the domain given in the request.
-    * `tx.ONS_CreateRawSend`
-      * Creates a transaction that can send funds from an address to a particular domain.
-    * `tx.ONS_CreateRawDeleteSub`
-      * Creates a transaction to delete a subdomain. 
+Staking:  
+* `tx.ApplyValidator`
+  * Creates a transaction allowing the user's node to apply to become a validator. 
+  * User needs to provide a staking address and an amount to contribute. 
+* `tx.WithdrawReward`
+  * Creates a transaction to withdraw any of the block rewards accumulated by a given validator. 
+  * User needs to provide an address for the rewards to be sent to. 
+* `tx.PurgeValidator`
+  * Creates a transaction to purge a validator from the network.
+  * This transaction can only be sent by an administrator.
+<code><pre> 
+</code></pre>  
+
+ONS (Oneledger Name Service):  
+* `tx.ONS_CreateRawCreate`
+  * Creates a transaction that creates a new domain given a beneficiary address.
+<pre><code>//Parameter List
+{
+    "owner":[Owner address of Domain]
+    "account":[Beneficiary Account]
+    "name":[Domain Name]
+    "uri":[Optional link for domain]
+    "buyingPrice":[Amount contributed to buying domain]
+    "gasPrice":[Gas Price]
+    "gas":[Gas Limit]
+}
+//Response
+{
+    "rawTx":[Raw Transaction base64 encoded]
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "account":"0lt7065363c3a4cb58ddfb7f5d12d501a8b6758ed44",
+        "name":"alice.ol",
+        "buyingPrice":{
+            "currency":"OLT",
+            "value":"1002345000000000000000"
+        },
+        "gas":40000,
+        "owner":"0lt7065363c3a4cb58ddfb7f5d12d501a8b6758ed44",
+        "gasPrice":{
+            "currency":"OLT",
+            "value":"1000000000"
+        }
+    },
+    "method":"tx.ONS_CreateRawCreate",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "rawTx":"eyJ0eXBlIjozMywiZGF0YSI6ImV5SnZkMjVsY2lJNklqQnNkRGN3TmpVek5qTmpNMkUwWTJJMU9HUmtabUkzWmpWa01USmtOVEF4WVRoaU5qYzFPR1ZrTkRRaUxDSmhZMk52ZFc1MElqb2lNR3gwTnpBMk5UTTJNMk16WVRSallqVTRaR1JtWWpkbU5XUXhNbVExTURGaE9HSTJOelU0WldRME5DSXNJbTVoYldVaU9pSmhiR2xqWlM1dmJDSXNJblZ5YVNJNklpSXNJbUoxZVdsdVoxQnlhV05sSWpwN0ltTjFjbkpsYm1ONUlqb2lUMHhVSWl3aWRtRnNkV1VpT2lJeE1EQXlNelExTURBd01EQXdNREF3TURBd01EQXdJbjE5IiwiZmVlIjp7InByaWNlIjp7ImN1cnJlbmN5IjoiT0xUIiwidmFsdWUiOiIxMDAwMDAwMDAwIn0sImdhcyI6NDAwMDB9LCJtZW1vIjoiOGRlODIwNGEtODgwYy0xMWVhLTljYTEtZGNmYjQ4MTQ1NjkwIn0="
+    }
+}
+</code></pre> 
+* `tx.ONS_CreateRawUpdate`
+  * Creates a transaction to update the domain specified.
+<code><pre> 
+</code></pre> 
+* `tx.ONS_CreateRawRenew`
+  * Creates a transaction to renew a domain by a certain number of blocks. 
+  * The number of blocks are determined by the amount of OLT contributed in the request.
+* `tx.ONS_CreateRawSale`
+  * Creates a transaction that changes the status of a domain to be "on sale". 
+  * Once the domain is put "on sale", other users will be allowed to purchase the domain.
+* `tx.ONS_CreateRawBuy`
+  * Creates a transaction that attempts to purchase the domain given in the request.
+* `tx.ONS_CreateRawSend`
+  * Creates a transaction that can send funds from an address to a particular domain.
+* `tx.ONS_CreateRawDeleteSub`
+  * Creates a transaction to delete a subdomain. 
 
 ### Query [`query`]
   * **Public** service to query details from the oneledger network .
