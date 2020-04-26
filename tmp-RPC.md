@@ -38,10 +38,11 @@ Example
 <pre><code>
 Request
 {
-      "RawTx": Signed Ethereum transaction which for calling lock() function in smart contract
-      "Address": Locking address to get Ethereum on Oneledger network .
-      "Fee": Fee for this Oneledger transaction paid in olt
-      "Gas": Gas for this Oneledger transaction
+"UserOLTaddress": Oneledger address from which ether will be deducted on Onledger network .
+"UserETHaddress": Ethereum address which receives ether on Ethereum network.
+"ETHTxn": Broadcasted Ethereum transaction for calling redeem() function in smart contract .
+"Fee": Fee for this Oneledger transaction paid in olt .
+"Gas": Gas for this Oneledger transaction.
 }
 
 Response
