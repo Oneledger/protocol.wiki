@@ -351,5 +351,188 @@ Sample response
                 "minFeeDecimal": 9
         }
 }
+</code></pre> 
+  * List ListTxTypes 
+    * `query.ListTxTypes`
+      * Returns a list of all the transaction types supported by the network.
+ <pre><code>
+Request
+
+{}
+
+Response
+
+{
+"TxTypes : The list of all Transaction types supported by oneledger network
+}
+
+Example
+Sample Request
+{}
+Sample response
+{
+"txTypes": [
+                {
+                        "TxTypeNum": 1,
+                        "TxTypeString": "SEND"
+                },
+                {
+                        "TxTypeNum": 17,
+                        "TxTypeString": "APPLY_VALIDATOR"
+                },
+                {
+                        "TxTypeNum": 18,
+                        "TxTypeString": "WITHDRAW"
+                },
+                {
+                        "TxTypeNum": 33,
+                        "TxTypeString": "DOMAIN_CREATE"
+                },
+                {
+                        "TxTypeNum": 34,
+                        "TxTypeString": "DOMAIN_UPDATE"
+                },
+                {
+                        "TxTypeNum": 35,
+                        "TxTypeString": "DOMAIN_SELL"
+                },
+                {
+                        "TxTypeNum": 36,
+                        "TxTypeString": "DOMAIN_PURCHASE"
+                },
+                {
+                        "TxTypeNum": 37,
+                        "TxTypeString": "DOMAIN_SEND"
+                },
+                {
+                        "TxTypeNum": 38,
+                        "TxTypeString": "DOMAIN_DELETE_SUB"
+                },
+                {
+                        "TxTypeNum": 39,
+                        "TxTypeString": "DOMAIN_RENEW"
+                },
+                {
+                        "TxTypeNum": 129,
+                        "TxTypeString": "BTC_LOCK"
+                },
+                {
+                        "TxTypeNum": 130,
+                        "TxTypeString": "BTC_ADD_SIGNATURE"
+                },
+                {
+                        "TxTypeNum": 131,
+                        "TxTypeString": "BTC_BROADCAST_SUCCESS"
+                },
+                {
+                        "TxTypeNum": 132,
+                        "TxTypeString": "BTC_REPORT_FINALITY_MINT"
+                },
+                {
+                        "TxTypeNum": 133,
+                        "TxTypeString": "BTC_EXT_MINT"
+                },
+                {
+                        "TxTypeNum": 134,
+                        "TxTypeString": "BTC_REDEEM"
+                },
+                {
+                        "TxTypeNum": 135,
+                        "TxTypeString": "BTC_FAILED_BROADCAST_RESET"
+                },
+                {
+                        "TxTypeNum": 145,
+                        "TxTypeString": "ETH_LOCK"
+                },
+                {
+                        "TxTypeNum": 146,
+                        "TxTypeString": "ETH_REPORT_FINALITY_MINT"
+                },
+                {
+                        "TxTypeNum": 147,
+                        "TxTypeString": "ETH_REDEEM"
+                },
+                {
+                        "TxTypeNum": 148,
+                        "TxTypeString": "ERC20_LOCK"
+                },
+                {
+                        "TxTypeNum": 149,
+                        "TxTypeString": "ERC20_REDEEM"
+                }
+        ]
+}
 
 </code></pre>
+  * Tx 
+    * `query.Tx`
+      * Takes a oneledger transaction as input.
+      * Return the details for the transaction 
+<pre><code>
+Request
+
+{
+"Hash": Transaction hash of the oneledger transaction
+"Prove": Boolean value for prove
+}
+
+Response
+
+{
+"Result" : Returns a ResultTX ,which includes Hash,Height,Index,TxResult,Tx and Proof 
+}
+
+Example
+Sample Request
+{
+"hash": "6765F7DC655A39ACB7D70D82291769D53DC3CD414924C9C72E35F5E8D5EF79EC",
+"prove": true
+}
+
+Sample response
+{
+"hash": "6765F7DC655A39ACB7D70D82291769D53DC3CD414924C9C72E35F5E8D5EF79EC",
+"height": 8,
+"index": 0,
+"tx_result": {
+		"code": 0,
+		"data": null,
+		"log": "",
+		"info": "",
+		"gasWanted": "400000",
+		"gasUsed": "255320",
+		"events": [
+			{
+				"type": "eth_lock",
+				"attributes": [
+					{
+						"key": "dHgudHlwZQ==",
+						"value": "RVRIX0xPQ0s="
+					},
+					{
+						"key": "dHgubG9ja2Vy",
+						"value": "2XxpUxFpvxQu9AJ5/yoAoIAuXfI="
+					},
+					{
+						"key": "dHgudHJhY2tlcg==",
+						"value": "JRm7Sj39S01Exu8Wq2KZGLJlewrngUPlfa2T4++KZdQ="
+					}
+				]
+			}
+		],
+		"codespace": ""
+	},
+"tx": "eyJ0eXBlIjoxNDUsImRhdGEiOiJleUpNYjJOclpYSWlPaUl3YkhSa09UZGpOamsxTXpFeE5qbGlaakUwTW1WbU5EQXlOemxtWmpKaE1EQmhNRGd3TW1VMVpHWXlJaXdpUlZSSVZIaHVJam9pSzBkNVFteFpWVVZ4UW1aSlFVbE9iV3RpWVZWRFZ6Wm5Ra2QzYVZrMFoxTjBRV0pEU1RJek1HdFVPVXBDYVhScmFGQm5PVU5NY1VORGNGZG5jR3N3VXpJM1FtNWFSbUpCTVdKS1ZVWmFNV1ozZERacFFWRXhWRE51VFRZMGVISlFTR2d5ZVhJM01tZEtVbTAzVTJvek9WTXdNVVY0ZFRoWGNUSkxXa2RNU214bGQzSnVaMVZRYkdaaE1sUTBLeXRMV21SUlBTSjkiLCJmZWUiOnsicHJpY2UiOnsiY3VycmVuY3kiOiJPTFQiLCJ2YWx1ZSI6IjEwMDAwMDAwMDAwIn0sImdhcyI6NDAwMDAwfSwibWVtbyI6Ijc4NzJkZTYzLTg3ODAtMTFlYS04MjYwLThjMTY0NTY2YjU3ZiIsInNpZ25hdHVyZXMiOlt7IlNpZ25lciI6eyJrZXlUeXBlIjoiZWQyNTUxOSIsImRhdGEiOiJ3Vjh4NGRscWRycThBVVRXNUJDeGJLbHltK0RMK3lCb09XODJ0Y3dDbTRrPSJ9LCJTaWduZWQiOiJZV1pIbjh4R3V4aUtlSE01UThFWUFWMm5vMkZELzNYUVNVaDJ2VFYwemc4MVRpdmVLTWNnamJzSnh4aTBCSW9FRU1HT09xY0tna3JRWTkxeTRGYVVCZz09In1dfQ==",
+"proof": {
+		"root_hash": "",
+		"data": null,
+		"proof": {
+			"total": 0,
+			"index": 0,
+			"leaf_hash": null,
+			"aunts": null
+		}
+	}
+}
+
+</code></pre> 
