@@ -159,31 +159,197 @@ Sample Request
 {}
 Sample response
 {
-"validators": "Address 0lt5cd1cb92c8bb66f797fe497b8d13ca1f0d42b837
-               StakeAddress 0lt017548f8774f9602b4e25743050d3a8ab37f1341
-               Power 1
-               Name 2
-               Staking 1
+"validators": [
+                {
+                        "address": "0lt5cd1cb92c8bb66f797fe497b8d13ca1f0d42b837",
+                        "stakeAddress": "0lt017548f8774f9602b4e25743050d3a8ab37f1341",
+                        "pubKey": {
+                                "keyType": "ed25519",
+                                "data": "nutsOXOFAwGyInFCkwDGFk6XuK4Z6OkZZozIxg0sO9I="
+                        },
+                        "ecdsaPubkey": {
+                                "keyType": "btcecsecp",
+                                "data": "Anhh01SKMFHM/rapk+CgtMyayehsYEgX2kIWsQ0bZjPX"
+                        },
+                        "power": 1,
+                        "name": "2",
+                        "staking": "1"
+                },
+                {
+                        "address": "0lt744c4b3ba633b52bb884901d927de8725aa6688b",
+                        "stakeAddress": "0ltd97c69531169bf142ef40279ff2a00a0802e5df2",
+                        "pubKey": {
+                                "keyType": "ed25519",
+                                "data": "oDbcG7aaylO0NueBGG7Y+ic8c0RwmJY4cIVdrpBVxG8="
+                        },
+                        "ecdsaPubkey": {
+                                "keyType": "btcecsecp",
+                                "data": "AwFv2czgpTvBWePkkX2sASwFlvS8yFIk8hLbzW0voR6y"
+                        },
+                        "power": 1,
+                        "name": "1",
+                        "staking": "1"
+                },
+                {
+                        "address": "0lt82212fa90f9e756157deb2a898cbcef0bdfb2894",
+                        "stakeAddress": "0ltd97c69531169bf142ef40279ff2a00a0802e5df2",
+                        "pubKey": {
+                                "keyType": "ed25519",
+                                "data": "IDbMxCzm/txrXg/oQw/R6UYEmmr3FIuXLM44z+8mQ7E="
+                        },
+                        "ecdsaPubkey": {
+                                "keyType": "btcecsecp",
+                                "data": "AwsE49/9XJMIKMoZXVg8ELsjPa7NRZ/l5we0QSwtLcFp"
+                        },
+                        "power": 1,
+                        "name": "3",
+                        "staking": "1"
+                },
+                {
+                        "address": "0lt8836acba073396224db72d0226874a0a3fc6c2a6",
+                        "stakeAddress": "0lt017548f8774f9602b4e25743050d3a8ab37f1341",
+                        "pubKey": {
+                                "keyType": "ed25519",
+                                "data": "pZ1gZj638N/8n3Sl/V0eEd2MncMp17IJMTXhZjb1bqM="
+                        },
+                        "ecdsaPubkey": {
+                                "keyType": "btcecsecp",
+                                "data": "A0+wv3zy9jxY+E/8VYAgW2wAw42CqLnOZWcLeD5pZp/g"
+                        },
+                        "power": 1,
+                        "name": "0",
+                        "staking": "1"
+                }
+        ],
+"height": 448
+}
 
-               Address 0lt744c4b3ba633b52bb884901d927de8725aa6688b
-               StakeAddress 0ltd97c69531169bf142ef40279ff2a00a0802e5df2
-               Power 1
-               Name 1
-               Staking 1
+</code></pre>
+  * List Currencies 
+    * `query.ListCurrencies`
+      * Returns a list of all the currencies supported by the network.
+ <pre><code>
+Request
 
-               Address 0lt82212fa90f9e756157deb2a898cbcef0bdfb2894
-               StakeAddress 0ltd97c69531169bf142ef40279ff2a00a0802e5df2
-               Power 1
-               Name 3
-               Staking 1
+{}
 
-               Address 0lt8836acba073396224db72d0226874a0a3fc6c2a6
-               StakeAddress 0lt017548f8774f9602b4e25743050d3a8ab37f1341
-               Power 1
-               Name 0
-               Staking 1
-               "
-"height" : 314
+Response
+
+{
+"Currencies : The list of all currencies supported by oneledger network
+}
+
+Example
+Sample Request
+{}
+Sample response
+{
+{
+"currencies": [
+                {
+                        "id": 2,
+                        "name": "BTC",
+                        "chain": 1,
+                        "decimal": 8,
+                        "unit": "satoshi"
+                },
+                {
+                        "id": 3,
+                        "name": "ETH",
+                        "chain": 2,
+                        "decimal": 18,
+                        "unit": "wei"
+                },
+                {
+                        "id": 4,
+                        "name": "TTC",
+                        "chain": 3,
+                        "decimal": 18,
+                        "unit": "testUnits"
+                },
+                {
+                        "id": 0,
+                        "name": "OLT",
+                        "chain": 0,
+                        "decimal": 18,
+                        "unit": "nue"
+                },
+                {
+                        "id": 1,
+                        "name": "VT",
+                        "chain": 0,
+                        "decimal": 0,
+                        "unit": "vt"
+                }
+        ]
+}
+
 }
 </code></pre>
- 
+ * Currency Balance 
+    * `query.ListCurrencies`
+      * Takes an address an a currency as input.
+      * Returns the currency balance for that address
+<pre><code>
+Request
+
+{
+"Currency" : The currency whose balance is required 
+"Address": The Oneledger address whose balance is required . 
+}
+
+Response
+
+{
+"Currency" : The currency provided 
+"Balance : The balance of the account for the above currency 
+"Height" : The height when this balance was recorded
+}
+
+Example
+Sample Request
+{
+"currency": "OLT",
+"address": "0lteee3de610ee134b18a39e52d4cc4420323809f28"
+}
+
+Sample response
+{
+"currency": "OLT",
+"balance": "200000000",
+"height": 120
+}
+
+</code></pre> 
+ * Fee Options 
+    * `query.FeeOptions`
+      * Returns the fee options ,which includes the currency and decimal points used to pay oneledger fees.
+<pre><code>
+Request
+
+{}
+
+Response
+
+{
+"FeeOption : The options used to create oneledger trasaction fees
+}
+
+Example
+Sample Request
+{}
+Sample response
+{
+"feeOption": {
+                "feeCurrency": {
+                        "id": 0,
+                        "name": "OLT",
+                        "chain": 0,
+                        "decimal": 18,
+                        "unit": "nue"
+                },
+                "minFeeDecimal": 9
+        }
+}
+
+</code></pre>
