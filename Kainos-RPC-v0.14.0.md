@@ -18,20 +18,20 @@
 * `eth`
 
 <pre><code>
-    //Request 
-    {
-        "method": [Service Method],
-        "params": [Parameter List ...],
-        "id": [Caller ID],
-        "jsonrpc": "2.0"
-    }
+//Request 
+{
+    "method": [Service Method],
+    "params": [Parameter List ...],
+    "id": [Caller ID],
+    "jsonrpc": "2.0"
+}
     
-    //Response
-    {
-        "jsonrpc":"2.0", 
-        "id": [Caller ID], 
-        "result": [Method Response]
-    }
+//Response
+{
+    "jsonrpc":"2.0", 
+    "id": [Caller ID], 
+    "result": [Method Response]
+}
 </code></pre>
 
 ### Broadcast [`broadcast`]
@@ -66,19 +66,19 @@
     * `tx.CreateRawSend`
       * Creates a transaction that will allow the user to send funds from one address to another.
 <pre><code>
-           //Parameter List
-           {     
-	       "from":[From Address]
-	       "to":[To Address]
-	       "amount":[Amount]
-	       "gasPrice":[Gas Price]
-	       "gas":[Gas Limit]
-           }
-           //Response
-           {
-               "rawTx":[Raw Send Transaction (Base64 encoded)]
-           }
-           //Example
+       //Parameter List
+       {     
+           "from":[From Address]
+	   "to":[To Address]
+	   "amount":[Amount]
+	   "gasPrice":[Gas Price]
+	   "gas":[Gas Limit]
+       }
+       //Response
+       {
+           "rawTx":[Raw Send Transaction (Base64 encoded)]
+       }
+       //Example
 </code></pre>
 
   * Staking 
