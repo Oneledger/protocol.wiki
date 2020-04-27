@@ -197,6 +197,27 @@ Staking:
 //Parameter List
 //Response
 //Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "admin":"0lt7065363c3a4cb58ddfb7f5d12d501a8b6758ed44",
+        "validator":"0ltea0bf7a235ae8776879bd66ca80f98e2695eb84b",
+        "gas":400000,
+        "gasprice":{
+            "currency":"OLT",
+            "value":"1000000000"
+        }
+    },
+    "method":"tx.PurgeValidator",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "rawTx":"eyJ0eXBlIjoxOSwiZGF0YSI6ImV5SkJaRzFwYmtGa1pISmxjM01pT2lJd2JIUTNNRFkxTXpZell6TmhOR05pTlRoa1pHWmlOMlkxWkRFeVpEVXdNV0U0WWpZM05UaGxaRFEwSWl3aVZtRnNhV1JoZEc5eVFXUmtjbVZ6Y3lJNklqQnNkR1ZoTUdKbU4yRXlNelZoWlRnM056WTROemxpWkRZMlkyRTRNR1k1T0dVeU5qazFaV0k0TkdJaWZRPT0iLCJmZWUiOnsicHJpY2UiOnsiY3VycmVuY3kiOiJPTFQiLCJ2YWx1ZSI6IjEwMDAwMDAwMDAifSwiZ2FzIjo4MDAwMH0sIm1lbW8iOiI1NjM4ZmE3Ni04OGI5LTExZWEtYjY1Zi1kY2ZiNDgxNDU2OTAifQ=="
+    }
+}
 </code></pre>
 
 ONS (Oneledger Name Service):  
