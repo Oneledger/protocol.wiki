@@ -141,14 +141,135 @@ ONS (Oneledger Name Service):
 </code></pre> 
 * `tx.ONS_CreateRawUpdate`
   * Creates a transaction to update the domain specified.
-<code><pre> 
+<pre><code>//Parameter List
+{
+    "owner":[Owner address of Domain]
+    "account":[Beneficiary Account]
+    "name":[Domain Name]
+    "active":[Domain Status]
+    "uri":[Optional link for domain]
+    "gasPrice":[Gas Price]
+    "gas":[Gas Limit]
+}
+//Response
+{
+    "rawTx":[Raw Transaction base64 encoded]
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "account":"0ltea0bf7a235ae8776879bd66ca80f98e2695eb84b",
+        "name":"alic.ol",
+        "gas":400000,
+        "active":true,
+        "owner":"0ltea0bf7a235ae8776879bd66ca80f98e2695eb84b",
+        "gasprice":{
+            "currency":"OLT",
+            "value":"1000000000"
+        }
+    },
+    "method":"tx.ONS_CreateRawUpdate",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "rawTx":"eyJ0eXBlIjozNCwiZGF0YSI6ImV5SnZkMjVsY2lJNklqQnNkR1ZoTUdKbU4yRXlNelZoWlRnM056WTROemxpWkRZMlkyRTRNR1k1T0dVeU5qazFaV0k0TkdJaUxDSmlaVzVsWm1samFXRnllU0k2SWpCc2RHVmhNR0ptTjJFeU16VmhaVGczTnpZNE56bGlaRFkyWTJFNE1HWTVPR1V5TmprMVpXSTROR0lpTENKdVlXMWxJam9pWVd4cFl5NXZiQ0lzSW1GamRHbDJaU0k2ZEhKMVpTd2lkWEpwSWpvaUluMD0iLCJmZWUiOnsicHJpY2UiOnsiY3VycmVuY3kiOiJPTFQiLCJ2YWx1ZSI6IjEwMDAwMDAwMDAifSwiZ2FzIjo0MDAwMDB9LCJtZW1vIjoiZmYyMGQ2YzktODgxZi0xMWVhLWI0NzAtZGNmYjQ4MTQ1NjkwIn0="
+    }
+}
 </code></pre> 
 * `tx.ONS_CreateRawRenew`
   * Creates a transaction to renew a domain by a certain number of blocks. 
   * The number of blocks are determined by the amount of OLT contributed in the request.
+<pre><code>
+//Parameter List
+{
+    "owner":[Owner address of Domain]
+    "account":[Beneficiary Account]
+    "name":[Domain Name]
+    "buyingPrice":[Amount contributed to extending domain]
+    "gasPrice":[Gas Price]
+    "gas":[Gas Limit]
+}
+//Response
+{
+    "rawTx":[Raw Transaction base64 encoded]
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "account":"0lt59662ad64832effb72c457a53e926f70dfe96bbb",
+        "name":"renewing.ol",
+        "buyingprice":{
+            "currency":"OLT",
+            "value":"20000000000000000"
+        },
+        "gas":400000,
+        "owner":"0lt59662ad64832effb72c457a53e926f70dfe96bbb",
+        "gasprice":{
+            "currency":"OLT",
+            "value":"1000000000"
+        }
+    },
+    "method":"tx.ONS_CreateRawRenew",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "rawTx":"eyJ0eXBlIjozOSwiZGF0YSI6ImV5SnZkMjVsY2lJNklqQnNkRFU1TmpZeVlXUTJORGd6TW1WbVptSTNNbU0wTlRkaE5UTmxPVEkyWmpjd1pHWmxPVFppWW1JaUxDSnVZVzFsSWpvaWNtVnVaWGRwYm1jdWIyd2lMQ0ppZFhscGJtZFFjbWxqWlNJNmV5SmpkWEp5Wlc1amVTSTZJazlNVkNJc0luWmhiSFZsSWpvaU1qQXdNREF3TURBd01EQXdNREF3TURBaWZYMD0iLCJmZWUiOnsicHJpY2UiOnsiY3VycmVuY3kiOiJPTFQiLCJ2YWx1ZSI6IjEwMDAwMDAwMDAifSwiZ2FzIjo0MDAwMDB9LCJtZW1vIjoiMzNmNGIyMzktODgyMS0xMWVhLWI2N2ItZGNmYjQ4MTQ1NjkwIn0="
+    }
+}
+</code></pre>
 * `tx.ONS_CreateRawSale`
   * Creates a transaction that changes the status of a domain to be "on sale". 
   * Once the domain is put "on sale", other users will be allowed to purchase the domain.
+<pre><code>
+//Parameter List
+{
+    "owner":[Owner address of Domain]
+    "price":[Sale Price]
+    "name":[Domain Name]
+    "cancelSale":[Cancel Sale of Domain]
+    "gasPrice":[Gas Price]
+    "gas":[Gas Limit]
+}
+//Response
+{
+    "rawTx":[Raw Transaction base64 encoded]
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "name":"bob2.ol",
+        "cancelSale":false,
+        "price":{
+            "currency":"OLT",
+            "value":"10543200000000000000"
+        },
+        "gas":40000,
+        "owner":"0lt491620c2e3981fad9157f82d5dbc41548d70ddee",
+        "gasPrice":{
+            "currency":"OLT",
+            "value":"1000000000"
+        }
+    },
+    "method":"tx.ONS_CreateRawSale",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "rawTx":"eyJ0eXBlIjozNSwiZGF0YSI6ImV5SnVZVzFsSWpvaVltOWlNaTV2YkNJc0ltOTNibVZ5UVdSa2NtVnpjeUk2SWpCc2REUTVNVFl5TUdNeVpUTTVPREZtWVdRNU1UVTNaamd5WkRWa1ltTTBNVFUwT0dRM01HUmtaV1VpTENKd2NtbGpaU0k2ZXlKamRYSnlaVzVqZVNJNklrOU1WQ0lzSW5aaGJIVmxJam9pTVRBMU5ETXlNREF3TURBd01EQXdNREF3TURBaWZTd2lZMkZ1WTJWc1UyRnNaU0k2Wm1Gc2MyVjkiLCJmZWUiOnsicHJpY2UiOnsiY3VycmVuY3kiOiJPTFQiLCJ2YWx1ZSI6IjEwMDAwMDAwMDAifSwiZ2FzIjo0MDAwMH0sIm1lbW8iOiIyZjliZjE4ZC04ODIyLTExZWEtYTAzYi1kY2ZiNDgxNDU2OTAifQ=="
+    }
+}
+</code></pre>
 * `tx.ONS_CreateRawBuy`
   * Creates a transaction that attempts to purchase the domain given in the request.
 * `tx.ONS_CreateRawSend`
