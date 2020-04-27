@@ -5,7 +5,7 @@
     + [Transaction [`tx`]](#transaction-tx)
     + [Query [`query`]](#query-query)
     + [Owner [`owner`]](#owner-owner)
-    + [Node [`node`]](#node--node)
+    + [Node [`node`]](#node-node)
     + [Ethereum [`eth`]](#ethereum-eth)
 
 
