@@ -57,6 +57,46 @@
   * `broadcast.TxCommit`
     * Waits until the transaction to be committed is committed to the block. Does not guarantee a return if the transaction fails
 
+<pre><code>
+//Parameter List
+{
+    "rawTx": [Transaction to broadcast]
+    "signature": [Signature of transaction]
+    "publidKey": [Public key of the signer]
+}
+//Response
+{
+    "txHash": [Hash of the transaction]
+    "ok": [Broadcast Status]
+    "height": [Current Block height]
+    "log": [Log message]
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "publicKey":{
+            "keyType":"ed25519",
+            "data":"e6xQKafqtPNfE45cBOk8LIgRwdp+YatREMej3g9yUgU="
+        },
+        "rawTx":"eyJ0eXBlIjozNiwiZGF0YSI6ImV5SnVZVzFsSWpvaVltOWlNaTV2YkNJc0ltSjFlV1Z5SWpvaU1HeDBOVFk1T1RsaU1XWXhNRFF5WkRJMU5UZG1ObU5pTkRJM09UbGxNR05rTVdFME0ySmxORFF4TlNJc0ltRmpZMjkxYm5RaU9pSXdiSFExTmprNU9XSXhaakV3TkRKa01qVTFOMlkyWTJJME1qYzVPV1V3WTJReFlUUXpZbVUwTkRFMUlpd2liMlptWlhKcGJtY2lPbnNpWTNWeWNtVnVZM2tpT2lKUFRGUWlMQ0oyWVd4MVpTSTZJakl3TURBd01EQXdNREF3TURBd01EQXdNREF3SW4xOSIsImZlZSI6eyJwcmljZSI6eyJjdXJyZW5jeSI6Ik9MVCIsInZhbHVlIjoiMTAwMDAwMDAwMCJ9LCJnYXMiOjQwMDAwfSwibWVtbyI6ImFjYjg2OTM5LTg4YmMtMTFlYS04ZDdhLWRjZmI0ODE0NTY5MCJ9",
+        "signature":"RNic9hIKsTTGKobj+g3r4OHErlHBa9rhvavYHLxV13jAyTr68tOJX6LRYIAHUoFJn4beYEESFiZo3xYSazDFDA=="
+    },
+    "method":"broadcast.TxCommit",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "txHash":"0lt58d85c7b6078cb9e8c748f13740313668a182571eb83f9763fefe616567ea676",
+        "ok":true,
+        "height":22,
+        "log":""
+    }
+}
+</code></pre>
+
 ### Transaction [`tx`]
   * **Public** service for building and retrieving raw transactions which a user can sign locally on their end.
   * Each method returns a `rawTx` that can be signed by the user.
