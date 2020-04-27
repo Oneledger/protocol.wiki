@@ -195,7 +195,16 @@ Staking:
   * This transaction can only be sent by an administrator.
 <pre><code>
 //Parameter List
+{
+    "admin":[Admin Address]
+    "validator":[Validator Address]
+    "gasPrice":[Gas Price]
+    "gas":[Gas Limit]
+}
 //Response
+{
+    "rawTx":[Raw Transaction (Base64 encoded)]
+}
 //Example
 {
     "jsonrpc":"2.0",
