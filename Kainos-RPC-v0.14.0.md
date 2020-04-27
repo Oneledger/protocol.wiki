@@ -272,10 +272,127 @@ ONS (Oneledger Name Service):
 </code></pre>
 * `tx.ONS_CreateRawBuy`
   * Creates a transaction that attempts to purchase the domain given in the request.
+<pre><code>
+//Parameter List
+{
+    "buyer":[Address of buyer]
+    "account":[Account of owner]
+    "name":[Domain Name]
+    "offering":[Amount offered for Domain]
+    "gasPrice":[Gas Price]
+    "gas":[Gas Limit]
+}
+//Response
+{
+    "rawTx":[Raw Transaction base64 encoded]
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "account":"0lt9b69e7bfe6f4af4057fc5ee90132eab973acabf0",
+        "name":"bob2.ol",
+        "offering":{
+            "currency":"OLT",
+            "value":"20000000000000000000"
+        },
+        "gas":40000,
+        "buyer":"0lt9b69e7bfe6f4af4057fc5ee90132eab973acabf0",
+        "gasPrice":{
+            "currency":"OLT",
+            "value":"1000000000"
+        }
+    },
+    "method":"tx.ONS_CreateRawBuy",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "rawTx":"eyJ0eXBlIjozNiwiZGF0YSI6ImV5SnVZVzFsSWpvaVltOWlNaTV2YkNJc0ltSjFlV1Z5SWpvaU1HeDBPV0kyT1dVM1ltWmxObVkwWVdZME1EVTNabU0xWldVNU1ERXpNbVZoWWprM00yRmpZV0ptTUNJc0ltRmpZMjkxYm5RaU9pSXdiSFE1WWpZNVpUZGlabVUyWmpSaFpqUXdOVGRtWXpWbFpUa3dNVE15WldGaU9UY3pZV05oWW1Zd0lpd2liMlptWlhKcGJtY2lPbnNpWTNWeWNtVnVZM2tpT2lKUFRGUWlMQ0oyWVd4MVpTSTZJakl3TURBd01EQXdNREF3TURBd01EQXdNREF3SW4xOSIsImZlZSI6eyJwcmljZSI6eyJjdXJyZW5jeSI6Ik9MVCIsInZhbHVlIjoiMTAwMDAwMDAwMCJ9LCJnYXMiOjQwMDAwfSwibWVtbyI6Ijg4OTU3M2I5LTg4MjQtMTFlYS04Njc3LWRjZmI0ODE0NTY5MCJ9"
+    }
+}
+</code></pre>
 * `tx.ONS_CreateRawSend`
   * Creates a transaction that can send funds from an address to a particular domain.
+<pre><code>
+//Parameter List
+{
+    "from":[From Address]
+    "name":[Domain Name Sent to]
+    "amount":[Amount Sent to Domain]
+    "gasPrice":[Gas Price]
+    "gas":[Gas Limit]
+}
+//Response
+{
+    "rawTx":[Raw Transaction base64 encoded]
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "gas":40000,
+        "amount":{
+            "currency":"OLT",
+            "value":"100000000000000000000"
+        },
+        "from":"0lt491620c2e3981fad9157f82d5dbc41548d70ddee",
+        "name":"bob2.ol",
+        "gasPrice":{
+            "currency":"OLT",
+            "value":"1000000000"
+        }
+    },
+    "method":"tx.ONS_CreateRawSend",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "rawTx":"eyJ0eXBlIjozNywiZGF0YSI6ImV5Sm1jbTl0SWpvaU1HeDBORGt4TmpJd1l6SmxNems0TVdaaFpEa3hOVGRtT0RKa05XUmlZelF4TlRRNFpEY3daR1JsWlNJc0ltNWhiV1VpT2lKaWIySXlMbTlzSWl3aVlXMXZkVzUwSWpwN0ltTjFjbkpsYm1ONUlqb2lUMHhVSWl3aWRtRnNkV1VpT2lJeE1EQXdNREF3TURBd01EQXdNREF3TURBd01EQWlmWDA9IiwiZmVlIjp7InByaWNlIjp7ImN1cnJlbmN5IjoiT0xUIiwidmFsdWUiOiIxMDAwMDAwMDAwIn0sImdhcyI6NDAwMDB9LCJtZW1vIjoiMmQ4ZjgxN2MtODgyMi0xMWVhLWEwM2ItZGNmYjQ4MTQ1NjkwIn0="
+    }
+}
+</code></pre>
 * `tx.ONS_CreateRawDeleteSub`
   * Creates a transaction to delete a subdomain. 
+<pre><code>
+//Parameter List
+{
+    "name":[Domain Name Sent to]
+    "owner":[Owner of Domain]
+    "gasPrice":[Gas Price]
+    "gas":[Gas Limit]
+}
+//Response
+{
+    "rawTx":[Raw Transaction base64 encoded]
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "owner":"0lted33d3d9b9d247026f0a8cbb2e9a1f08ab17cc70",
+        "gas":400000,
+        "name":"abc.xyzzz.ol",
+        "gasprice":{
+            "currency":"OLT",
+            "value":"1000000000"
+        }
+    },
+    "method":"tx.ONS_CreateRawDeleteSub",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "rawTx":"eyJ0eXBlIjozOCwiZGF0YSI6ImV5SnVZVzFsSWpvaVlXSmpMbmg1ZW5wNkxtOXNJaXdpYjNkdVpYSWlPaUl3YkhSbFpETXpaRE5rT1dJNVpESTBOekF5Tm1Zd1lUaGpZbUl5WlRsaE1XWXdPR0ZpTVRkall6Y3dJbjA9IiwiZmVlIjp7InByaWNlIjp7ImN1cnJlbmN5IjoiT0xUIiwidmFsdWUiOiIxMDAwMDAwMDAwIn0sImdhcyI6NDAwMDAwfSwibWVtbyI6IjkyMzhmMTQxLTg4MjUtMTFlYS05ZTNiLWRjZmI0ODE0NTY5MCJ9"
+    }
+}
+</code></pre>
 
 ### Query [`query`]
   * **Public** service to query details from the oneledger network .
