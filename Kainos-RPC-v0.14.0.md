@@ -79,6 +79,31 @@ Send:
     "rawTx":[Raw Send Transaction (Base64 encoded)]
 }
 //Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "from":"0lt7065363c3a4cb58ddfb7f5d12d501a8b6758ed44",
+        "to":"0ltea0bf7a235ae8776879bd66ca80f98e2695eb84b",
+        "amount":{
+            "currency":"OLT",
+            "value":"1002345000000000000000"
+        },
+        "gas":40000,        
+        "gasPrice":{
+            "currency":"OLT",
+            "value":"1000000000"
+        }
+    },
+    "method":"tx.CreateRawSend",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "rawTx":"eyJ0eXBlIjozMywiZGF0YSI6ImV5SnZkMjVsY2lJNklqQnNkQ0lzSW1GalkyOTFiblFpT2lJd2JIUWlMQ0p1WVcxbElqb2lJaXdpZFhKcElqb2lJaXdpWW5WNWFXNW5VSEpwWTJVaU9uc2lZM1Z5Y21WdVkza2lPaUlpTENKMllXeDFaU0k2SWpBaWZYMD0iLCJmZWUiOnsicHJpY2UiOnsiY3VycmVuY3kiOiJPTFQiLCJ2YWx1ZSI6IjEwMDAwMDAwMDAifSwiZ2FzIjo0MDAwMDB9LCJtZW1vIjoiZWUzZTllNGMtODhiMS0xMWVhLWI2NWYtZGNmYjQ4MTQ1NjkwIn0="
+    }
+}
 </code></pre>
 
 Staking:  
