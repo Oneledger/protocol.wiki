@@ -101,7 +101,8 @@ Configure your "config.toml" file to make the network more stable and protect yo
 
 ```
 
-2. if you want to hide one node with a sentry node 
+2. if you want to hide one node with a sentry node.
+
 Get node id with
 ```
 oflullnode show_node_id --ip
