@@ -361,7 +361,7 @@ ONS (Oneledger Name Service):
 <pre><code>
 //Parameter List
 {
-    "name":[Domain Name Sent to]
+    "name":[Domain Name]
     "owner":[Owner of Domain]
     "gasPrice":[Gas Price]
     "gas":[Gas Limit]
