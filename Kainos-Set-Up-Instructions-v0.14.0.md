@@ -89,6 +89,8 @@ TBA
 
 
 ### P2P configuration
+Configure your "config.toml" file to make the network more stable and protect your nodes.
+
 1. if you want your node to be connectable by others through p2p
 
 ```
