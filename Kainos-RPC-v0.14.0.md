@@ -625,9 +625,15 @@ ONS (Oneledger Name Service):
 {
     "jsonrpc":"2.0",
     "params":{
-        "privateKey":"n2aQcFwBH7PrdVwHeqndh1ZGjKBm6unnroC4MsaUDti3A7j7sg8HPftA0q/julqGeL0G+K1Dr1gQiyfl82nh5w==",
-        "publicKey":"twO4+7IPBz37QNKv47pahni9BvitQ69YEIsn5fNp4ec=",
-        "type":"0",
+        "privateKey":{
+            "type":"ed25519",
+            "data":"LDaBO2Ddf3/8+KdTOPVUSHkKMA/EHeI1Q7+r1Q8LhpExvJbpebaGkWLK/i6Q7bnuJEP01kJMtcACeFH2H9T/IQ=="
+        },
+        "publicKey":{
+            "type":"ed25519",
+            "data":"MbyW6Xm2hpFiyv4ukO257iRD9NZCTLXAAnhR9h/U/yE="
+        },
+        "type":0,
         "name":"Alice"
     },
     "method":"owner.AddAccount",
