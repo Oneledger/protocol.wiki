@@ -948,7 +948,9 @@ ONS (Oneledger Name Service):
     * This will be retrieved internally using the tendermint node key. 
 <pre><code>
 //Parameter List
-{}
+{
+    "shouldShowIP":[Optional, flag to display IP address]
+}
 //Response
 {
     "id":[Node ID]
