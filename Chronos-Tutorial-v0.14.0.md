@@ -64,6 +64,6 @@ olclient balance --address "the address you want to check"
 
 ### Get token from faucet (only for chronos testnet)
 ```
-olclient call 'faucet.RequestOLT' '{"address":"deadbeefdeadbeefdeadbeefdeadbeefdeadbeef", "amount":50}' --rpc_addr http://34.67.172.75:26607
+olclient call 'faucet.RequestOLT' '{"address":"deadbeefdeadbeefdeadbeefdeadbeefdeadbeef", "amount":50}' --rpc_addr https://faucet.chronos.oneledger.network/jsonrpc
 ```
 
