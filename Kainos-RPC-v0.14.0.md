@@ -893,11 +893,83 @@ ONS (Oneledger Name Service):
 **Methods:**
   * `node.NodeName`
     * Returns the name of the current node. 
+<pre><code>
+//Parameter List
+{}
+//Response
+{
+    "name":[Node Name]
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+
+    },
+    "method":"node.NodeName",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "name":"0"
+    }
+}
+</code></pre>
   * `node.Address`
     * Returns the address of the current node.
+<pre><code>
+//Parameter List
+{}
+//Response
+{
+    "name":[Node Address]
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+
+    },
+    "method":"node.Address",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "address":"0lt9e7f268ca1ca26373b4d7eee3a6166642901e478"
+    }
+}
+</code></pre>
   * `node.ID`
     * Returns the ID of the current node.
     * This will be retrieved internally using the tendermint node key. 
+<pre><code>
+//Parameter List
+{}
+//Response
+{
+    "id":[Node ID]
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+
+    },
+    "method":"node.Address",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "id":"9e7f268ca1ca26373b4d7eee3a6166642901e478"
+    }
+}
+</code></pre>
 
 ### Ethereum [`eth`]
   * **Public** service for inter-op transactions (Lock and Redeem ) with the ethereum network .
