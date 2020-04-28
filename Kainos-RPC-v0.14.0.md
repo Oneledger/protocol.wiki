@@ -604,19 +604,212 @@ ONS (Oneledger Name Service):
 **Methods:**
   * `owner.AddAccount`
     * Adds an account to the node wallet.
+<pre><code>
+//Parameter List
+{
+    "type":[Chain Type]
+    "name":[Account Name]
+    "publicKey":[Public Key base64 encoded]
+    "privateKey":[Private Key base64 encoded]
+}
+//Response
+{
+    "account":{
+        "type":[Chain Type]
+        "name":[Account Name]
+        "publicKey":[Public Key base64 encoded]
+        "privateKey":[Private Key base64 encoded]
+    }
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "privateKey":"n2aQcFwBH7PrdVwHeqndh1ZGjKBm6unnroC4MsaUDti3A7j7sg8HPftA0q/julqGeL0G+K1Dr1gQiyfl82nh5w==",
+        "publicKey":"twO4+7IPBz37QNKv47pahni9BvitQ69YEIsn5fNp4ec=",
+        "type":"0",
+        "name":"Alice"
+    },
+    "method":"owner.AddAccount",
+    "id":123
+}
+</code></pre>
   * `owner.GenerateNewAccount`
     * Generates new account on the node wallet given a name. 
     * An address will be generated internally.
+<pre><code>
+//Parameter List
+{
+    "name":[Name of Account]
+}
+//Response
+{
+    "account":{
+        "type":[Chain Type]
+        "name":[Account Name]
+        "publicKey":[Public Key base64 encoded]
+        "privateKey":[Private Key base64 encoded]
+    }
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "name":"Alice"
+    },
+    "method":"owner.GenerateNewAccount",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "account":{
+            "type":0,
+            "name":"Alice",
+            "publicKey":{
+                "keyType":"ed25519",
+                "data":"5kXw4aaYZArqltewGJIBkXQj4QCY9Qbl8RnJTAbRhwI="
+            },
+            "privateKey":null
+        }
+    }
+}
+</code></pre>
   * `owner.DeleteAccount`
     * Deletes an account from the node wallet.
+<pre><code>
+//Parameter List
+{
+    "address":[Address of Account]
+}
+//Response
+{
+    "deleted":[Status - true/false]
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "address":"0lt7065363c3a4cb58ddfb7f5d12d501a8b6758ed44"
+    },
+    "method":"owner.DeleteAccount",
+    "id":123
+}
+</code></pre>
   * `owner.ListAccounts`
     * Lists all accounts currently on the node wallet.
+<pre><code>
+//Parameter List
+{}
+//Response
+{
+    "result": {
+        "accounts":[]
+    }
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+
+    },
+    "method":"owner.ListAccounts",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "accounts":[
+            {
+                "type":0,
+                "name":"0",
+                "publicKey":{
+                    "keyType":"ed25519",
+                    "data":"qWjjdQD5KrMZM93k0hLnbEEmy+zkY3uTdYcyxNl554U="
+                },
+                "privateKey":null
+            },
+            {
+                "type":0,
+                "name":"Alice",
+                "publicKey":{
+                    "keyType":"ed25519",
+                    "data":"5kXw4aaYZArqltewGJIBkXQj4QCY9Qbl8RnJTAbRhwI="
+                },
+                "privateKey":null
+            },
+            {
+                "type":0,
+                "name":"Alice",
+                "publicKey":{
+                    "keyType":"ed25519",
+                    "data":"JnEOwZmKUS55b6ln5CMcrQjAG+T3Ug+Y+Ud4SsNsdr4="
+                },
+                "privateKey":null
+            },
+            {
+                "type":0,
+                "name":"Alice",
+                "publicKey":{
+                    "keyType":"ed25519",
+                    "data":"2FDM9isgF2NMNLkB9/J9vlVleFhfl+Gj2Gq8k41KXUQ="
+                },
+                "privateKey":null
+            }
+        ]
+    }
+}
+</code></pre>
   * `owner.ListAccountAddresses`
     * Lists the addresses of each account currently on the node wallet.
+<pre><code>
+//Parameter List
+{}
+//Response
+{
+    "result": {
+        "addresses" = []
+    }
+}
+//Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+
+    },
+    "method":"owner.ListAccountAddresses",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "addresses":[
+            "0lt39328c7d6ebbc1c237aee69ccb8ff5ce5abed382",
+            "0lt7a9e364e2eb0de3a210247c37c1a01747eafde4c",
+            "0lt6ae1d62146b860c2b9798b9f1ade98054c2af193",
+            "0ltc2988d58501b1850b6fc96e58217cf7ad16989ae",
+            "0lt8412db7f99ce0ac0ec19f29865dad410d12746e0"
+        ]
+    }
+}
+</code></pre>
   * `owner.SignWithAddress`
     * Signs a raw transaction provided in the request and returns the signature and public key of the account used to sign.
+<pre><code>
+//Parameter List
+//Response
+//Example
+</code></pre>
   * `owner.NewAccount`
     * Creates new account by generating a new key pair and setting the name provided in the request. 
+<pre><code>
+//Parameter List
+//Response
+//Example
+</code></pre>
 
 ### Node [`node`]
   * **Public** service for querying public information about the current node
