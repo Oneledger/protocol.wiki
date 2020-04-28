@@ -3,6 +3,7 @@
   * [Services](#services)
     + [Broadcast [`broadcast`]](#broadcast-broadcast)
     + [Transaction [`tx`]](#transaction-tx)
+      + [tx.CreateRawSend](#txcreaterawsend)
     + [Query [`query`]](#query-query)
     + [Owner [`owner`]](#owner-owner)
     + [Node [`node`]](#node-node)
@@ -101,9 +102,8 @@
   * **Public** service for building and retrieving raw transactions which a user can sign locally on their end.
   * Each method returns a `rawTx` that can be signed by the user.
 
-**Methods:**  
-Send:  
-* `tx.CreateRawSend`
+**Methods:**   
+#### `tx.CreateRawSend`
   * Creates a transaction that will allow the user to send funds from one address to another.
 <pre><code>
 //Parameter List
