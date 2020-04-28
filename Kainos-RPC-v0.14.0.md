@@ -3,6 +3,7 @@
   * [Services](#services)
     + [Broadcast [`broadcast`]](#broadcast-broadcast)
     + [Transaction [`tx`]](#transaction-tx)
+      + [CreateRawSend](* 'tx.CreateRawSend')
     + [Query [`query`]](#query-query)
     + [Owner [`owner`]](#owner-owner)
     + [Node [`node`]](#node-node)
