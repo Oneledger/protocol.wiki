@@ -800,15 +800,85 @@ ONS (Oneledger Name Service):
     * Signs a raw transaction provided in the request and returns the signature and public key of the account used to sign.
 <pre><code>
 //Parameter List
+{
+    "rawTx": [Raw Transaction]
+    "address": [Account used to sign]
+}
 //Response
+{
+        "signature":{
+            "Signer":{
+                "keyType": [Encryption curve type]
+                "data": [Public Key data]
+            },
+            "Signed": [Signature Data]
+        }
+ 
+}
 //Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "rawTx":"eyJ0eXBlIjozNSwiZGF0YSI6ImV5SnVZVzFsSWpvaVltOWlNaTV2YkNJc0ltOTNibVZ5UVdSa2NtVnpjeUk2SWpCc2RHVmhObUV5T0RobU1ESmhNVGxqWmpWbE9EVXdPVFV6WVdSa1ltRmlOelkyTXpSaE5UUmxaVEVpTENKd2NtbGpaU0k2ZXlKamRYSnlaVzVqZVNJNklrOU1WQ0lzSW5aaGJIVmxJam9pT1Rrek1qUXlNREF3TURBd01EQXdNREF3TURBaWZTd2lZMkZ1WTJWc1UyRnNaU0k2Wm1Gc2MyVjkiLCJmZWUiOnsicHJpY2UiOnsiY3VycmVuY3kiOiJPTFQiLCJ2YWx1ZSI6IjEwMDAwMDAwMDAifSwiZ2FzIjo0MDAwMH0sIm1lbW8iOiI1MzYyNTI0MC04OTgyLTExZWEtOTMxYy1kY2ZiNDgxNDU2OTAifQ==",
+        "address":"0ltea6a288f02a19cf5e850953addbab76634a54ee1"
+    },
+    "method":"owner.SignWithAddress",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "signature":{
+            "Signer":{
+                "keyType":"ed25519",
+                "data":"7Srm6xY7BOlYyqj535jZziSvKG32O3V26FgBqdcAFpw="
+            },
+            "Signed":"dHXdEV0yb1zf9KxQOQ799/su51mJOhgUNQxqSjIrv/XaBx38alN32YDth/TJWzeFOVYafU+ANlnEP3H4KF2PBg=="
+        }
+    }
+}
 </code></pre>
   * `owner.NewAccount`
     * Creates new account by generating a new key pair and setting the name provided in the request. 
 <pre><code>
 //Parameter List
+{
+    "name":[Name of Account]
+}
 //Response
+{
+    "account":{
+        "type":[Chain Type]
+        "name":[Account Name]
+        "publicKey":[Public Key base64 encoded]
+        "privateKey":[Private Key base64 encoded]
+    }
+}
 //Example
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "name":"Alice"
+    },
+    "method":"owner.NewAccount",
+    "id":123
+}
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "account":{
+            "type":0,
+            "name":"Alice",
+            "publicKey":{
+                "keyType":"ed25519",
+                "data":"5kXw4aaYZArqltewGJIBkXQj4QCY9Qbl8RnJTAbRhwI="
+            },
+            "privateKey":null
+        }
+    }
+}
 </code></pre>
 
 ### Node [`node`]
