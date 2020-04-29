@@ -9,7 +9,6 @@
     + [Node [`node`]](#node-node)
     + [Ethereum [`eth`]](#ethereum-eth)
 
-
 ## Services
 * `broadcast`
 * `tx`
@@ -50,13 +49,13 @@
   4. Iff ii. & iii. are true, then add Signer properties to `action.baseTx` and proceed to broadcast. If any of the above fails, abort broadcasting procedure.
 
 **Methods:**
-  * `broadcast.TxAsync`
-    * Fastest method, returns almost instantly with the `hash`
-    * Does not guarantee the transaction has entered the `Mempool`
-  * `broadcast.TxSync`
-    * Returns when the transaction enters the `Mempool`
-  * `broadcast.TxCommit`
-    * Waits until the transaction to be committed is committed to the block. Does not guarantee a return if the transaction fails
+#### `broadcast.TxAsync`
+  * Fastest method, returns almost instantly with the `hash`
+  * Does not guarantee the transaction has entered the `Mempool`
+#### `broadcast.TxSync`
+  * Returns when the transaction enters the `Mempool`
+#### `broadcast.TxCommit`
+  * Waits until the transaction to be committed is committed to the block. Does not guarantee a return if the transaction fails
 
 <pre><code>
 //Parameter List
@@ -146,8 +145,7 @@
 }
 </code></pre>
 
-Staking:  
-* `tx.ApplyValidator`
+#### `tx.ApplyValidator`
   * Creates a transaction allowing the user's node to apply to become a validator. 
   * User needs to provide a staking address and an amount to contribute. 
 <pre><code>
@@ -192,7 +190,7 @@ Staking:
     }
 }
 </code></pre>
-* `tx.WithdrawReward`
+#### `tx.WithdrawReward`
   * Creates a transaction to withdraw any of the block rewards accumulated by a given validator. 
   * User needs to provide an address for the rewards to be sent to. 
 <pre><code>
@@ -230,7 +228,7 @@ Staking:
     }
 }
 </code></pre>
-* `tx.PurgeValidator`
+#### `tx.PurgeValidator`
   * Creates a transaction to purge a validator from the network.
   * This transaction can only be sent by an administrator.
 <pre><code>
@@ -269,8 +267,9 @@ Staking:
 }
 </code></pre>
 
-ONS (Oneledger Name Service):  
-* `tx.ONS_CreateRawCreate`
+ONS (Oneledger Name Service)
+  
+#### `tx.ONS_CreateRawCreate`
   * Creates a transaction that creates a new domain given a beneficiary address.
 <pre><code>//Parameter List
 {
@@ -314,7 +313,7 @@ ONS (Oneledger Name Service):
     }
 }
 </code></pre> 
-* `tx.ONS_CreateRawUpdate`
+#### `tx.ONS_CreateRawUpdate`
   * Creates a transaction to update the domain specified.
 <pre><code>//Parameter List
 {
@@ -355,7 +354,7 @@ ONS (Oneledger Name Service):
     }
 }
 </code></pre> 
-* `tx.ONS_CreateRawRenew`
+#### `tx.ONS_CreateRawRenew`
   * Creates a transaction to renew a domain by a certain number of blocks. 
   * The number of blocks are determined by the amount of OLT contributed in the request.
 <pre><code>
@@ -400,7 +399,7 @@ ONS (Oneledger Name Service):
     }
 }
 </code></pre>
-* `tx.ONS_CreateRawSale`
+#### `tx.ONS_CreateRawSale`
   * Creates a transaction that changes the status of a domain to be "on sale". 
   * Once the domain is put "on sale", other users will be allowed to purchase the domain.
 <pre><code>
@@ -445,7 +444,7 @@ ONS (Oneledger Name Service):
     }
 }
 </code></pre>
-* `tx.ONS_CreateRawBuy`
+#### `tx.ONS_CreateRawBuy`
   * Creates a transaction that attempts to purchase the domain given in the request.
 <pre><code>
 //Parameter List
@@ -489,7 +488,7 @@ ONS (Oneledger Name Service):
     }
 }
 </code></pre>
-* `tx.ONS_CreateRawSend`
+#### `tx.ONS_CreateRawSend`
   * Creates a transaction that can send funds from an address to a particular domain.
 <pre><code>
 //Parameter List
@@ -531,7 +530,7 @@ ONS (Oneledger Name Service):
     }
 }
 </code></pre>
-* `tx.ONS_CreateRawDeleteSub`
+#### `tx.ONS_CreateRawDeleteSub`
   * Creates a transaction to delete a subdomain. 
 <pre><code>
 //Parameter List
@@ -573,37 +572,30 @@ ONS (Oneledger Name Service):
   * **Public** service to query details from the oneledger network .
 
 **Methods:**
-  * Balance
-    * `query.Balance`
-      * Return the balance of the address provided
-  * ListValidators 
-    * `query.CreateRawExtRedeem`
-      * Returns a list of all validators in the network
-  * List Currencies 
-    * `query.ListCurrencies`
-      * Returns a list of all the currencies supported by the network.
-  * Currency Balance 
-    * `query.ListCurrencies`
-      * Takes an address an a currency as input.
-      * Returns the currency balance for that address
-  * Fee Options 
-    * `query.FeeOptions`
-      * Returns the fee options ,which includes the currency and decimal points used to pay oneledger fees.
-  * List Currencies 
-    * `query.ListCurrencies`
-      * Returns a list of all the currencies supported by the network.
-  * Tx 
-    * `query.Tx`
-      * Takes a oneledger transaction as input.
-      * Return the details for the transaction 
+#### `query.Balance`
+  * Return the balance of the address provided
+#### `query.CreateRawExtRedeem`
+  * Returns a list of all validators in the network
+#### `query.ListCurrencies`
+  * Returns a list of all the currencies supported by the network.
+#### `query.ListCurrencies`
+  * Takes an address an a currency as input.
+  * Returns the currency balance for that address
+#### `query.FeeOptions`
+  * Returns the fee options ,which includes the currency and decimal points used to pay oneledger fees.
+#### `query.ListCurrencies`
+    * Returns a list of all the currencies supported by the network.
+#### `query.Tx`
+  * Takes a oneledger transaction as input.
+  * Return the details for the transaction 
 
 ### Owner [`owner`]
   * **Private** service to maintain accounts on the current node.
   * Provides service to sign transactions using specific accounts. 
 
 **Methods:**
-  * `owner.AddAccount`
-    * Adds an account to the node wallet.
+#### `owner.AddAccount`
+  * Adds an account to the node wallet.
 <pre><code>
 //Parameter List
 {
@@ -640,9 +632,9 @@ ONS (Oneledger Name Service):
     "id":123
 }
 </code></pre>
-  * `owner.GenerateNewAccount`
-    * Generates new account on the node wallet given a name. 
-    * An address will be generated internally.
+#### `owner.GenerateNewAccount`
+  * Generates new account on the node wallet given a name. 
+  * An address will be generated internally.
 <pre><code>
 //Parameter List
 {
@@ -682,8 +674,8 @@ ONS (Oneledger Name Service):
     }
 }
 </code></pre>
-  * `owner.DeleteAccount`
-    * Deletes an account from the node wallet.
+#### `owner.DeleteAccount`
+  * Deletes an account from the node wallet.
 <pre><code>
 //Parameter List
 {
@@ -703,8 +695,8 @@ ONS (Oneledger Name Service):
     "id":123
 }
 </code></pre>
-  * `owner.ListAccounts`
-    * Lists all accounts currently on the node wallet.
+#### `owner.ListAccounts`
+  * Lists all accounts currently on the node wallet.
 <pre><code>
 //Parameter List
 {}
@@ -768,8 +760,8 @@ ONS (Oneledger Name Service):
     }
 }
 </code></pre>
-  * `owner.ListAccountAddresses`
-    * Lists the addresses of each account currently on the node wallet.
+#### `owner.ListAccountAddresses`
+  * Lists the addresses of each account currently on the node wallet.
 <pre><code>
 //Parameter List
 {}
@@ -802,8 +794,8 @@ ONS (Oneledger Name Service):
     }
 }
 </code></pre>
-  * `owner.SignWithAddress`
-    * Signs a raw transaction provided in the request and returns the signature and public key of the account used to sign.
+#### `owner.SignWithAddress`
+  * Signs a raw transaction provided in the request and returns the signature and public key of the account used to sign.
 <pre><code>
 //Parameter List
 {
@@ -845,8 +837,8 @@ ONS (Oneledger Name Service):
     }
 }
 </code></pre>
-  * `owner.NewAccount`
-    * Creates new account by generating a new key pair and setting the name provided in the request. 
+#### `owner.NewAccount`
+  * Creates new account by generating a new key pair and setting the name provided in the request. 
 <pre><code>
 //Parameter List
 {
@@ -891,8 +883,8 @@ ONS (Oneledger Name Service):
   * **Public** service for querying public information about the current node
 
 **Methods:**
-  * `node.NodeName`
-    * Returns the name of the current node. 
+#### `node.NodeName`
+  * Returns the name of the current node. 
 <pre><code>
 //Parameter List
 {}
@@ -917,8 +909,8 @@ ONS (Oneledger Name Service):
     }
 }
 </code></pre>
-  * `node.Address`
-    * Returns the address of the current node.
+#### `node.Address`
+  * Returns the address of the current node.
 <pre><code>
 //Parameter List
 {}
@@ -943,9 +935,9 @@ ONS (Oneledger Name Service):
     }
 }
 </code></pre>
-  * `node.ID`
-    * Returns the ID of the current node.
-    * This will be retrieved internally using the tendermint node key. 
+#### `node.ID`
+  * Returns the ID of the current node.
+  * This will be retrieved internally using the tendermint node key. 
 <pre><code>
 //Parameter List
 {
@@ -977,21 +969,19 @@ ONS (Oneledger Name Service):
   * **Public** service for inter-op transactions (Lock and Redeem ) with the ethereum network .
 
 **Methods:**
-  * Lock
-    * `eth.CreateRawExtLock`
-      * Takes users ethereum adress as input.
-      * Creates an unsigned ethereum transaction for the user.
-    * `eth.CreateRawExtLock`
-      * Takes a signed ethereum transaction as input 
-      * Create and returns a raw oneledger transaction for Lock.
-  * Redeem 
-    * `eth.CreateRawExtRedeem`
-      * Takes a signed ethereum redeem transaction as input .
-      * Create and returns a raw oneledger transaction for redeem.
-  * Tracker Status 
-    * `eth.GetTrackerStatus`
-      * Returns the status of the tracker provided.
-    * `eth.GetFailedTrackerStatus`
-      * Returns the status of the tracker if it failed ,else returns an error
-    * `eth.GetFailedTrackerStatus`
-      * Returns the status of the tracker if it successfully completed  ,else returns an error
+
+#### `eth.CreateRawExtLock`
+  * Takes users ethereum adress as input.
+  * Creates an unsigned ethereum transaction for the user.
+#### `eth.CreateRawExtLock`
+  * Takes a signed ethereum transaction as input 
+  * Create and returns a raw oneledger transaction for Lock.
+#### `eth.CreateRawExtRedeem`
+  * Takes a signed ethereum redeem transaction as input .
+  * Create and returns a raw oneledger transaction for redeem.
+#### `eth.GetTrackerStatus`
+  * Returns the status of the tracker provided.
+#### `eth.GetFailedTrackerStatus`
+  * Returns the status of the tracker if it failed ,else returns an error
+#### `eth.GetFailedTrackerStatus`
+  * Returns the status of the tracker if it successfully completed  ,else returns an error
