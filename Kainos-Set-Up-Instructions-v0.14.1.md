@@ -59,14 +59,14 @@ md5sum olfullnode
 ```
 should get
 ```
- 9dfbb55795c0b3a5bd9ad87c3a590d87  olfullnode
+ 265c95680747d230f65e0943e6197573  olfullnode
 ```
 ```
 md5sum olclient 
 ```
 should get 
 ```
- 171360b33cb0af2fb5537d76f238fc6c  olclient
+ 99905bb2ffd35bd5d1aa977e9e324c89  olclient
 ```
 
 4. Initialize the node 
