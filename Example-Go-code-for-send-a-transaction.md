@@ -1,4 +1,4 @@
-
+### Using keystore concept
 
 ```
 package main
@@ -153,6 +153,147 @@ func main() {
 	}
 	reply := client.TxResponse{}
 
+	err = cli.Call("query.Tx", &req, &reply)
+	fmt.Println("tx: ", reply.Result.Hash.String(), reply.Result.Height)
+
+}
+```
+
+
+### using raw private key 
+
+```
+package main
+
+import (
+	"encoding/hex"
+	"fmt"
+	"math/big"
+	"time"
+
+	"github.com/Oneledger/protocol/action"
+	"github.com/Oneledger/protocol/action/transfer"
+	"github.com/Oneledger/protocol/client"
+	"github.com/Oneledger/protocol/data/balance"
+	"github.com/Oneledger/protocol/data/keys"
+	"github.com/Oneledger/protocol/serialize"
+	"github.com/Oneledger/protocol/utils"
+	"github.com/google/uuid"
+	"github.com/powerman/rpc-codec/jsonrpc2"
+)
+
+func main() {
+
+
+	// ==================================== generate keys =================================================
+
+	pubkey, privkey, err := keys.NewKeyPairFromTendermint()
+	if err != nil {
+		panic(err)
+	}
+
+	// ========================== serialize to store the key and deserialize the key ======================
+	pubkeyStr, _ := serialize.GetSerializer(serialize.JSON).Serialize(pubkey)
+	privkeyStr, _ := serialize.GetSerializer(serialize.JSON).Serialize(privkey)
+	fmt.Println("pubkey: ", string(pubkeyStr))
+	fmt.Println("privkey: ", string(privkeyStr))
+
+	fmt.Println("pubkey: ", pubkey)
+	fmt.Println("privkey: ", privkey)
+
+	pubhandler, err := pubkey.GetHandler()
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("address: ", pubhandler.Address().String())
+
+	// load private key from stored private key bytes.
+	newprivkey := &keys.PrivateKey{}
+	_ = serialize.GetSerializer(serialize.JSON).Deserialize(privkeyStr, newprivkey)
+
+	newPrivHandler, err := newprivkey.GetHandler()
+	if err != nil {
+		panic(err)
+	}
+
+	fmt.Println(newPrivHandler.PubKey().Equal(pubkey))
+
+
+	// ========================= prepare send transaction ===============================================
+	// suppose you get some OLT already
+	h, _ := newPrivHandler.PubKey().GetHandler()
+	from := h.Address()
+	//receiver address
+	to, _ := hex.DecodeString(utils.TrimAddress("0ltdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef"))
+
+	// 1 OLT is with 18 zeros as decimals.
+	value, ok := big.NewInt(0).SetString("1000000000000000000", 10)
+	if !ok {
+		panic("failed to parse value")
+	}
+	// sending 1 OLT.
+	amount := action.Amount{
+		Currency: "OLT",
+		Value:    *(balance.NewAmountFromBigInt(value)),
+	}
+
+	fee := action.Fee{
+		Price: action.Amount{
+			Currency: "OLT",                                                 // only OLT is allowed as fee for now
+			Value:    *balance.NewAmountFromBigInt(big.NewInt(10000000000)), // minimal gas price is 10^-9 OLT
+		},
+		Gas: 40000, // recommend gas by default},
+	}
+
+	newuuid, _ := uuid.NewUUID()
+	send := transfer.Send{
+		From:   from,
+		To:     to,
+		Amount: amount,
+	}
+	data, err := send.Marshal()
+	if err != nil {
+		panic(err)
+	}
+	raw := action.RawTx{
+		Type: action.SEND,
+		Data: data,
+		Fee:  fee,
+		Memo: newuuid.String(), // you can add any information here
+	}
+
+	packet := raw.RawBytes()
+
+	// ============================== sign tx and broadcast =============================================
+
+	signed, err := newPrivHandler.Sign(packet)
+	if err != nil {
+		panic(err)
+	}
+
+
+	cli := jsonrpc2.NewHTTPClient("http://127.0.0.1:26602/jsonrpc")
+
+	response := &client.BroadcastReply{}
+
+	err = cli.Call("broadcast.TxSync", client.BroadcastRequest{
+		RawTx:     packet,
+		Signature: signed,
+		PublicKey: newPrivHandler.PubKey(),
+	}, response)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println("broadcast", response)
+	time.Sleep(5 * time.Second)
+
+	// Query the network for transaction
+	req := client.TxRequest{
+		Hash:  response.TxHash.String(),
+		Prove: true,
+	}
+
+	reply := client.TxResponse{}
 	err = cli.Call("query.Tx", &req, &reply)
 	fmt.Println("tx: ", reply.Result.Hash.String(), reply.Result.Height)
 
