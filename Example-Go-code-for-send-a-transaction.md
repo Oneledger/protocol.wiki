@@ -70,6 +70,12 @@ func main() {
 	}
 	//receiver address
 	to, _ := hex.DecodeString(utils.TrimAddress("0lt63b05eefad9462d6b24a55b261773a3f8c977588"))
+        
+        // verify address
+	toAddr := keys.Address(to)
+	if toAddr.Err() != nil {
+		panic(toAddr.Err())
+	}
 
 	// 1 OLT is with 18 zeros as decimals.
 	value, ok := big.NewInt(0).SetString("1000000000000000000", 10)
