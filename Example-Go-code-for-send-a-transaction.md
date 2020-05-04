@@ -238,6 +238,12 @@ func main() {
 	from := h.Address()
 	//receiver address
 	to, _ := hex.DecodeString(utils.TrimAddress("0ltdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef"))
+        
+        // verify address
+	toAddr := keys.Address(to)
+	if toAddr.Err() != nil {
+		panic(toAddr.Err())
+	}
 
 	// 1 OLT is with 18 zeros as decimals.
 	value, ok := big.NewInt(0).SetString("1000000000000000000", 10)
