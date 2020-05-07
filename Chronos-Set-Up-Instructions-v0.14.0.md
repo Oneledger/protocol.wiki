@@ -23,6 +23,7 @@ git clone "https://github.com/Oneledger/protocol.git"
 4. build the binary 
 ```
 cd protocol
+git checkout v0.14.0
 export GO111MODULE=on && make update && make install_c
 ```
 5. Initialize the node 
