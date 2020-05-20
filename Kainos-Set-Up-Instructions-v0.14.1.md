@@ -47,8 +47,8 @@ sudo apt-get install libleveldb-dev -y
 ```
 2. Download the binary
 ```
-wget https://github.com/Oneledger/protocol/releases/download/v0.14.0/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.14.0/olfullnode
+wget https://github.com/Oneledger/protocol/releases/download/v0.14.1/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.14.1/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
