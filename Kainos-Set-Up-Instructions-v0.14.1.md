@@ -74,8 +74,8 @@ should get
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
-wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/v0.14.0/genesis.json
-wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/v0.14.0/config.toml
+wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/genesis.json
+wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 
@@ -96,9 +96,9 @@ Configure your "config.toml" file to make the network more stable and protect yo
 
 ```
   # Main address for P2P connections
-  p2p_address = "tcp://<your-internal-ip>:26605"
+  p2p_address = "tcp://<your-internal-ip>:38605"
   # Address to advertise for incoming peers to connect to
-  external_p2p_address = "tcp://<your-external-ip>:26605"
+  external_p2p_address = "tcp://<your-external-ip>:38605"
 
 ```
 
@@ -110,7 +110,7 @@ oflullnode show_node_id --ip
 ```
 you will get id like 
 ```
-3c498d34846159daa9fcf265d8a3f4dcd46641d1@127.0.0.1:26605 
+3c498d34846159daa9fcf265d8a3f4dcd46641d1@127.0.0.1:38605 
 ```
 
 configure the sentry and protected node like following
@@ -118,7 +118,7 @@ configure the sentry and protected node like following
 sentry:
 ```
   # List of peers to maintain a persistent connection to
-  persistent_peers = ["<protected-node-id>@<protected-node-ip>:26605"]
+  persistent_peers = ["<protected-node-id>@<protected-node-ip>:38605"]
   # List of peer IDs to keep private (will not be gossiped to other peers)
   private_peer_ids = ["<protected-node-id>"]
 
@@ -127,7 +127,7 @@ sentry:
 protected node:
 ```
   # List of peers to maintain a persistent connection to
-  persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:26605"]
+  persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:38605"]
 ```
 
 
