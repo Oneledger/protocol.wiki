@@ -39,7 +39,7 @@ wget https://github.com/Oneledger/protocol/releases/download/v0.14.1/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
-and then put these binary to under any place of your executable $PATH
+and then put these binary to under any place of your executable $PATH (Example: /usr/local/bin)
 
 2. Verify the binary md5 
 ```
@@ -70,7 +70,32 @@ olfullnode init --genesis genesis.json --node_name "your preferred name" --root 
 ```
 olfullnode node --root ./ 
 ```
+or
 
+5. Run the node in background creating service file
+```
+[Unit]
+Description=olfullnode
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+#User=alertmanager
+#Group=alertmanager
+ExecStart=/usr/local/bin/olfullnode node --root /home/user/OLDATA > /home/user/OLDATA/fullnode.log &
+
+#Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+
+```
+6. start the service file and check the status
+```
+service olfullnode start
+service olfullnode status
+```
 
 ### Docker Image
 TBA
