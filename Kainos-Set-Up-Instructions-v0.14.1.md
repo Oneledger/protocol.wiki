@@ -14,6 +14,8 @@ This document is draft based on Ubuntu 18.04,
 2. Install libraries
 ```
 sudo apt-get install libleveldb-dev libsnappy-dev
+
+sudo apt-get install gcc
 ```
 3. Clone OneLedger protocol repo 
 
