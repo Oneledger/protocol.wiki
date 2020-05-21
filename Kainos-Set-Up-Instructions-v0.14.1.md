@@ -30,11 +30,7 @@ ps: make sure $GOPATH/bin is in your executable $PATH
 
 
 ### Download Released Binary 
-1. Install necessary libraries
-```
-sudo apt-get install libleveldb-dev -y
-```
-2. Download the binary
+1. Download the binary
 ```
 wget https://github.com/Oneledger/protocol/releases/download/v0.14.1/olclient
 wget https://github.com/Oneledger/protocol/releases/download/v0.14.1/olfullnode
@@ -43,7 +39,7 @@ chmod +x olfullnode
 ```
 and then put these binary to under any place of your executable $PATH
 
-3. Verify the binary md5 
+2. Verify the binary md5 
 ```
 md5sum olfullnode 
 ```
@@ -59,7 +55,7 @@ should get
  99905bb2ffd35bd5d1aa977e9e324c89  olclient
 ```
 
-4. Initialize the node 
+3. Initialize the node 
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
@@ -68,7 +64,7 @@ wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/config.to
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 
-5. Run the nodes
+4. Run the nodes
 ```
 olfullnode node --root ./ 
 ```
