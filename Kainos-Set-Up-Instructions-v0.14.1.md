@@ -26,17 +26,6 @@ cd protocol
 git checkout v0.14.1
 export GO111MODULE=on && make update && make install_c
 ```
-5. Initialize the node 
-```
-cd $OLDATA # replace $OLDATA to any place that you want to run the node.
-wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/genesis.json
-wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/config.toml
-olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
-```
-6. Run the nodes
-```
-olfullnode node --root ./ 
-```
 ps: make sure $GOPATH/bin is in your executable $PATH
 
 
