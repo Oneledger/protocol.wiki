@@ -118,6 +118,8 @@ ExecStart=/usr/local/bin/olfullnode node --root /home/user/OLDATA > /home/user/O
 [Install]
 WantedBy=multi-user.target
 
+```
+
 start the service file and check the status
 
 ```
