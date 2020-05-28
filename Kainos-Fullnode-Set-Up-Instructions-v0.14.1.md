@@ -18,22 +18,9 @@ sudo apt-get install libleveldb-dev libsnappy-dev
 
 sudo apt-get install gcc
 ```
-3. Clone OneLedger protocol repo 
-
-```
-git clone "https://github.com/Oneledger/protocol.git"
-```
-4. build the binary 
-```
-cd protocol
-git checkout v0.14.1
-export GO111MODULE=on && make update && make install_c
-```
 ps: make sure $GOPATH/bin is in your executable $PATH
-
-
-### Download Released Binary 
-1. Download the binary
+ 
+3. Download the binary
 ```
 wget https://github.com/Oneledger/protocol/releases/download/v0.14.1/olclient
 wget https://github.com/Oneledger/protocol/releases/download/v0.14.1/olfullnode
@@ -42,7 +29,7 @@ chmod +x olfullnode
 ```
 and then put these binary to under any place of your executable $PATH (Example: /usr/local/bin)
 
-2. Verify the binary md5 
+4. Verify the binary md5 
 ```
 md5sum olfullnode 
 ```
@@ -58,7 +45,7 @@ should get
  99905bb2ffd35bd5d1aa977e9e324c89  olclient
 ```
 
-3. Initialize the node 
+5. Initialize the node 
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
@@ -66,41 +53,6 @@ wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/genesis.j
 wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
-
-4. Run the nodes
-```
-olfullnode node --root ./ 
-```
-or
-
-5. Run the node in background creating service file
-```
-[Unit]
-Description=olfullnode
-Wants=network-online.target
-After=network-online.target
-
-[Service]
-Type=simple
-#User=alertmanager
-#Group=alertmanager
-ExecStart=/usr/local/bin/olfullnode node --root /home/user/OLDATA > /home/user/OLDATA/fullnode.log &
-
-#Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target
-
-```
-6. start the service file and check the status
-```
-service olfullnode start
-service olfullnode status
-```
-
-### Docker Image
-TBA
-
 
 ### P2P configuration
 Configure your "config.toml" file to make the network more stable and protect your nodes.
@@ -141,6 +93,36 @@ protected node:
 ```
   # List of peers to maintain a persistent connection to
   persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:38605"]
+```
+3. Run the nodes
+```
+olfullnode node --root ./ 
+```
+or
+
+3. Run the node in background creating service file
+```
+[Unit]
+Description=olfullnode
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+#User=alertmanager
+#Group=alertmanager
+ExecStart=/usr/local/bin/olfullnode node --root /home/user/OLDATA > /home/user/OLDATA/fullnode.log &
+
+#Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+
+#start the service file and check the status
+```
+service olfullnode start
+service olfullnode status
+
 ```
 
 
