@@ -1,5 +1,6 @@
 ## Summary
-This document explains how to download and setup a OneLedger node for the Kainos Mainnet.
+This document explains how to download and setup a OneLedger Fullnode for the Kainos Mainnet.
+
 
 ## Download and Installation Instructions
 There are 3 ways to setup OneLedger node: 
