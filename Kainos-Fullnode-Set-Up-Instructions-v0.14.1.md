@@ -57,7 +57,7 @@ olfullnode init --genesis genesis.json --node_name "your preferred name" --root 
 ### P2P configuration
 Configure your "config.toml" file to make the network more stable and protect your nodes.
 
-1. if you want your node to be connectable by others through p2p
+6. if you want your node to be connectable by others through p2p
 
 ```
   # Main address for P2P connections
@@ -67,7 +67,7 @@ Configure your "config.toml" file to make the network more stable and protect yo
 
 ```
 
-2. if you want to hide one node with a sentry node.
+7. if you want to hide one node with a sentry node.
 
 get node id with
 ```
@@ -94,14 +94,17 @@ protected node:
   # List of peers to maintain a persistent connection to
   persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:38605"]
 ```
-3. Run the nodes
+8. Run the nodes
 ```
 olfullnode node --root ./ 
 ```
 or
 
-3. Run the node in background creating service file
+8. Run the node in background creating service file:
 ```
+cd /etc/systemd/system
+vim olfullnode.service (Add below content)
+
 [Unit]
 Description=olfullnode
 Wants=network-online.target
@@ -119,12 +122,18 @@ ExecStart=/usr/local/bin/olfullnode node --root /home/user/OLDATA > /home/user/O
 WantedBy=multi-user.target
 
 ```
+Enable the service file
 
+```
+systemctl enable olfullnode.service
+
+```
 start the service file and check the status
 
 ```
 service olfullnode start
 service olfullnode status
+
 ```
 
 
