@@ -3,7 +3,7 @@ This document explains how to download and setup a OneLedger Fullnode for the Ka
 
 
 ## Download and Installation Instructions
-There are 3 ways to setup OneLedger node: 
+There are 3 ways to setup OneLedger kainos Fullnode: 
 
 1. [Build Source Code](#build-source-code)
 2. [GCP Marketplace Image](#build-source-code)
@@ -100,7 +100,7 @@ olfullnode node --root ./
 ```
 or
 
-8. Run the node in background creating service file:
+8. Run the node in background creating systemd service file:
 ```
 cd /etc/systemd/system
 vim olfullnode.service (Add below content)
