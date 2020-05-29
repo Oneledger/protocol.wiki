@@ -136,7 +136,7 @@ service olfullnode status
 
 ### GCP Marketplace Image
 
-1. Run a node on Google Cloud Marketplace now by clicking [here](https://console.cloud.google.com/marketplace/details/chronos-225820/oneledger-mainnet-kainos-node?q=blockchain%20solution%20platform&id=089656f4-5edb-4c56-8628-9b1839f5b1ba)
+1.Run a node on Google Cloud Marketplace now by clicking [here](https://console.cloud.google.com/marketplace/details/chronos-225820/oneledger-mainnet-kainos-node?q=blockchain%20solution%20platform&id=089656f4-5edb-4c56-8628-9b1839f5b1ba)
 
 2.Deploy OneLedger Kainos Mainnet Fullnode
 
@@ -145,6 +145,23 @@ service olfullnode status
 * Choose a machine type with at least 7.5GB of RAM; GCP charges you only based on the number of cores you choose, we recommend using 2 vCPUs
 * You can keep all other fields set to the default values
 * Click Deploy
+```
+
+3.Now you are up and running. Click on SSH to run your node.
+
+4.Once the SSH Client is launched 
+
+```
+cd /opt/.olfullnode
+sudo mv genesis.json /opt/.olfullnode/data
+sudo olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./
+
+```
+start the service file and check the status
+
+```
+service olfullnode start
+service olfullnode status
 ```
 
 
