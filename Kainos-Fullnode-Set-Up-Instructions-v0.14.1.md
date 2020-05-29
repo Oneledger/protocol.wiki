@@ -136,5 +136,5 @@ service olfullnode status
 
 ### GCP Marketplace Image
 
-1. Run a node on Google Cloud Marketplace now by clicking [here](https://console.cloud.google.com/marketplace/details/chronos-225820/oneledger-mainnet-kainos-node?q=blockchain%20solution%20platform&id=089656f4-5edb-4c56-8628-9b1839f5b1ba&project=chronos-225820&organizationId=216439376683)
+1. Run a node on Google Cloud Marketplace now by clicking [here](https://console.cloud.google.com/marketplace/details/chronos-225820/oneledger-mainnet-kainos-node?q=blockchain%20solution%20platform&id=089656f4-5edb-4c56-8628-9b1839f5b1ba)
 
