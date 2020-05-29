@@ -6,7 +6,7 @@ This document explains how to download and setup a OneLedger Fullnode for the Ka
 There are 3 ways to setup OneLedger kainos Fullnode: 
 
 1. [Build Source Code](#build-source-code)
-2. [GCP Marketplace Image](#build-source-code)
+2. [GCP Marketplace Image](#gcp-marketplace-image)
 3. [Docker Image](#docker-image)
 
 ### Build source code
