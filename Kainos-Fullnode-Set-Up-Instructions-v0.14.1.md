@@ -163,4 +163,27 @@ service olfullnode start
 service olfullnode status
 ```
 
+### Docker Image
 
+1. Install docker in your machine.
+
+```
+sudo apt-get update
+sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add –
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu  $(lsb_release -cs)  stable"
+sudo apt-get update
+sudo apt-get install docker-ce
+```
+
+2. Now pull kainos Fullnode docker image from dockerhub.
+
+```
+docker pull oneledgertech/kainos
+```
+
+3. Now run the docker image to start kainos Fullnode.
+ 
+```
+docker run -it "image-id" /bin/bash
+```
