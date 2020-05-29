@@ -155,7 +155,6 @@ service olfullnode status
 cd /opt/.olfullnode
 sudo mv genesis.json /opt/.olfullnode/data
 sudo olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./
-
 ```
 start the service file and check the status
 
