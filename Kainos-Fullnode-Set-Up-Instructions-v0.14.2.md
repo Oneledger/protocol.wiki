@@ -22,8 +22,8 @@ ps: make sure $GOPATH/bin is in your executable $PATH
  
 3. Download the binary
 ```
-wget https://github.com/Oneledger/protocol/releases/download/v0.14.1/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.14.1/olfullnode
+wget https://github.com/Oneledger/protocol/releases/download/v0.14.2/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.14.2/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
@@ -35,14 +35,14 @@ md5sum olfullnode
 ```
 should get
 ```
- 265c95680747d230f65e0943e6197573  olfullnode
+ 947385c513dfef687c01ef5edf797b2c  olfullnode
 ```
 ```
 md5sum olclient 
 ```
 should get 
 ```
- 99905bb2ffd35bd5d1aa977e9e324c89  olclient
+ a45a8cb0b47352f158f4ccd781f6f060  olclient
 ```
 
 5. Initialize the node 
