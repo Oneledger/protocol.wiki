@@ -71,7 +71,7 @@ Configure your "config.toml" file to make the network more stable and protect yo
 
 get node id with
 ```
-oflullnode show_node_id --ip
+ofullnode show_node_id --ip
 ```
 you will get id like 
 ```
