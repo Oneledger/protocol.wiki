@@ -6,7 +6,7 @@ Telegram (Chronos): <https://t.me/joinchat/Iu1vKxPXLqUdhUqtuDTD5w>
 For any other community issues, please see our general OneLedger sites:
 
 Website: <https://oneledger.io><br/>
-Telegram (official): <https://oneledger.io><br/>
+Telegram (official): <https://t.me/oneledger><br/>
 Telegram (announcement): <https://t.me/oneledger_official><br/>
 Twitter: <https://twitter.com/OneLedgerTech><br/>
 Github: <https://github.com/Oneledger/><br/>
