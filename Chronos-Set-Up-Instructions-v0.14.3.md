@@ -23,14 +23,14 @@ git clone "https://github.com/Oneledger/protocol.git"
 4. build the binary 
 ```
 cd protocol
-git checkout v0.14.0
+git checkout v0.14.3
 export GO111MODULE=on && make update && make install_c
 ```
 5. Initialize the node 
 ```
 cd $OLDATA # replace $OLDATA to any place that you want to run the node.
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/v0.14.0/genesis.json
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/v0.14.0/config.toml
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/genesis.json
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 6. Run the nodes
@@ -74,8 +74,8 @@ should get
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/v0.14.0/genesis.json
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/v0.14.0/config.toml
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/genesis.json
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 
