@@ -30,14 +30,14 @@ md5sum olfullnode
 ```
 should get
 ```
- 947385c513dfef687c01ef5edf797b2c  olfullnode
+ d37331bed6f4a4cc8b71a02838db0a9f  olfullnode
 ```
 ```
 md5sum olclient 
 ```
 should get 
 ```
- a45a8cb0b47352f158f4ccd781f6f060  olclient
+ 1b913962ea603469869a7501c409d76f  olclient
 ```
 
 5. Initialize the node 
@@ -48,58 +48,10 @@ wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/genesis.j
 wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
-### Download Released Binary 
-1. Install necessary libraries
-```
-sudo apt-get install libleveldb-dev -y
-```
-2. Download the binary
-```
-wget https://github.com/Oneledger/protocol/releases/download/v0.14.0/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.14.0/olfullnode
-chmod +x olclient
-chmod +x olfullnode
-```
-and then put these binary to under any place of your executable $PATH
-
-3. Verify the binary md5 
-```
-md5sum olfullnode 
-```
-should get
-```
- 9dfbb55795c0b3a5bd9ad87c3a590d87  olfullnode
-```
-```
-md5sum olclient 
-```
-should get 
-```
- 171360b33cb0af2fb5537d76f238fc6c  olclient
-```
-
-4. Initialize the node 
-```
-export OLDATA="any place that you want to run the node"
-cd $OLDATA 
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/genesis.json
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/config.toml
-olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
-```
-
-5. Run the nodes
-```
-olfullnode node --root ./ 
-```
-
-### Docker Image
-TBA
-
-
 ### P2P configuration
 Configure your "config.toml" file to make the network more stable and protect your nodes.
 
-1. if you want your node to be connectable by others through p2p.
+6. if you want your node to be connectable by others through p2p
 
 ```
   # Main address for P2P connections
@@ -109,17 +61,17 @@ Configure your "config.toml" file to make the network more stable and protect yo
 
 ```
 
-2. if you want to hide one node with a sentry node.
+7. if you want to hide one node with a sentry node.
 
-Get node id with
+get node id with
 ```
-oflullnode show_node_id --ip
+olfullnode show_node_id --ip
 ```
-
 you will get id like 
 ```
 3c498d34846159daa9fcf265d8a3f4dcd46641d1@127.0.0.1:26605 
 ```
+
 configure the sentry and protected node like following
 
 sentry:
@@ -136,5 +88,96 @@ protected node:
   # List of peers to maintain a persistent connection to
   persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:26605"]
 ```
+8. Run the nodes
+```
+olfullnode node --root ./ 
+```
+or
 
+8. Run the node in background creating systemd service file:
+```
+cd /etc/systemd/system
+vim olfullnode.service (Add below content)
 
+[Unit]
+Description=olfullnode
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+#User=alertmanager
+#Group=alertmanager
+ExecStart=/usr/local/bin/olfullnode node --root /home/user/OLDATA > /home/user/OLDATA/fullnode.log &
+
+#Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+
+```
+Enable the service file
+
+```
+systemctl enable olfullnode.service
+```
+start the service file and check the status
+
+```
+service olfullnode start
+service olfullnode status
+```
+
+### GCP Marketplace Image
+
+1. Run a node on Google Cloud Marketplace now by clicking [here](https://console.cloud.google.com/marketplace/details/chronos-225820/olfullnode?project=chronos-225820)
+
+2. Deploy OneLedger chronos Testnet Fullnode
+
+```
+* Choose the name from your OneLedger instance 
+* Choose a machine type with at least 7.5GB of RAM; GCP charges you only based on the number of cores you choose, we recommend using 2 vCPUs
+* You can keep all other fields set to the default values
+* Click Deploy
+```
+
+3. Now you are up and running. Click on SSH to run your node.
+
+4. Once the SSH Client is launched 
+
+```
+cd /opt/.olfullnode
+sudo mv genesis.json /opt/.olfullnode/data
+sudo olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./
+```
+start the service file and check the status
+
+```
+service olfullnode start
+service olfullnode status
+```
+
+### Docker Image
+
+1. Install docker in your machine.
+
+```
+sudo apt-get update
+sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add –
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu  $(lsb_release -cs)  stable"
+sudo apt-get update
+sudo apt-get install docker-ce
+```
+
+2. Now pull chronos Fullnode docker image from dockerhub.
+
+```
+docker pull oneledgertech/chronos
+```
+
+3. Now run the docker image to start chronos Fullnode.
+ 
+```
+docker run -it "image-id" /bin/bash
+```
