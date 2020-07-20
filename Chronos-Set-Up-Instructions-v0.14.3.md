@@ -130,7 +130,7 @@ service olfullnode status
 
 ### GCP Marketplace Image
 
-1. Run a node on Google Cloud Marketplace now by clicking [here](https://console.cloud.google.com/marketplace/details/chronos-225820/olfullnode?project=chronos-225820)
+1. Run a node on Google Cloud Marketplace now by clicking [here](https://console.cloud.google.com/marketplace/details/chronos-225820/olfullnode?q=blockchain%20oneledger&id=9a005cb4-ca77-4e72-93d2-71eff0e29d53&project=chronos-225820)
 
 2. Deploy OneLedger chronos Testnet Fullnode
 
