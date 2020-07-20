@@ -5,7 +5,7 @@ This document explains how to download and setup a OneLedger node for the Chrono
 There are 3 ways to setup OneLedger node: 
 
 1. [Build Source Code](#build-source-code)
-2. [Download Released Binary](#build-source-code)
+2. [GCP Marketplace Image](#gcp-marketplace-image)
 3. [Docker Image](#docker-image)
 
 ### Build source code
@@ -15,31 +15,39 @@ This document is draft based on Ubuntu 18.04,
 ```
 sudo apt-get install libleveldb-dev libsnappy-dev
 ```
-3. Clone OneLedger protocol repo 
+3. Download the binary
+```
+wget https://github.com/Oneledger/protocol/releases/download/v0.14.3/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.14.3/olfullnode
+chmod +x olclient
+chmod +x olfullnode
+```
+and then put these binary to under any place of your executable $PATH (Example: /usr/local/bin)
 
+4. Verify the binary md5 
 ```
-git clone "https://github.com/Oneledger/protocol.git"
+md5sum olfullnode 
 ```
-4. build the binary 
+should get
 ```
-cd protocol
-git checkout v0.14.3
-export GO111MODULE=on && make update && make install_c
+ 947385c513dfef687c01ef5edf797b2c  olfullnode
 ```
+```
+md5sum olclient 
+```
+should get 
+```
+ a45a8cb0b47352f158f4ccd781f6f060  olclient
+```
+
 5. Initialize the node 
 ```
-cd $OLDATA # replace $OLDATA to any place that you want to run the node.
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/genesis.json
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/config.toml
+export OLDATA="any place that you want to run the node"
+cd $OLDATA 
+wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/genesis.json
+wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
-6. Run the nodes
-```
-olfullnode node --root ./ 
-```
-ps: make sure $GOPATH/bin is in your executable $PATH
-
-
 ### Download Released Binary 
 1. Install necessary libraries
 ```
