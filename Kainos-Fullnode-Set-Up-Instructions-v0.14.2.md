@@ -125,13 +125,13 @@ WantedBy=multi-user.target
 Enable the service file
 
 ```
-systemctl enable olfullnode.service
+sudo systemctl enable olfullnode.service
 ```
 start the service file and check the status
 
 ```
-service olfullnode start
-service olfullnode status
+sudo service olfullnode start
+sudo service olfullnode status
 ```
 
 ### GCP Marketplace Image
@@ -154,13 +154,15 @@ service olfullnode status
 ```
 cd /opt/.olfullnode
 sudo mv genesis.json /opt/.olfullnode/data
+cd data
 sudo olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./
 ```
 start the service file and check the status
 
 ```
-service olfullnode start
-service olfullnode status
+cd /opt/.olfullnode/data
+sudo service olfullnode start
+sudo olfullnode status
 ```
 
 ### Docker Image
