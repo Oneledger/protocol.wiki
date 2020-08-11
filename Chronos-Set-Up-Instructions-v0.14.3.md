@@ -43,7 +43,7 @@ should get
 5. Initialize the node 
 ```
 export OLDATA="any place that you want to run the node"
-cd $OLDATA 
+cd $OLDATA
 wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/genesis.json
 wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
@@ -95,8 +95,8 @@ olfullnode node --root ./
 or
 
 8. Run the node in background creating systemd service file:
-
-(Assuming "olfullnode" binary is located in $PATH /usr/local/bin. To append the fullnode log check the path where you run the node.)
+   
+   (Assuming "olfullnode" binary is located in $PATH /usr/local/bin. To append the fullnode log check the path where you run the node.)
 ```
 cd /etc/systemd/system
 vim olfullnode.service (Add below content)
@@ -110,7 +110,7 @@ After=network-online.target
 Type=simple
 #User=alertmanager
 #Group=alertmanager
-ExecStart=/usr/local/bin/olfullnode node --root /home/user/OLDATA > /home/user/OLDATA/fullnode.log &
+ExecStart=/usr/local/bin/olfullnode node --root /home/user/$OLDATA > /home/user/$OLDATA/fullnode.log &
 
 #Restart=on-failure
 
