@@ -44,8 +44,8 @@ should get
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
-wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/genesis.json
-wget https://raw.githubusercontent.com/Oneledger/kainos-genesis/master/config.toml
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/genesis.json
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 ### P2P configuration
