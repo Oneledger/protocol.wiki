@@ -95,6 +95,7 @@ olfullnode node --root ./
 or
 
 8. Run the node in background creating systemd service file:
+
 (Assuming "olfullnode" binary is located in $PATH /usr/local/bin. To append the fullnode log check the path where you run the node.)
 ```
 cd /etc/systemd/system
