@@ -96,7 +96,7 @@ or
 
 8. Run the node in background creating systemd service file:
    
-   (Assuming "olfullnode" binary is located in $PATH /usr/local/bin. To append the fullnode log check the path where you run the fullnode.)
+   (Assuming "olfullnode" binary is located in $PATH **/usr/local/bin**. To append the fullnode log check the path where you run the fullnode.)
 ```
 cd /etc/systemd/system
 vim olfullnode.service (Add below content)
@@ -110,7 +110,7 @@ After=network-online.target
 Type=simple
 #User=alertmanager
 #Group=alertmanager
-ExecStart=/usr/local/bin/olfullnode node --root </path/to/fullnode> > </path/to/fullnode>/fullnode.log &
+ExecStart=/usr/local/bin/olfullnode node --root **</path/to/fullnode>** > **</path/to/fullnode>**/fullnode.log &
 
 #Restart=on-failure
 
