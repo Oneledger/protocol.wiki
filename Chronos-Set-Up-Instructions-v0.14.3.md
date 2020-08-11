@@ -109,7 +109,7 @@ After=network-online.target
 Type=simple
 #User=alertmanager
 #Group=alertmanager
-ExecStart=/usr/local/bin/olfullnode node --root /home/user/$OLDATA > /home/user/$OLDATA/fullnode.log &
+ExecStart=/usr/local/bin/olfullnode node --root /home/user/OLDATA > /home/user/OLDATA/fullnode.log &
 
 #Restart=on-failure
 
