@@ -42,7 +42,7 @@ should get
 
 5. Initialize the node 
 ```
-export OLDATA="any place that you want to run the node"
+export OLDATA="any place that you want to run the fullnode"
 cd $OLDATA
 wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/genesis.json
 wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/config.toml
