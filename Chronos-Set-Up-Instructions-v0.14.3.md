@@ -110,7 +110,7 @@ After=network-online.target
 Type=simple
 #User=alertmanager
 #Group=alertmanager
-ExecStart=/usr/local/bin/olfullnode node --root **</path/to/fullnode>** > **</path/to/fullnode>**/fullnode.log &
+ExecStart=/usr/local/bin/olfullnode node --root <**/path/to/fullnode**> > </path/to/fullnode>/fullnode.log &
 
 #Restart=on-failure
 
