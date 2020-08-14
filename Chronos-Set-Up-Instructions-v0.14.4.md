@@ -17,8 +17,8 @@ sudo apt-get install libleveldb-dev libsnappy-dev
 ```
 3. Download the binary
 ```
-wget https://github.com/Oneledger/protocol/releases/download/v0.14.3/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.14.3/olfullnode
+wget https://github.com/Oneledger/protocol/releases/download/v0.14.4/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.14.4/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
