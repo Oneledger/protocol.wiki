@@ -1,6 +1,6 @@
 [Home](Home)
 
-## Kainos v0.14.2
+## Kratos v0.15.1
 
 [Set Up Instructions](Kainos-Fullnode-Set-Up-Instructions-v0.14.2)
 
