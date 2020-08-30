@@ -22,8 +22,8 @@ ps: make sure $GOPATH/bin is in your executable $PATH
  
 3. Download the binary
 ```
-wget https://github.com/Oneledger/protocol/releases/download/v0.15.1/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.15.1/olfullnode
+wget https://github.com/Oneledger/protocol/releases/download/v0.15.2/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.15.2/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
