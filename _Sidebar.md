@@ -4,8 +4,8 @@
 
 [Set Up Instructions](Kratos-Fullnode-Set-Up-Instructions-v0.15.1)
 
-[Tutorial](Kainos-Tutorial-v0.14.2)
+[Tutorial](Kratos-Tutorial-v0.15.1)
 
-[RPC](Kainos-RPC-v0.14.2)
+[RPC](Kratos-RPC-v0.15.1)
 
 [Contact Information](Contact-Information)
