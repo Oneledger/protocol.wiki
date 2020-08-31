@@ -309,4 +309,4 @@ And you should see result similar to below:
 Accounts from Secure Wallet:
 Address: YourAccountAddressWith0ltPrefix    Balance: 3000000.9998929 OLT
 ```
-The amount we withdrawn is back to the address.
+The amount is back to the address.
