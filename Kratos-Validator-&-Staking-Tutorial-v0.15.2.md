@@ -10,7 +10,7 @@ This tutorial will provide key information about becoming a Validator on the Kra
 
 > Every validator can only have one stake address at one time, you need to unstake and withdraw all the OLT first in order to change the stake address. It takes 150000 blocks “maturity time” (roughly 30 days) to let one be able to withdraw OLT after unstaking. This will be elaborated later in this document.
 
-> If there is any permission issue please add "sudo" to the command, otherwise it's not needed.
+> Depending on the setup of fullnode, if there is any permission issue please add "sudo" to the command, otherwise it's not needed.
 
 ## Pre-requisites
 - Have a full node running (Please check [Kratos-Fullnode-Set-Up-Instructions-v0.15.2](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.15.2))
