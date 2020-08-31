@@ -6,7 +6,7 @@
 
 [Tutorial](Kratos-Tutorial-v0.15.2)
 
-[Validator & Staking Tutorial](Kratos-Validator-&-Staking-Tutorial-v0.15.2)
+[Validator & Staking](Kratos-Validator-&-Staking-Tutorial-v0.15.2)
 
 [RPC](Kratos-RPC-v0.15.2)
 
