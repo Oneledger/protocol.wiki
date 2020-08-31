@@ -5,22 +5,13 @@ This document explains how to download and setup a OneLedger Fullnode for the Kr
 ## Download and Installation Instructions
 There are 3 ways to setup OneLedger kratos Fullnode: 
 
-1. [Build Source Code](#build-source-code)
+1. [Setup using binaries](#setup-using-binaries)
 2. [GCP Marketplace Image](#gcp-marketplace-image)
 3. [Docker Image](#docker-image)
 
-### Build source code
+### Setup using binaries
 This document is draft based on Ubuntu 18.04,
-1. Install golang v0.13+ following [instruction](https://golang.org/doc/install)
-2. Install libraries
-```
-sudo apt-get install libleveldb-dev libsnappy-dev
-
-sudo apt-get install gcc
-```
-ps: make sure $GOPATH/bin is in your executable $PATH
- 
-3. Download the binary
+1. Download the binaries
 ```
 wget https://github.com/Oneledger/protocol/releases/download/v0.15.2/olclient
 wget https://github.com/Oneledger/protocol/releases/download/v0.15.2/olfullnode
@@ -28,13 +19,13 @@ chmod +x olclient
 chmod +x olfullnode
 ```
 
-4. Check the executable path
+2. Check the executable path
 ```
 echo $PATH
 ```
-and then put these binary to under any place of your executable $PATH
+put these binaries under any place of your executable $PATH
 
-5. Verify the binary md5 
+3. Verify the binary md5 
 ```
 md5sum olfullnode 
 ```
@@ -50,7 +41,7 @@ should get
  bfecfa151f2b13a8abd53a7509dc9b84  olclient
 ```
 
-6. Initialize the node 
+4. Initialize the node 
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
@@ -62,7 +53,7 @@ olfullnode init --genesis genesis.json --node_name "your preferred name" --root 
 ### P2P configuration
 Configure your "config.toml" file to make the network more stable and protect your nodes.
 
-7. if you want your node to be connectable by others through p2p
+5. if you want your node to be connectable by others through p2p
 
 ```
   # Main address for P2P connections
@@ -72,7 +63,7 @@ Configure your "config.toml" file to make the network more stable and protect yo
 
 ```
 
-8. if you want to hide one node with a sentry node.
+6. if you want to hide one node with a sentry node.
 
 get node id with
 ```
@@ -99,13 +90,13 @@ protected node:
   # List of peers to maintain a persistent connection to
   persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:38605"]
 ```
-9. Run the nodes
+7. Run the nodes
 ```
 olfullnode node --root ./ 
 ```
 or
 
-10. Run the node in background creating systemd service file:
+8. Run the node in background creating systemd service file:
 - Replace `/PATH/TO/olfullnode` with the actual absolute path of olfullnode binary, this path should be a literate one, without any environment variables.
 - Replace `/PATH/TO/OLDATA` with the actual absolute path of OLDATA(where you want to run the fullnode, should already have been set up when initializing the node), this path should be a literate one, without any environment variables.
 ```
