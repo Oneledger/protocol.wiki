@@ -37,7 +37,7 @@ olclient validatorset
 ```
 
 The result should be similar to the below:
-> actual info in Kratos may be different, this is just for the tutorial purpose
+> Actual info in Kratos may be different, this is just for the tutorial purpose
 
 ```
 Active true
@@ -70,7 +70,10 @@ Height 15505
 ## Become a validator
 In order to participate in voting, and to get rewards, one needs to stake OLT and become a validator.
 
-⚠️ For commands that send transactions to the blockchain network, there may be a message saying Checking the transaction result... , depending on the network condition, this message may persist for no more than 20 seconds. During such time, if the transaction is committed, a new message saying `Transaction is committed!` will popup. If the transaction has not been committed in 20 seconds, another message saying `Transaction failed to be committed in time! Please check later with command: [olclient check_commit] with tx hash` will popup.
+⚠️ For commands that send transactions to the blockchain network, there may be a message saying `Checking the transaction result...` , depending on the network condition, this message may persist for no more than 20 seconds. 
+
+During such time, if the transaction is committed, a new message saying `Transaction is committed!` will popup. If the transaction has not been committed in 20 seconds, another message saying `Transaction failed to be committed in time! Please check later with command: [olclient check_commit] with tx hash` will popup.
+
 One can always manually check for the committing status by this command: `olclient check_commit --hash YourTransactionHash`
 
 Below are instructions to stake, unstake and withdraw.
@@ -81,7 +84,7 @@ Command to stake:
 ```
 olclient delegation stake --amount 3000000 --address YourAccountAddressWithout0ltPrefix --password YourPassword
 ```
-After the transaction is passed, we wait for 15 seconds to let the network update the validator set.
+After the transaction is passed, we wait for 15 seconds to let the network update info.
 
 And we can check the result in validator set:
 
@@ -153,7 +156,7 @@ Command:
 ```
 olclient delegation unstake --amount 1000000 --address YourAccountAddressWithout0ltPrefix --password YourPassword
 ```
-After the transaction is passed, we wait for 15 seconds to let the network update the validator set.
+After the transaction is passed, we wait for 15 seconds to let the network update info.
 
 And we can check the result in validator set:
 ```
@@ -219,7 +222,7 @@ Command:
 ```
 olclient delegation unstake --amount 2000000 --address YourAccountAddressWithout0ltPrefix --password YourPassword
 ```
-After the transaction is passed, we wait for 15 seconds to let the network update the validator set.
+After the transaction is passed, we wait for 15 seconds to let the network update info.
 
 And we can check the result in validator set:
 
@@ -286,7 +289,7 @@ And we can run withdraw command:
 ```
 olclient delegation withdraw --amount 3000000 --address YourAccountAddressWithout0ltPrefix --password YourPassword
 ```
-After the transaction is passed, we wait for 15 seconds to let the network update
+After the transaction is passed, we wait for 15 seconds to let the network update info.
 
 And we can check stake status again, the result should be similar to the below:
 ```
