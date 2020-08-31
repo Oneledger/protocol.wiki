@@ -197,6 +197,8 @@ docker ps
 
 ```
 docker exec -it "Container-id" bash
+
+cd /home/node/go/data
 ```
 
 
