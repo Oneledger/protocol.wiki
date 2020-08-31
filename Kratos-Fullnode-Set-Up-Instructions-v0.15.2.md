@@ -27,9 +27,14 @@ wget https://github.com/Oneledger/protocol/releases/download/v0.15.2/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
-and then put these binary to under any place of your executable $PATH (Example: /usr/local/bin)
 
-4. Verify the binary md5 
+4. Check the executable path
+```
+echo $PATH
+```
+and then put these binary to under any place of your executable $PATH
+
+5. Verify the binary md5 
 ```
 md5sum olfullnode 
 ```
@@ -45,7 +50,7 @@ should get
  dc16ec99c9364703a0e67b4ce3484dc3  olclient
 ```
 
-5. Initialize the node 
+6. Initialize the node 
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
@@ -57,7 +62,7 @@ olfullnode init --genesis genesis.json --node_name "your preferred name" --root 
 ### P2P configuration
 Configure your "config.toml" file to make the network more stable and protect your nodes.
 
-6. if you want your node to be connectable by others through p2p
+7. if you want your node to be connectable by others through p2p
 
 ```
   # Main address for P2P connections
@@ -67,7 +72,7 @@ Configure your "config.toml" file to make the network more stable and protect yo
 
 ```
 
-7. if you want to hide one node with a sentry node.
+8. if you want to hide one node with a sentry node.
 
 get node id with
 ```
@@ -94,13 +99,13 @@ protected node:
   # List of peers to maintain a persistent connection to
   persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:38605"]
 ```
-8. Run the nodes
+9. Run the nodes
 ```
 olfullnode node --root ./ 
 ```
 or
 
-8. Run the node in background creating systemd service file:
+10. Run the node in background creating systemd service file:
 ```
 cd /etc/systemd/system
 sudo vim olfullnode.service (Add below content)
