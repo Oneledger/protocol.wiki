@@ -106,6 +106,8 @@ olfullnode node --root ./
 or
 
 10. Run the node in background creating systemd service file:
+- Replace `/PATH/TO/olfullnode` with the actual absolute path of olfullnode binary, this path should be a literate one, without any environment variables.
+- Replace `/PATH/TO/OLDATA` with the actual absolute path of OLDATA(where you want to run the fullnode, should already have been set up when initializing the node), this path should be a literate one, without any environment variables.
 ```
 cd /etc/systemd/system
 sudo vim olfullnode.service (Add below content)
@@ -119,7 +121,7 @@ After=network-online.target
 Type=simple
 #User=alertmanager
 #Group=alertmanager
-ExecStart=/usr/local/bin/olfullnode node --root /home/user/OLDATA > /home/user/OLDATA/fullnode.log &
+ExecStart=/PATH/TO/olfullnode node --root /PATH/TO/OLDATA > /PATH/TO/OLDATA/fullnode.log &
 
 #Restart=on-failure
 
