@@ -181,10 +181,23 @@ sudo apt-get install docker-ce
 docker pull oneledgertech/kratos
 ```
 
-3. Now run the docker image to start kratos Fullnode.
+3. Now run the docker image to start kratos Fullnode inside a docker container.
  
 ```
-docker run -it "image-id" /bin/bash
+docker run -d -p 8000:80 "image-id" (Use available port)
 ```
+
+4. List out the container where our kratos image is running
+
+```
+docker ps 
+```
+
+5. Now connect to docker container
+
+```
+docker exec -it "Container-id" bash
+```
+
 
 
