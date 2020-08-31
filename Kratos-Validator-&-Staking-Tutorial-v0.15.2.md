@@ -21,7 +21,7 @@ Before staking, we need to check the current validator set in Kratos network, an
 - If there are fewer than 16 active validators in the network then we need to stake at least 3 Million OLT to become a validator.
 - If there are already 16 active validators in the network then we need to stake more than at least one of them to become a validator.
 
-⚠️ In this document we will assume that there are fewer than 16 validators in the network, so a minimal staking amount of 3 Million OLT will be enough.
+> In this document we will assume that there are fewer than 16 validators in the network, so a minimal staking amount of 3 Million OLT will be enough.
 
 ```
 cd $OLDATA
