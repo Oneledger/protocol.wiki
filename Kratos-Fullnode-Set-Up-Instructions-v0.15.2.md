@@ -10,7 +10,7 @@ There are 3 ways to setup OneLedger kratos Fullnode:
 3. [Docker Image](#docker-image)
 
 ### Setup using binaries
-This document is draft based on Ubuntu 18.04,
+This document is drafted based on Ubuntu 18.04,
 1. Download the binaries
 ```
 wget https://github.com/Oneledger/protocol/releases/download/v0.15.2/olclient
@@ -50,87 +50,86 @@ wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/config.to
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 
-### P2P configuration
+5. P2P configuration
 Configure your "config.toml" file to make the network more stable and protect your nodes.
 
-5. if you want your node to be connectable by others through p2p
+  - if you want your node to be connectable by others through p2p
 
-```
-  # Main address for P2P connections
-  p2p_address = "tcp://<your-internal-ip>:38605"
-  # Address to advertise for incoming peers to connect to
-  external_p2p_address = "tcp://<your-external-ip>:38605"
+    ```
+    # Main address for P2P connections
+    p2p_address = "tcp://<your-internal-ip>:38605"
+    # Address to advertise for incoming peers to connect to
+    external_p2p_address = "tcp://<your-external-ip>:38605"
 
-```
+    ```
 
-6. if you want to hide one node with a sentry node.
+  - if you want to hide one node with a sentry node.
 
-get node id with
-```
-olfullnode show_node_id --ip
-```
-you will get id like 
-```
-3c498d34846159daa9fcf265d8a3f4dcd46641d1@127.0.0.1:38605 
-```
+    get node id with
+    ```
+    olfullnode show_node_id --ip
+    ```
+    you will get id like 
+    ```
+    3c498d34846159daa9fcf265d8a3f4dcd46641d1@127.0.0.1:38605 
+    ```
 
-configure the sentry and protected node like following
+    configure the sentry and protected node like following
 
-sentry:
-```
-  # List of peers to maintain a persistent connection to
-  persistent_peers = ["<protected-node-id>@<protected-node-ip>:38605"]
-  # List of peer IDs to keep private (will not be gossiped to other peers)
-  private_peer_ids = ["<protected-node-id>"]
+    sentry:
+    ```
+      # List of peers to maintain a persistent connection to
+      persistent_peers = ["<protected-node-id>@<protected-node-ip>:38605"]
+      # List of peer IDs to keep private (will not be gossiped to other peers)
+      private_peer_ids = ["<protected-node-id>"]
 
-```
+    ```
 
-protected node:
-```
-  # List of peers to maintain a persistent connection to
-  persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:38605"]
-```
-7. Run the nodes
-```
-olfullnode node --root ./ 
-```
-or
+    protected node:
+    ```
+      # List of peers to maintain a persistent connection to
+      persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:38605"]
+    ```
+6. Run the node
+  - Directly run the node
+    ```
+    olfullnode node --root ./ 
+    ```
+  - Or you can run the node in background by creating systemd service file
+    - Replace `/PATH/TO/olfullnode` with the actual absolute path of olfullnode binary, this path should be a literate one, without any environment variables.
+    - Replace `/PATH/TO/OLDATA` with the actual absolute path of OLDATA(where you want to run the fullnode, should already have been set up when initializing the node), this path should be a literate one, without any environment variables.
+    ```
+    cd /etc/systemd/system
+    sudo vim olfullnode.service (Add below content)
 
-8. Run the node in background creating systemd service file:
-- Replace `/PATH/TO/olfullnode` with the actual absolute path of olfullnode binary, this path should be a literate one, without any environment variables.
-- Replace `/PATH/TO/OLDATA` with the actual absolute path of OLDATA(where you want to run the fullnode, should already have been set up when initializing the node), this path should be a literate one, without any environment variables.
-```
-cd /etc/systemd/system
-sudo vim olfullnode.service (Add below content)
+    [Unit]
+    Description=olfullnode
+    Wants=network-online.target
+    After=network-online.target
 
-[Unit]
-Description=olfullnode
-Wants=network-online.target
-After=network-online.target
+    [Service]
+    Type=simple
+    #User=alertmanager
+    #Group=alertmanager
+    ExecStart=/PATH/TO/olfullnode node --root /PATH/TO/OLDATA > /PATH/TO/OLDATA/fullnode.log &
 
-[Service]
-Type=simple
-#User=alertmanager
-#Group=alertmanager
-ExecStart=/PATH/TO/olfullnode node --root /PATH/TO/OLDATA > /PATH/TO/OLDATA/fullnode.log &
+    #Restart=on-failure
 
-#Restart=on-failure
+    [Install]
+    WantedBy=multi-user.target
 
-[Install]
-WantedBy=multi-user.target
+    ```
+    Enable the service file
 
-```
-Enable the service file
+    ```
+    sudo systemctl enable olfullnode.service
+    ```
+    start the service file and check the status
 
-```
-sudo systemctl enable olfullnode.service
-```
-start the service file and check the status
-
-```
-sudo service olfullnode start
-sudo service olfullnode status
-```
+    ```
+    sudo service olfullnode start
+    sudo service olfullnode status
+    ```
 
 ### GCP Marketplace Image
 
