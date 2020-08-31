@@ -180,8 +180,31 @@ sudo apt-get install docker-ce
 docker pull oneledgertech/chronos
 ```
 
-3. Now run the docker image to start chronos Fullnode.
+3. List out docker images
+
+```
+docker images
+```
+
+4. Now run the docker image to start chronos Fullnode inside a docker container.
  
 ```
-docker run -it "image-id" /bin/bash
+docker run -d -p 8000:80 "image-id" (Use available port)
 ```
+
+5. List out docker container where our chronos image is running
+
+```
+docker ps 
+```
+
+6. Now connect to docker container
+
+```
+docker exec -it "Container-id" bash
+
+cd /home/node/go/data
+```
+
+
+
