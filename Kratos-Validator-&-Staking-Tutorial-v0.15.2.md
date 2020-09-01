@@ -15,7 +15,9 @@ This tutorial will provide key information about becoming a Validator on the Kra
 ## Pre-requisites
 - Have a full node running (Please check [Kratos-Fullnode-Set-Up-Instructions-v0.15.2](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.15.2))
 - Create an account in the secure wallet using `olclient` command (Please check [Account & Transfer](https://github.com/Oneledger/protocol/wiki/Kratos-Account-&-Transfer-Tutorial-v0.15.2))
-- Send at least 3 Million OLT to this account, you can use Chrome OneWallet extension to do this
+- Send at least 3 Million OLT to this account
+  - You can use Chrome OneWallet extension to do this if the account you are sending from is in OneWallet
+  - Or you can use olclient to do this if the account you are sending from is in another node's secure wallet(Please check [Account & Transfer](https://github.com/Oneledger/protocol/wiki/Kratos-Account-&-Transfer-Tutorial-v0.15.2))
 - This account will be referred as "staking account" in the rest of this tutorial
 
 ## Check the current validator set
