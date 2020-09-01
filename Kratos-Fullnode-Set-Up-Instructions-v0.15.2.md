@@ -139,7 +139,7 @@ Configure your "config.toml" file to make the network more stable and protect yo
 
 ```
 * Choose the name from your OneLedger instance 
-* Choose a machine type with at least 7.5GB of RAM; GCP charges you only based on the number of cores you choose, we recommend using 2 vCPUs
+* Choose a machine type with suggested configurations
 * You can keep all other fields set to the default values
 * Click Deploy
 ```
