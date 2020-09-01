@@ -18,7 +18,8 @@ Assume that [validator-1, validator-2, validator-3] voted block H and the amount
 Each validator will able to earn its share of 9 OLT proportionally based on its power in height H+1.
 
 ## Check reward information for a specific validator
-Run below command to see reward information, .
+Run below command to see reward information
+
 ```olclient call query.GetTotalRewardsForValidator {\"validator\":\"0lt2d568d7e68a37ed47fdae0f612b1538d796c9785\"}```
 
 ```
