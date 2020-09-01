@@ -4,6 +4,7 @@ Block Rewards will be distributed to the active validators, based on their parti
 ## How to check validator active status and power
 Run command ```olclient validatorset``` to see validator status.
 
+It looks like this
 ```
 Active true
 Address 0lt2d568d7e68a37ed47fdae0f612b1538d796c9785
@@ -22,6 +23,7 @@ Run below command to see reward information, replacing address with actual addre
 
 ```olclient call query.GetTotalRewardsForValidator {\"validator\":\"REPLACE_YOUR_ADDRESS_HERE\"}```
 
+Result looks similar to this:
 ```
 {
   "address": "0lt2d568d7e68a37ed47fdae0f612b1538d796c9785",
