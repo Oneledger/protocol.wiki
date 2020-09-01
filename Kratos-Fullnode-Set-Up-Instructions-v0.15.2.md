@@ -115,7 +115,7 @@ There are two ways to do this, either of them works
     sudo service olfullnode start
     sudo service olfullnode status
     ```
-#### optional setting: to make the network more stable and protect your nodes
+#### Optional setting: To protect your nodes from direct external traffic
 > Sentry Node is a type of fullnode, it can do whatever a fullnode does.
 
 > Sentry Node is used to isolate your nodes from the public. Your nodes only establishes private connections to the sentry node and it connects to the rest of the network.
