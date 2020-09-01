@@ -57,9 +57,9 @@ Configure your "config.toml" file to make the network more stable and protect yo
 
     ```
     # Main address for P2P connections
-    p2p_address = "tcp://<your-internal-ip>:<any-port-for-p2p>"
+    p2p_address = "tcp://<your-internal-ip>:26601"
     # Address to advertise for incoming peers to connect to
-    external_p2p_address = "tcp://<your-external-ip>:<any-port-for-p2p>"
+    external_p2p_address = "tcp://<your-external-ip>:26601"
 
     ```
 
@@ -79,7 +79,7 @@ Configure your "config.toml" file to make the network more stable and protect yo
     sentry:
     ```
       # List of peers to maintain a persistent connection to
-      persistent_peers = ["<protected-node-id>@<protected-node-ip>:38605"]
+      persistent_peers = ["<protected-node-id>@<protected-node-ip>:26601"]
       # List of peer IDs to keep private (will not be gossiped to other peers)
       private_peer_ids = ["<protected-node-id>"]
 
@@ -88,7 +88,7 @@ Configure your "config.toml" file to make the network more stable and protect yo
     protected node:
     ```
       # List of peers to maintain a persistent connection to
-      persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:38605"]
+      persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:26601"]
     ```
 6. Run the node
   - Directly run the node
