@@ -14,7 +14,9 @@ This tutorial will provide key information about becoming a Validator on the Kra
 
 ## Pre-requisites
 - Have a full node running (Please check [Kratos-Fullnode-Set-Up-Instructions-v0.15.2](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.15.2))
-- Have at least 3 Million OLT in account
+- Create an account in the secure wallet using `olclient` command (Please check [Account & Transfer](https://github.com/Oneledger/protocol/wiki/Kratos-Account-&-Transfer-Tutorial-v0.15.2))
+- Send at least 3 Million OLT to this account, you can use Chrome OneWallet extension to do this
+- This account will be referred as "staking account" in the rest of this tutorial
 
 ## Check the current validator set
 Before staking, we need to check the current validator set in Kratos network, and find the proper staking amount we need. 
@@ -27,7 +29,7 @@ Before staking, we need to check the current validator set in Kratos network, an
 cd $OLDATA
 ```
 
-⚠️ ALL COMMANDS in the rest of this document will need to be running under this directory by default, if you prefer otherwise, please add --root $OLDATA to the command arguments.
+⚠️ **ALL COMMANDS** in the rest of this document will need to be running under this directory by default, if you prefer otherwise, please add --root $OLDATA to the command arguments.
  
  
 Command to check the validator set:
@@ -77,14 +79,15 @@ During such time, if the transaction is committed, a new message saying `Transac
 One can always manually check for the committing status by this command: `olclient check_commit --hash YourTransactionHash`
 
 Below are instructions to stake, unstake and withdraw.
+
 ## Stake
 Command to stake:
 
-⚠️ The address in command does not include 0lt prefix
+⚠️ The staking address in command does not include 0lt prefix
 ```
-olclient delegation stake --amount 3000000 --address YourAccountAddressWithout0ltPrefix --password YourPassword
+olclient delegation stake --amount 3000000 --address YourStakingAccountWithout0ltPrefix --password YourPassword
 ```
-After the transaction is passed, we wait for 15 seconds to let the network update info.
+After the transaction is passed, we wait for 30 seconds to let the network update info.
 
 And we can check the result in validator set:
 
@@ -133,7 +136,7 @@ This result shows that we are currently recognized as a validator in the network
 ## Check the status
 Command:
 ```
-olclient delegation status --address YourAccountAddressWithout0ltPrefix
+olclient delegation status --address YourStakingAccountWithout0ltPrefix
 ```
 The result should be similar to the below
 ```
@@ -144,7 +147,7 @@ I[2020-07-16T13:16:13Z] olclient:        Pending matured amount: empty
 ```
 
 Explanation:
-- The first line is balance of stake address after this staking transaction(some fee is deducted from this address)
+- The first line is balance of staking account after this staking transaction(some fee is deducted from this address)
 - The second line is the staking amount
 - The rest lines will be explained in the following steps.
 
@@ -154,9 +157,9 @@ Let’s first unstake 1 Million OLT, after this we will no longer be an active v
 
 Command:
 ```
-olclient delegation unstake --amount 1000000 --address YourAccountAddressWithout0ltPrefix --password YourPassword
+olclient delegation unstake --amount 1000000 --address YourStakingAccountWithout0ltPrefix --password YourPassword
 ```
-After the transaction is passed, we wait for 15 seconds to let the network update info.
+After the transaction is passed, we wait for 30 seconds to let the network update info.
 
 And we can check the result in validator set:
 ```
@@ -199,7 +202,15 @@ Height 15888
 
 From the result we can see that due to the staking amount change, we are no longer an active validator.
 
-And we can check the status as shown previously, the result should be similar to the below:
+And we can check the status as shown previously
+
+
+Command:
+```
+olclient delegation status --address YourStakingAccountWithout0ltPrefix
+```
+The result should be similar to the below:
+
 ```
 I[2020-07-16T14:16:13Z] olclient:        Balance: 0.99994346 OLT
 I[2020-07-16T14:16:13Z] olclient:        Effective delegation amount: 2000000
@@ -220,9 +231,9 @@ Let’s unstake again, this time we unstake all the rest of OLT that we have sta
 
 Command:
 ```
-olclient delegation unstake --amount 2000000 --address YourAccountAddressWithout0ltPrefix --password YourPassword
+olclient delegation unstake --amount 2000000 --address YourStakingAccountWithout0ltPrefix --password YourPassword
 ```
-After the transaction is passed, we wait for 15 seconds to let the network update info.
+After the transaction is passed, we wait for 30 seconds to let the network update info.
 
 And we can check the result in validator set:
 
@@ -261,7 +272,13 @@ Height 15899
 
 As shown above, our node is no longer in the list since we have unstaked all the OLT we staked at the beginning.
 
-And we can check stake status as shown previously, the result should be similar to the below:
+And we can check the status as shown previously
+
+Command:
+```
+olclient delegation status --address YourStakingAccountWithout0ltPrefix
+```
+The result should be similar to the below:
 ```
 I[2020-07-16T14:20:13Z] olclient:        Balance: 0.99991818 OLT
 I[2020-07-16T14:20:13Z] olclient:        Effective delegation amount: 2000000
@@ -275,9 +292,15 @@ Now we have another entry in the pending matured amount list that shows the 2 Mi
 
 ## Withdraw
 
-As introduced in the unstake part, a Validator can only withdraw the unstaked amount after maturity time. Before withdrawal, make sure there is a matured amount that is available.
+As introduced in the unstake part, a Validator can only withdraw the unstaked amount after maturity time. Before withdrawal, make sure there is a withdrawable amount that is available.
 
-We can check stake status as shown previously, the result should be similar to the below:
+And we can check the status as shown previously
+
+Command:
+```
+olclient delegation status --address YourStakingAccountWithout0ltPrefix
+```
+The result should be similar to the below:
 ```
 I[2020-07-17T13:16:13Z] olclient:        Balance: 0.99991818 OLT
 I[2020-07-17T13:16:13Z] olclient:        Effective delegation amount: 0
@@ -287,11 +310,17 @@ I[2020-07-17T13:16:13Z] olclient:        Pending matured amount: empty
 
 And we can run withdraw command:
 ```
-olclient delegation withdraw --amount 3000000 --address YourAccountAddressWithout0ltPrefix --password YourPassword
+olclient delegation withdraw --amount 3000000 --address YourStakingAccountWithout0ltPrefix --password YourPassword
 ```
-After the transaction is passed, we wait for 15 seconds to let the network update info.
+After the transaction is passed, we wait for 30 seconds to let the network update info.
 
-And we can check stake status again, the result should be similar to the below:
+And we can check the status as shown previously
+
+Command:
+```
+olclient delegation status --address YourStakingAccountWithout0ltPrefix
+```
+The result should be similar to the below:
 ```
 I[2020-07-17T13:17:13Z] olclient:        Balance: 3000000.9998929 OLT
 I[2020-07-17T13:17:13Z] olclient:        Effective delegation amount: 0
@@ -300,13 +329,13 @@ I[2020-07-17T13:17:13Z] olclient:        Pending matured amount: empty
 ```
 
 
-We can also check our account balance:
+We can also check our accounts balance:
 ```
 olclient list
 ```
 And you should see result similar to below:
 ```
 Accounts from Secure Wallet:
-Address: YourAccountAddressWith0ltPrefix    Balance: 3000000.9998929 OLT
+Address: YourStakingAccountWithout0ltPrefix    Balance: 3000000.9998929 OLT
 ```
 The amount is back to the address.
