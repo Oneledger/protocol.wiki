@@ -5,7 +5,7 @@ Block reward is distributed to active validators who voted blocks.
 ```olclient validatorset```
 
 ```
-**Active true**
+Active true
 Address 0lt2d568d7e68a37ed47fdae0f612b1538d796c9785
 StakeAddress 0lt889514a83f5013c8ed7c279202fb04324c40883b
 Power 3000000
