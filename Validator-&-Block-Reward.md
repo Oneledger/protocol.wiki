@@ -38,7 +38,7 @@ Block reward made in interval X will show in above "matureBalance" after interva
 interval's reward hold by the network.
 
 ## How to withdraw block reward
-Once you see no-zero "matureBalance" in above reward information. You'll be able to withdraw block reward from the reward pool using
+Once you see no-zero "matureBalance" in above reward information. For example, you'll be able to withdraw 10 OLT from the reward pool using
 below command, replacing address with actual validator stake address.
 
 ```olclient rewards withdraw --amount 10 --address 889514a83f5013c8ed7c279202fb04324c40883b --password yourPassword```
