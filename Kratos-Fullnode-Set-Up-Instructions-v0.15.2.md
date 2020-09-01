@@ -57,9 +57,9 @@ Configure your "config.toml" file to make the network more stable and protect yo
 
     ```
     # Main address for P2P connections
-    p2p_address = "tcp://<your-internal-ip>:38605"
+    p2p_address = "tcp://<your-internal-ip>:<any-port-for-p2p>"
     # Address to advertise for incoming peers to connect to
-    external_p2p_address = "tcp://<your-external-ip>:38605"
+    external_p2p_address = "tcp://<your-external-ip>:<any-port-for-p2p>"
 
     ```
 
