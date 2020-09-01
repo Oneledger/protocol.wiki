@@ -12,7 +12,7 @@ Before go through the tutorial, make sure you have olfullnode and olclient binar
 
 ## Account management
 
-### Create an account
+### Create an account in secure wallet
 There are two ways to do this, either of them works
 ```
 cd $OLDATA
