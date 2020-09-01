@@ -42,6 +42,7 @@ then input the password for verification
 
 
 ### Get account private key(this command with reveal your private key)
+⚠️ Make a backup for your public key and private key is always recommended
 ```
 olclient account get --address "account address that you want to get private/public key"
 ```
