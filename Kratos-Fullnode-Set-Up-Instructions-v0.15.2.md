@@ -23,6 +23,16 @@ chmod +x olfullnode
 ```
 echo $PATH
 ```
+- if you want to add any preferred path into the executable path:
+
+  Add this line at the beginning of `/home/YourUserName/.bashrc`:
+  ```
+  export PATH=$PATH:YourPreferredPath
+  ```
+  And source it:
+  ```
+  source /home/YourUserName/.bashrc
+  ```
 put these binaries under any place of your executable $PATH
 
 3. Verify the binary md5 
@@ -51,46 +61,21 @@ olfullnode init --genesis genesis.json --node_name "your preferred name" --root 
 ```
 
 5. P2P configuration
-Configure your "config.toml" file to make the network more stable and protect your nodes.
 
-  - if you want your node to be connectable by others through p2p
+Configure your "config.toml" file
+This will let your node to be connectable by others through p2p
 
-    ```
-    # Main address for P2P connections
-    p2p_address = "tcp://<your-internal-ip>:26601"
-    # Address to advertise for incoming peers to connect to
-    external_p2p_address = "tcp://<your-external-ip>:26601"
+```
+# Main address for P2P connections
+p2p_address = "tcp://<your-internal-ip>:26601"
+# Address to advertise for incoming peers to connect to
+external_p2p_address = "tcp://<your-external-ip>:26601"
+```
 
-    ```
-
-  - if you want to hide one node with a sentry node.
-
-    get node id with
-    ```
-    olfullnode show_node_id --ip
-    ```
-    you will get id like 
-    ```
-    3c498d34846159daa9fcf265d8a3f4dcd46641d1@127.0.0.1:26601
-    ```
-
-    configure the sentry and protected node like following
-
-    sentry:
-    ```
-      # List of peers to maintain a persistent connection to
-      persistent_peers = ["<protected-node-id>@<protected-node-ip>:26601"]
-      # List of peer IDs to keep private (will not be gossiped to other peers)
-      private_peer_ids = ["<protected-node-id>"]
-
-    ```
-
-    protected node:
-    ```
-      # List of peers to maintain a persistent connection to
-      persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:26601"]
-    ```
+ 
 6. Run the node
+
+There are two ways to do this, either of them works
   - Directly run the node
     ```
     olfullnode node --root ./ 
@@ -130,6 +115,39 @@ Configure your "config.toml" file to make the network more stable and protect yo
     sudo service olfullnode start
     sudo service olfullnode status
     ```
+#### optional setting: to make the network more stable and protect your nodes
+> Sentry Node is a type of fullnode, it can do whatever a fullnode does.
+
+> Sentry Node is used to isolate your nodes from the public. Your nodes only establishes private connections to the sentry node and it connects to the rest of the network.
+
+> By doing this, Sentry Node protects our nodes from being attacked. One of the most common attack vectors is DDOS. Sentry Nodes can mitigate those attacks.
+
+If you want to hide one node with a sentry node(You will need at least two nodes running on your side to preform following procedures, one acts as sentry node, the other one is the node you want to protect)
+
+get node id with
+```
+olfullnode show_node_id --ip
+```
+you will get id like 
+```
+3c498d34846159daa9fcf265d8a3f4dcd46641d1@127.0.0.1:26601
+```
+
+configure the sentry and protected node like following
+
+sentry node:
+```
+  # List of peers to maintain a persistent connection to
+  persistent_peers = ["<protected-node-id>@<protected-node-ip>:26601"]
+  # List of peer IDs to keep private (will not be gossiped to other peers)
+  private_peer_ids = ["<protected-node-id>"]
+```
+
+protected node:
+```
+  # List of peers to maintain a persistent connection to
+  persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:26601"]
+```
 
 ### GCP Marketplace Image
 
@@ -186,8 +204,13 @@ docker pull oneledgertech/kratos
 ```
 docker images
 ```
+The result will be similar to the below
+```
+REPOSITORY                 TAG                 IMAGE ID            CREATED             SIZE
+oneledgertech/kratos   latest            b9bce2faf284        1 day ago         20.5MB
+```
 
-4. Now run the docker image to start kratos Fullnode inside a docker container.
+4. Now run the docker image to start kratos Fullnode inside a docker container, "image-id" can be found in the above result
  
 ```
 docker run -d -p 8000:80 "image-id" (Use available port)
@@ -198,8 +221,14 @@ docker run -d -p 8000:80 "image-id" (Use available port)
 ```
 docker ps 
 ```
+The result will be similar to the below
+TODO
+```
+CONTAINER ID        IMAGE                   COMMAND                  CREATED             STATUS              PORTS                                                              NAMES
+524a3351778f        kratos:v0.15.2            "/bin/bash"   2 weeks ago         Up 2 weeks          0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp, 0.0.0.0:8080->8080/tcp   traefik
+```
 
-6. Now connect to docker container
+6. Now connect to docker container, "Container-id" can be found in the above result
 
 ```
 docker exec -it "Container-id" bash
