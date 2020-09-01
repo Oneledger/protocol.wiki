@@ -18,7 +18,7 @@ Assume that [validator-1, validator-2, validator-3] voted block H and the amount
 Each validator will able to earn its share of 9 OLT proportionally based on its power in height H+1.
 
 ## Check reward information for a specific validator
-Run below command to see reward information
+Run below command to see reward information, replacing address with actual  address in the command.
 
 ```olclient call query.GetTotalRewardsForValidator {\"validator\":\"0lt2d568d7e68a37ed47fdae0f612b1538d796c9785\"}```
 
@@ -32,6 +32,14 @@ Run below command to see reward information
 }
 ```
 
+## Block reward interval and maturity time
+Block reward matures every 150000 blocks which called reward interval. Matured block reward goes to above "matureBalance" field.
+Block reward made in interval X will show in above "matureBalance" after interval X+1, which means there will always be one single
+interval's reward hold by the network.
 
+## How to withdraw block reward
+Once you see no-zero "matureBalance" in above reward information. You'll be able to withdraw block reward from the reward pool using
+below command, replacing address with actual validator stake address.
 
+```olclient rewards withdraw --amount 10 --address 889514a83f5013c8ed7c279202fb04324c40883b --password yourPassword```
 
