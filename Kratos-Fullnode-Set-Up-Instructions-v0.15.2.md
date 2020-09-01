@@ -71,7 +71,7 @@ Configure your "config.toml" file to make the network more stable and protect yo
     ```
     you will get id like 
     ```
-    3c498d34846159daa9fcf265d8a3f4dcd46641d1@127.0.0.1:38605 
+    3c498d34846159daa9fcf265d8a3f4dcd46641d1@127.0.0.1:26601
     ```
 
     configure the sentry and protected node like following
