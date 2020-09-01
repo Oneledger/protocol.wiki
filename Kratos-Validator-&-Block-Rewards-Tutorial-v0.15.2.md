@@ -44,7 +44,7 @@ below command, replacing address with actual validator stake address.
 
 ```olclient rewards withdraw --amount 10 --address REPLACE_YOUR_ADDRESS_HERE --password yourPassword```
 
-## Check and see increased balance on validator stake address
+## Check and see increased balance in validator stake address
 Run below command, replacing address with actual stake address.
 
 ```olclient balance --address 889514a83f5013c8ed7c279202fb04324c40883b```
