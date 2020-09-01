@@ -190,7 +190,7 @@ sudo olfullnode status
 ```
 sudo apt-get update
 sudo apt-get install apt-transport-https ca-certificates curl software-properties-common
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add –
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
 sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu  $(lsb_release -cs)  stable"
 sudo apt-get update
 sudo apt-get install docker-ce
@@ -199,13 +199,13 @@ sudo apt-get install docker-ce
 2. Now pull Kratos Fullnode docker image from dockerhub.
 
 ```
-docker pull oneledgertech/kratos:v0.15.2
+sudo docker pull oneledgertech/kratos:v0.15.2
 ```
 
 3. List out docker images
 
 ```
-docker images
+sudo docker images
 ```
 The result will be similar to the below
 ```
@@ -216,25 +216,25 @@ oneledgertech/kratos   v0.15.2             e20d8d1abd0a        20 hours ago     
 4. Now run the docker image to start kratos Fullnode inside a docker container, "image-id" can be found in the above result
  
 ```
-docker run -d -p 8000:80 "image-id" (Use available port)
+sudo docker run -d -p 8000:80 "image-id" (Use available port)
 ```
 
 5. List out docker container where our kratos image is running
 
 ```
-docker ps 
+sudo docker ps 
 ```
 The result will be similar to the below
 
 ```
-CONTAINER ID        IMAGE                   COMMAND                  CREATED             STATUS              PORTS     NAMES
-524a3351778f        kratos:v0.15.2            "/bin/bash"   1 min ago         Up 1 min          0.0.0.0:80->8080/tcp  kratos
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                NAMES
+774007e59835        e20d8d1abd0a        "/usr/local/bin/full…"   9 seconds ago       Up 7 seconds        0.0.0.0:8000->80/tcp adoring_mendel
 ```
 
 6. Now connect to docker container, "Container-id" can be found in the above result
 
 ```
-docker exec -it "Container-id" bash
+sudo docker exec -it "Container-id" bash
 
 cd /home/node/go/data
 ```
