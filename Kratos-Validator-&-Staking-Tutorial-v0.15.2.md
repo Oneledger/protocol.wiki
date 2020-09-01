@@ -124,7 +124,7 @@ Name 3
 Staking 4000000
 Active true
 Address YourNodeAddressWith0ltPrefix
-StakeAddress YourAccountAddressWith0ltPrefix
+StakeAddress YourStakingAccountWithout0ltPrefix
 Power 3000000
 Name YourNodeName
 Staking 3000000
@@ -193,7 +193,7 @@ Name 3
 Staking 4000000
 Active false
 Address YourNodeAddressWith0ltPrefix
-StakeAddress YourAccountAddressWith0ltPrefix
+StakeAddress YourStakingAccountWithout0ltPrefix
 Power 2000000
 Name YourNodeName
 Staking 2000000
