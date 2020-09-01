@@ -213,10 +213,10 @@ REPOSITORY             TAG                 IMAGE ID            CREATED          
 oneledgertech/kratos   v0.15.2             e20d8d1abd0a        20 hours ago        971MB
 ```
 
-4. Now run the docker image to start kratos Fullnode inside a docker container, "image-id" can be found in the above result
+4. Now run the docker image to start kratos Fullnode inside a docker container, "image-id" can be found in the above result, use available port(in this case we are using 8000 port)
  
 ```
-sudo docker run -d -p 8000:80 "image-id" (Use available port)
+sudo docker run -d -p 8000:80 "image-id"
 ```
 
 5. List out docker container where our kratos image is running
