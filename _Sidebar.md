@@ -8,7 +8,7 @@
 
 [Validator & Staking](Kratos-Validator-&-Staking-Tutorial-v0.15.2)
 
-[Validator & Block Reward](Kratos-Validator-&-Block-Reward-Tutorial-v0.15.2)
+[Validator & Block Rewards](Kratos-Validator-&-Block-Reward-Tutorial-v0.15.2)
 
 [RPC](Kratos-RPC-v0.15.2)
 
