@@ -1,6 +1,14 @@
 ## Who earns block reward
 Block Rewards will be distributed to the active validators, based on their participation in Voting for the blocks
 
+## How is block rewards distributed across the active validators in each block
+Assume that [validator-1, validator-2, validator-3] voted block H and the amount of block reward for block H is 9 OLT.
+Each validator will able to earn its share of 9 OLT proportional to its power in height H+1.
+
+## Block rewards interval and maturity time
+Block rewards mature every 150000 blocks which is called reward interval. Matured block reward goes to above **"matureBalance"** field.
+Block rewards made in interval X will show in above "matureBalance" after interval X+1
+
 ## How to check validator active status and power
 Run command ```olclient validatorset``` to see validator status.
 
@@ -13,10 +21,6 @@ Power 3000000
 Name 0
 Staking 3000000
 ```
-
-## How much block rewards a validator can earn in one block
-Assume that [validator-1, validator-2, validator-3] voted block H and the amount of block reward for block H is 9 OLT.
-Each validator will able to earn its share of 9 OLT proportional to its power in height H+1.
 
 ## Check reward information for a specific validator
 Run below command to see reward information, replacing address with actual address in the command.
@@ -33,10 +37,6 @@ Result looks similar to this:
   "withdrawnAmount": "0"
 }
 ```
-
-## Block rewards interval and maturity time
-Block rewards mature every 150000 blocks which is called reward interval. Matured block reward goes to above **"matureBalance"** field.
-Block rewards made in interval X will show in above "matureBalance" after interval X+1
 
 ## How to withdraw block reward
 Once you see no-zero "matureBalance" in above reward information. For example, you'll be able to withdraw 10 OLT from the reward pool using
