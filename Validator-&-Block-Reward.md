@@ -2,7 +2,7 @@
 Block reward is distributed to active validators who voted blocks.
 
 ## How to check validator active status
-```olclient validatorset```
+Run command ```olclient validatorset``` to see validator active status.
 
 ```
 Active true
