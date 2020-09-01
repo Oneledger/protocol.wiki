@@ -36,8 +36,7 @@ Result looks similar to this:
 
 ## Block rewards interval and maturity time
 Block rewards mature every 150000 blocks which is called reward interval. Matured block reward goes to above **"matureBalance"** field.
-Block rewards made in interval X will show in above "matureBalance" after interval X+1, which means there will always be one single
-interval's reward hold by the network.
+Block rewards made in interval X will show in above "matureBalance" after interval X+1
 
 ## How to withdraw block reward
 Once you see no-zero "matureBalance" in above reward information. For example, you'll be able to withdraw 10 OLT from the reward pool using
