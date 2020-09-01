@@ -202,10 +202,7 @@ Height 15888
 
 From the result we can see that due to the staking amount change, we are no longer an active validator.
 
-And we can check the status as shown previously
-
-
-Command:
+And we can check the status
 ```
 olclient delegation status --address YourStakingAccountWithout0ltPrefix
 ```
@@ -272,9 +269,7 @@ Height 15899
 
 As shown above, our node is no longer in the list since we have unstaked all the OLT we staked at the beginning.
 
-And we can check the status as shown previously
-
-Command:
+And we can check the status
 ```
 olclient delegation status --address YourStakingAccountWithout0ltPrefix
 ```
@@ -294,9 +289,7 @@ Now we have another entry in the pending matured amount list that shows the 2 Mi
 
 As introduced in the unstake part, a Validator can only withdraw the unstaked amount after maturity time. Before withdrawal, make sure there is a withdrawable amount that is available.
 
-And we can check the status as shown previously
-
-Command:
+And we can check the status
 ```
 olclient delegation status --address YourStakingAccountWithout0ltPrefix
 ```
@@ -314,9 +307,7 @@ olclient delegation withdraw --amount 3000000 --address YourStakingAccountWithou
 ```
 After the transaction is passed, we wait for 30 seconds to let the network update info.
 
-And we can check the status as shown previously
-
-Command:
+And we can check the status
 ```
 olclient delegation status --address YourStakingAccountWithout0ltPrefix
 ```
@@ -327,7 +318,6 @@ I[2020-07-17T13:17:13Z] olclient:        Effective delegation amount: 0
 I[2020-07-17T13:17:13Z] olclient:        Withdrawable amount: 0
 I[2020-07-17T13:17:13Z] olclient:        Pending matured amount: empty
 ```
-
 
 We can also check our accounts balance:
 ```
