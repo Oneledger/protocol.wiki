@@ -6,7 +6,7 @@ This document explains how to download and setup a OneLedger Fullnode for the Kr
 There are 3 ways to setup OneLedger kratos Fullnode: 
 
 1. [Setup using binaries](#setup-using-binaries)
-2. [GCP Marketplace Image](#gcp-marketplace-image)
+2. [GCP Marketplace Image](#gcp-marketplace-image) (Pending approval from Google Cloud Marketplace)
 3. [Docker Image](#docker-image)
 
 ### Setup using binaries
