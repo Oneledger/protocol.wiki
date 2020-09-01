@@ -1,7 +1,7 @@
 Before go through the tutorial, make sure you have olfullnode and olclient binary available, otherwise refer to [HERE](https://github.com/Oneledger/protocol/wiki/Kainos-Set-Up-Instructions-v0.14.0) to setup the environment.
 
 - [Account management](#account-management)
-  * [Create an account](#create-an-account)
+  * [Create an account in secure wallet](#create-an-account-in-secure-wallet)
   * [List your account on the node](#list-your-account-on-the-node)
   * [Delete an account](#delete-an-account)
   * [Get account private key(this command with reveal your private key)](#get-account-private-key-this-command-with-reveal-your-private-key-)
