@@ -62,7 +62,7 @@ olfullnode init --genesis genesis.json --node_name "your preferred name" --root 
 
 5. P2P configuration
 
-Configure your "config.toml" file
+Configure your `config.toml` file
 This will let your node to be connectable by others through p2p
 
 ```
@@ -122,7 +122,9 @@ There are two ways to do this, either of them works
 
 > By doing this, Sentry Node protects our nodes from being attacked. One of the most common attack vectors is DDOS. Sentry Nodes can mitigate those attacks.
 
-If you want to hide one node with a sentry node(You will need at least two nodes running on your side to preform following procedures, one acts as sentry node, the other one is the node you want to protect)
+If you want to hide one node with a sentry node(You will need at least two nodes running on different machines to preform following procedures, one acts as sentry node, the other one is the node you want to protect)
+
+Follow steps from 1 to 4 above, then follow the steps below:
 
 get node id with
 ```
@@ -135,7 +137,8 @@ you will get id like
 
 configure the sentry and protected node like following
 
-sentry node:
+In the `config.toml` of sentry node:
+
 ```
   # List of peers to maintain a persistent connection to
   persistent_peers = ["<protected-node-id>@<protected-node-ip>:26601"]
@@ -143,11 +146,13 @@ sentry node:
   private_peer_ids = ["<protected-node-id>"]
 ```
 
-protected node:
+In the `config.toml` of protected node:
 ```
   # List of peers to maintain a persistent connection to
   persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:26601"]
 ```
+
+After configuration is done, run the nodes as introduced in step 6 above.
 
 ### GCP Marketplace Image
 
@@ -193,10 +198,10 @@ sudo apt-get update
 sudo apt-get install docker-ce
 ```
 
-2. Now pull kratos Fullnode docker image from dockerhub.
+2. Now pull Kratos Fullnode docker image from dockerhub.
 
 ```
-docker pull oneledgertech/kratos
+docker pull oneledgertech/kratos:v0.15.2
 ```
 
 3. List out docker images
@@ -206,8 +211,8 @@ docker images
 ```
 The result will be similar to the below
 ```
-REPOSITORY                 TAG                 IMAGE ID            CREATED             SIZE
-oneledgertech/kratos   latest            b9bce2faf284        1 day ago         20.5MB
+REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
+oneledgertech/kratos   v0.15.2             e20d8d1abd0a        20 hours ago        971MB
 ```
 
 4. Now run the docker image to start kratos Fullnode inside a docker container, "image-id" can be found in the above result
@@ -222,10 +227,10 @@ docker run -d -p 8000:80 "image-id" (Use available port)
 docker ps 
 ```
 The result will be similar to the below
-TODO
+
 ```
-CONTAINER ID        IMAGE                   COMMAND                  CREATED             STATUS              PORTS                                                              NAMES
-524a3351778f        kratos:v0.15.2            "/bin/bash"   2 weeks ago         Up 2 weeks          0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp, 0.0.0.0:8080->8080/tcp   traefik
+CONTAINER ID        IMAGE                   COMMAND                  CREATED             STATUS              PORTS     NAMES
+524a3351778f        kratos:v0.15.2            "/bin/bash"   1 min ago         Up 1 min          0.0.0.0:80->8080/tcp  kratos
 ```
 
 6. Now connect to docker container, "Container-id" can be found in the above result
