@@ -13,6 +13,7 @@ Before go through the tutorial, make sure you have olfullnode and olclient binar
 ## Account management
 
 ### Create an account
+There are two ways to do this, either of them works
 ```
 cd $OLDATA
 olclient account add --name "your preferred name for memorisation"  
