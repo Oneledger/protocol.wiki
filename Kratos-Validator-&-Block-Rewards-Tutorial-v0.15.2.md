@@ -1,5 +1,5 @@
 ## Who earns block reward
-Block reward is distributed to active validators who voted blocks.
+Block Rewards will be distributed to the active validators, based on their participation in Voting for the blocks
 
 ## How to check validator active status and power
 Run command ```olclient validatorset``` to see validator status.
@@ -13,14 +13,14 @@ Name 0
 Staking 3000000
 ```
 
-## How much block reward a validator can earn in one block
+## How much block rewards a validator can earn in one block
 Assume that [validator-1, validator-2, validator-3] voted block H and the amount of block reward for block H is 9 OLT.
-Each validator will able to earn its share of 9 OLT proportionally based on its power in height H+1.
+Each validator will able to earn its share of 9 OLT proportional to its power in height H+1.
 
 ## Check reward information for a specific validator
-Run below command to see reward information, replacing address with actual  address in the command.
+Run below command to see reward information, replacing address with actual address in the command.
 
-```olclient call query.GetTotalRewardsForValidator {\"validator\":\"0lt2d568d7e68a37ed47fdae0f612b1538d796c9785\"}```
+```olclient call query.GetTotalRewardsForValidator {\"validator\":\"REPLACE_YOUR_ADDRESS_HERE\"}```
 
 ```
 {
@@ -32,14 +32,14 @@ Run below command to see reward information, replacing address with actual  addr
 }
 ```
 
-## Block reward interval and maturity time
-Block reward matures every 150000 blocks which is called reward interval. Matured block reward goes to above **"matureBalance"** field.
-Block reward made in interval X will show in above "matureBalance" after interval X+1, which means there will always be one single
+## Block rewards interval and maturity time
+Block rewards mature every 150000 blocks which is called reward interval. Matured block reward goes to above **"matureBalance"** field.
+Block rewards made in interval X will show in above "matureBalance" after interval X+1, which means there will always be one single
 interval's reward hold by the network.
 
 ## How to withdraw block reward
 Once you see no-zero "matureBalance" in above reward information. For example, you'll be able to withdraw 10 OLT from the reward pool using
 below command, replacing address with actual validator stake address.
 
-```olclient rewards withdraw --amount 10 --address 889514a83f5013c8ed7c279202fb04324c40883b --password yourPassword```
+```olclient rewards withdraw --amount 10 --address REPLACE_YOUR_ADDRESS_HERE --password yourPassword```
 
