@@ -116,15 +116,13 @@ There are two ways to do this, either of them works
     sudo service olfullnode status
     ```
 #### Optional setting: To protect your nodes from direct external traffic
-> Sentry Node is a type of fullnode, it can do whatever a fullnode does.
 
-> Sentry Node is used to isolate your nodes from the public. Your nodes only establishes private connections to the sentry node and it connects to the rest of the network.
+> If you want to hide the full node from external traffic, you can do that with a sentry node(You will need at least two nodes running on different machines to perform following procedures, one acts as sentry node, the other one is the fullnode you want to protect)
 
-> By doing this, Sentry Node protects our nodes from being attacked. One of the most common attack vectors is DDOS. Sentry Nodes can mitigate those attacks.
+> Your nodes only establish private connections to the sentry node and the sentry node connects to the outside world.
 
-If you want to hide one node with a sentry node(You will need at least two nodes running on different machines to preform following procedures, one acts as sentry node, the other one is the node you want to protect)
 
-Follow steps from 1 to 4 above, then follow the steps below:
+To set up the Sentry node, follow steps from 1 to 4 above, then follow the steps below:
 
 get node id with
 ```
@@ -146,7 +144,7 @@ In the `config.toml` of sentry node:
   private_peer_ids = ["<protected-node-id>"]
 ```
 
-In the `config.toml` of protected node:
+In the `config.toml` of protected fullnode:
 ```
   # List of peers to maintain a persistent connection to
   persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:26601"]
