@@ -11,7 +11,11 @@ There are 3 ways to setup OneLedger kratos Fullnode:
 
 ### Setup using binaries
 This document is drafted based on Ubuntu 18.04,
-1. Download the binaries
+1. Set timezone to UTC
+```
+sudo timedatectl set-timezone UTC
+```
+2. Download the binaries
 ```
 wget https://github.com/Oneledger/protocol/releases/download/v0.15.2/olclient
 wget https://github.com/Oneledger/protocol/releases/download/v0.15.2/olfullnode
@@ -19,7 +23,7 @@ chmod +x olclient
 chmod +x olfullnode
 ```
 
-2. Check the executable path
+3. Check the executable path
 ```
 echo $PATH
 ```
@@ -35,7 +39,7 @@ echo $PATH
   ```
 put these binaries under any place of your executable $PATH
 
-3. Verify the binary md5 
+4. Verify the binary md5 
 ```
 md5sum olfullnode 
 ```
@@ -51,7 +55,7 @@ should get
  bfecfa151f2b13a8abd53a7509dc9b84  olclient
 ```
 
-4. Initialize the node 
+5. Initialize the node 
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
@@ -60,7 +64,7 @@ wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/config.to
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 
-5. P2P configuration
+6. P2P configuration
 
 Configure your `config.toml` file
 This will let your node to be connectable by others through p2p
@@ -73,7 +77,7 @@ external_p2p_address = "tcp://<your-external-ip>:26601"
 ```
 
  
-6. Run the node
+7. Run the node
 
 There are two ways to do this, either of them works
   - Directly run the node
@@ -182,10 +186,19 @@ cd /opt/.olfullnode/data
 sudo service olfullnode start
 sudo olfullnode status
 ```
+5. Set timezone to UTC
+```
+sudo timedatectl set-timezone UTC
+```
 
 ### Docker Image
 
-1. Install docker in your machine.
+1. Set timezone to UTC
+```
+sudo timedatectl set-timezone UTC
+```
+
+2. Install docker in your machine.
 
 ```
 sudo apt-get update
@@ -196,13 +209,13 @@ sudo apt-get update
 sudo apt-get install docker-ce
 ```
 
-2. Now pull Kratos Fullnode docker image from dockerhub.
+3. Now pull Kratos Fullnode docker image from dockerhub.
 
 ```
 sudo docker pull oneledgertech/kratos:v0.15.2
 ```
 
-3. List out docker images
+4. List out docker images
 
 ```
 sudo docker images
@@ -213,13 +226,13 @@ REPOSITORY             TAG                 IMAGE ID            CREATED          
 oneledgertech/kratos   v0.15.2             e20d8d1abd0a        20 hours ago        971MB
 ```
 
-4. Now run the docker image to start kratos Fullnode inside a docker container, "image-id" can be found in the above result, use available port(in this case we are using 8000 port)
+5. Now run the docker image to start kratos Fullnode inside a docker container, "image-id" can be found in the above result, use available port(in this case we are using 8000 port)
  
 ```
 sudo docker run -d -p 8000:80 "image-id"
 ```
 
-5. List out docker container where our kratos image is running
+6. List out docker container where our kratos image is running
 
 ```
 sudo docker ps 
@@ -231,7 +244,7 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 774007e59835        e20d8d1abd0a        "/usr/local/bin/full…"   9 seconds ago       Up 7 seconds        0.0.0.0:8000->80/tcp adoring_mendel
 ```
 
-6. Now connect to docker container, "Container-id" can be found in the above result
+7. Now connect to docker container, "Container-id" can be found in the above result
 
 ```
 sudo docker exec -it "Container-id" bash
