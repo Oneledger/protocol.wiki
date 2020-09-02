@@ -1,4 +1,5 @@
 Before go through the tutorial, make sure you have olfullnode and olclient binary available, otherwise refer to [HERE](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.15.2) to setup the environment.
+
 If your Fullnode is running in GCP image or Docker, please add `sudo` before **ALL COMMANDS** in this tutorial.
 
 - [Account management](#account-management)
