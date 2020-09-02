@@ -1,4 +1,4 @@
-Before go through the tutorial, make sure you have olfullnode and olclient binary available, otherwise refer to [HERE](https://github.com/Oneledger/protocol/wiki/Kainos-Set-Up-Instructions-v0.14.0) to setup the environment.
+Before go through the tutorial, make sure you have olfullnode and olclient binary available, otherwise refer to [HERE](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.15.2) to setup the environment.
 
 - [Account management](#account-management)
   * [Create an account in secure wallet](#create-an-account-in-secure-wallet)
