@@ -171,8 +171,11 @@ After configuration is done, run the nodes as introduced in step 6 above.
 
 3. Now you are up and running. Click on SSH to run your node.
 
-4. Once the SSH Client is launched 
-
+4. Once the SSH Client is launched, set timezone to UTC
+```
+sudo timedatectl set-timezone UTC
+```
+5. Setup and start Fullnode
 ```
 cd /opt/.olfullnode
 sudo mv genesis.json /opt/.olfullnode/data
@@ -185,10 +188,6 @@ start the service file and check the status
 cd /opt/.olfullnode/data
 sudo service olfullnode start
 sudo olfullnode status
-```
-5. Set timezone to UTC
-```
-sudo timedatectl set-timezone UTC
 ```
 
 ### Docker Image
