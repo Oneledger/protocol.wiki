@@ -175,14 +175,14 @@ After configuration is done, run the nodes as introduced in step 6 above.
 ```
 sudo timedatectl set-timezone UTC
 ```
-5. Setup and start Fullnode
+5. Setup Fullnode
 ```
 cd /opt/.olfullnode
 sudo mv genesis.json /opt/.olfullnode/data
 cd data
 sudo olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./
 ```
-start the service file and check the status
+6. Start the Fullnode service and check the status
 
 ```
 cd /opt/.olfullnode/data
