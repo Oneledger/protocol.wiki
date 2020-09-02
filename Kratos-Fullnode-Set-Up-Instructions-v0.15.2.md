@@ -158,7 +158,7 @@ After configuration is done, run the nodes as introduced in step 6 above.
 
 ### GCP Marketplace Image
 
-1. Run a node on Google Cloud Marketplace now by clicking [here](https://console.cloud.google.com/marketplace/details/chronos-225820/oneledger-mainnet-kainos-node?q=blockchain%20solution%20platform&id=089656f4-5edb-4c56-8628-9b1839f5b1ba)
+1. Run a node on Google Cloud Marketplace now by clicking [here](https://console.cloud.google.com/marketplace/details/chronos-225820/oneledger-mainnet-kratos-node?q=oneledger&id=089656f4-5edb-4c56-8628-9b1839f5b1ba)
 
 2. Deploy OneLedger Kratos Mainnet Fullnode
 
