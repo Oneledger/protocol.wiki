@@ -6,9 +6,9 @@ If your Fullnode is running in GCP image or Docker, please add `sudo` before `ol
 
 As always being suggested, please make a backup of your **public key** and **private key** when you create an account using `olclient`, see [HERE](https://github.com/Oneledger/protocol/wiki/Kratos-Account-&-Transfer-Tutorial-v0.15.2#get-account-private-keythis-command-with-reveal-your-private-key)
 
-- [Recreate account using public key and private key](##-Recreate-account-using-public-key-and-private-key)
-- [Check balance in your account](##-Check-balance-in-your-account)
-- [Send OLT to a recipient](##-Send-OLT-to-a-recipient)
+- [Recreate account using public key and private key](#Recreate-account-using-public-key-and-private-key)
+- [Check balance in your account](#Check-balance-in-your-account)
+- [Send OLT to a recipient](#Send-OLT-to-a-recipient)
 
 
 ## Recreate account using public key and private key
