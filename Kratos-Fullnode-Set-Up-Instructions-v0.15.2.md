@@ -119,6 +119,17 @@ There are two ways to do this, either of them works
     sudo service olfullnode start
     sudo service olfullnode status
     ```
+8. Validate node status
+
+- Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
+- Use `olclient validatorset` command to see the block height showing on this node
+
+**⚠️Make sure these two heights are same before you send Mainnet OLT token to any account on this node!**
+
+
+***
+
+
 #### Optional setting: To protect your nodes from direct external traffic
 
 > If you want to hide the full node from external traffic, you can do that with a sentry node(You will need at least two nodes running on different machines to perform following procedures, one acts as sentry node, the other one is the fullnode you want to protect)
@@ -126,7 +137,7 @@ There are two ways to do this, either of them works
 > Your nodes only establish private connections to the sentry node and the sentry node connects to the outside world.
 
 
-To set up the Sentry node, follow steps from 1 to 4 above, then follow the steps below:
+To set up the Sentry node, follow steps from 1 to 5 above, then follow the steps below:
 
 get node id with
 ```
@@ -154,7 +165,7 @@ In the `config.toml` of protected fullnode:
   persistent_peers = ["<sentry-node-id>@<sentry-node-ip>:26601"]
 ```
 
-After configuration is done, run the nodes as introduced in step 6 above.
+After configuration is done, run the nodes as introduced in step 7 and 8 above.
 
 ### GCP Marketplace Image
 
@@ -189,6 +200,13 @@ cd /opt/.olfullnode/data
 sudo service olfullnode start
 sudo olfullnode status
 ```
+
+7. Validate node status
+
+- Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
+- Use `sudo olclient validatorset` command to see the block height showing on this node
+
+**⚠️Make sure these two heights are same before you send Mainnet OLT token to any account on this node!**
 
 ### Docker Image
 
@@ -250,6 +268,13 @@ sudo docker exec -it "Container-id" bash
 
 cd /home/node/go/data
 ```
+
+8. Validate node status
+
+- Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
+- Use `sudo olclient validatorset` command to see the block height showing on this node
+
+**⚠️Make sure these two heights are same before you send Mainnet OLT token to any account on this node!**
 
 
 
