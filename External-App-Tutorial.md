@@ -96,15 +96,12 @@ After this is done, your file structure should be similar as below
 ├── bid(example project folder)  
 ├── common(common utility folder)
 ├── new_project
-│   ├── new_project_error
-│   │   └── codes.go
-
+│   └── new_project_error
+│       └── codes.go
 └── init.go
 ```
-And you will have similar structure in codes.go(this is from bid example project)
+And you will have similar structure in codes.go(from bid example project)
 ```
-package bid_error
-
 const (
 	BidErrInvalidBidConvId = 900001
 	BidErrInvalidAsset = 900002
@@ -112,6 +109,86 @@ const (
 ```
 
 # 3. Create data package
+## Create data folder as below
+```
+.
+├── bid(example project folder)  
+├── common(common utility folder)
+├── new_project
+│   ├── new_project_data
+│   └── new_project_error
+│       └── codes.go
+└── init.go
+```
+## Create data types that will be used in the external app
+Create a new file in your data package.
+```
+.
+├── bid(example project folder)  
+├── common(common utility folder)
+├── new_project
+│   ├── new_project_data
+│   │   └── types.go
+│   └── new_project_error
+│       └── codes.go
+└── init.go
+```
+And define your data types here (from bid example project)
+```
+type (
+	BidConvId            string
+	BidConvState         int
+	BidAssetType         int
+	BidConvStatus        bool
+	BidOfferStatus       int
+	BidOfferType         int
+	BidOfferAmountStatus int
+	BidDecision          bool
+)
+```
+
+## Define classes that will be used in the external app
+This is the classes/objects that you want to utilize to represent single entry of data object in the external app.
+
+For example, this is a note if your app is a notebook, a product if your app is a product management system.
+```
+.
+├── bid(example project folder)  
+├── common(common utility folder)
+├── new_project
+│   ├── new_project_data
+│   │   ├── types.go
+│   │   └── your_data_object.go
+│   └── new_project_error
+│       └── codes.go
+└── init.go
+```
+And the result in `your_data_type.go` should at least include a type definition and a constructor as below (from bid example project)
+
+⚠️ Use proper json tag so that it can be successfully serialized and deserialized.
+```
+type BidConv struct {
+	BidConvId   BidConvId    `json:"bidId"`
+	AssetOwner  keys.Address `json:"assetOwner"`
+	Asset       BidAsset     `json:"asset"`
+	AssetType   BidAssetType `json:"assetType"`
+	Bidder      keys.Address `json:"bidder"`
+	DeadlineUTC int64        `json:"deadlineUtc"`
+}
+
+func NewBidConv(owner keys.Address, asset BidAsset, assetType BidAssetType, bidder keys.Address, deadline int64, height int64) *BidConv {
+	return &BidConv{
+		BidConvId:   generateBidConvID(owner.String()+asset.ToString()+bidder.String(), height),
+		AssetOwner:  owner,
+		Asset:       asset,
+		AssetType:   assetType,
+		Bidder:      bidder,
+		DeadlineUTC: deadline,
+	}
+}
+```
+🛠If your data object is an entity that designed to be traded/exchanged among users, you can use `keys.address` as data type for that field. This represents an address on the blockchain network.
+
 # 4. Create action(transaction) package
 # 5. Create block function package
 # 6. Create RPC package
