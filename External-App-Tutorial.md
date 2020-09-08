@@ -48,15 +48,15 @@ source ~/.bashrc
 cd $OLROOT
 git clone github.com/Oneledger/protocol
 ```
+//todo which branch
 ### Install the required dependencies
 ```
 cd ./protocol
+git checkout develop
 make update
 make install
 ```
 If no error occurs, you are good to go.
-
-todo figure out how many parts later
 
 It takes 8 major steps to create an external app:
 - Create your external app
@@ -69,7 +69,23 @@ It takes 8 major steps to create an external app:
 - Create integration test using python or any script you like 
 
 # 1. Create your external app
+Inside `protocol` folder, there is a folder named `external_apps`, everything need to be done will be in this folder only.
 
+The structure inside `external_apps` is shown in the below, which include a common utility folder, an example project folder and an initialization go file.
+```
+.
+├── bid(example project folder)  
+├── common(common utility folder)
+└── init.go
+```
+The first step for external app is to create your own external app folder, after this you will see similar results as below
+```
+.
+├── bid(example project folder)  
+├── common(common utility folder)
+├── your_new_project
+└── init.go
+```
 
 # 2. Create error codes package
 
