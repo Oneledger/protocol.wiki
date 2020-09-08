@@ -59,7 +59,7 @@ make install
 If no error occurs, you are good to go.
 
 It takes 8 major steps to create an external app:
-- Create your external app
+- Create your external app folder
 - Create error codes package
 - Create data package
 - Create action(transaction) package
@@ -68,26 +68,48 @@ It takes 8 major steps to create an external app:
 - Register the app into OneLedger Blockchain
 - Create integration test using python or any script you like 
 
-# 1. Create your external app
+# 1. Create your external app folder
 Inside `protocol` folder, there is a folder named `external_apps`, everything need to be done will be in this folder only.
 
-The structure inside `external_apps` is shown in the below, which include a common utility folder, an example project folder and an initialization go file.
+The structure inside `external_apps` is shown in the below, which includes a common utility folder, an example project folder and an initialization file.
 ```
 .
 ├── bid(example project folder)  
 ├── common(common utility folder)
 └── init.go
 ```
-The first step for external app is to create your own external app folder, after this you will see similar results as below
+The first step for external app is to create your own external app folder, and give a name to it.
 ```
 .
 ├── bid(example project folder)  
 ├── common(common utility folder)
-├── your_new_project
+├── new_project
 └── init.go
 ```
 
 # 2. Create error codes package
+Create error package and error codes file to define all the error codes used in your external app, you will be provided a range of error codes that pre-allocated to this external app to avoid conflict.
+
+After this is done, your file structure should be similar as below
+```
+.
+├── bid(example project folder)  
+├── common(common utility folder)
+├── new_project
+│   ├── new_project_error
+│   │   └── codes.go
+
+└── init.go
+```
+And you will have similar structure in codes.go(this is from bid example project)
+```
+package bid_error
+
+const (
+	BidErrInvalidBidConvId = 900001
+	BidErrInvalidAsset = 900002
+)
+```
 
 # 3. Create data package
 # 4. Create action(transaction) package
