@@ -1,0 +1,1 @@
+This tutorial will focus on how to create an external app on top of OneLedger blockchain protocol.
