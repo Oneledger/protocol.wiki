@@ -48,11 +48,12 @@ source ~/.bashrc
 cd $OLROOT
 git clone github.com/Oneledger/protocol
 ```
-//todo which branch
+
 ### Install the required dependencies
 ```
 cd ./protocol
 git checkout develop
+git checkout -b name-of-your-branch
 make update
 make install
 ```
@@ -68,8 +69,14 @@ It takes 8 major steps to create an external app:
 - Register the app into OneLedger Blockchain
 - Create integration test using python or any script you like 
 
+This tutorial will use an example app called "bid" to show the steps you need to take to build an external app.
+
+This example app will provide the functionality of bidding on OneLedger Naming Service.
+
+> OneLedger Naming Service: The Domains created on the OneLedger Network can be tied directly to an Account (OneLedger Address) and can be associated to a website URLs, so that Businesses can connect their web properties to a OneLedger Account and send crypto-payments to any online business. 
+
 # 1. Create your external app folder
-Inside `protocol` folder, there is a folder named `external_apps`, everything need to be done will be in this folder only.
+Inside `protocol` folder, there is a folder named `external_apps`, everything need to be done will be in this folder.
 
 The structure inside `external_apps` is shown in the below, which includes a common utility folder, an example project folder and an initialization file.
 ```
@@ -78,62 +85,55 @@ The structure inside `external_apps` is shown in the below, which includes a com
 ├── common(common utility folder)
 └── init.go
 ```
-The first step for external app is to create your own external app folder, and give a name to it.
-```
-.
-├── bid(example project folder)  
-├── common(common utility folder)
-├── new_project
-└── init.go
-```
+The first step for external app is to create your own external app folder, just like `bid` as the example.
 
 # 2. Create error codes package
-Create error package and error codes file to define all the error codes used in your external app, you will be provided a range of error codes that pre-allocated to this external app to avoid conflict.
+Create error package and error codes file to define all the error codes used in your external app, you will be provided a range of error codes that are pre-allocated to this external app to avoid conflict. 
 
-After this is done, your file structure should be similar as below
+All external app error codes will be a six digit number starts with 99, and for each external app, there are 100 error codes available. For example, 990100 to 990199.
+
+All packages inside your app folder should follow the naming convention of  `app name + underscore + package name`, such as `bid_error`.
+
 ```
 .
 ├── bid(example project folder)  
-├── common(common utility folder)
-├── new_project
-│   └── new_project_error
+│   └── bid_error
 │       └── codes.go
+├── common(common utility folder)
 └── init.go
 ```
-And you will have similar structure in codes.go(from bid example project)
+Later on you will be adding error codes into this file as below. (with your dedicated error codes)
 ```
 const (
-	BidErrInvalidBidConvId = 900001
-	BidErrInvalidAsset = 900002
+	BidErrInvalidBidConvId = 990001
+	BidErrInvalidAsset = 990002
 )
 ```
 
 # 3. Create data package
+Data package takes care of the functionality to store, set, get and iterate data related to your external app. There will be data structs to represent single entry of data object, and there will be data stores to hold the data. You can use multiple data structs or stores if needed.
+
+Data in all stores is saved in a non-relational key-value database, with different prefix in the key we can differentiate data from different stores.
+
 ## Create data folder as below
 ```
 .
 ├── bid(example project folder)  
+│   └── bid_data
 ├── common(common utility folder)
-├── new_project
-│   ├── new_project_data
-│   └── new_project_error
-│       └── codes.go
 └── init.go
 ```
-## Create data types that will be used in the external app
-Create a new file in your data package.
+## Create basic data types that will be used in the external app
+Create a new file called `types.go` in your data package.
 ```
 .
 ├── bid(example project folder)  
+│   └── bid_data
+│       └── types.go
 ├── common(common utility folder)
-├── new_project
-│   ├── new_project_data
-│   │   └── types.go
-│   └── new_project_error
-│       └── codes.go
 └── init.go
 ```
-And define your data types here (from bid example project)
+This file will store all the basic types you will need in the app. This way they can be easily maintained in the future.
 ```
 type (
 	BidConvId            string
@@ -147,48 +147,52 @@ type (
 )
 ```
 
-## Define classes that will be used in the external app
-This is the classes/objects that you want to utilize to represent single entry of data object in the external app.
+## Define structs that will be used in the external app
+This is the structs that you want to utilize to represent single entry of data object in the external app.
 
 For example, this is a note if your app is a notebook, a product if your app is a product management system.
 ```
 .
 ├── bid(example project folder)  
+│   └── bid_data
+│       ├── bid_conversation.go
+│       └── types.go
 ├── common(common utility folder)
-├── new_project
-│   ├── new_project_data
-│   │   ├── types.go
-│   │   └── your_data_object.go
-│   └── new_project_error
-│       └── codes.go
 └── init.go
 ```
-And the result in `your_data_type.go` should at least include a type definition and a constructor as below (from bid example project)
+In bid example app, we have two different data structs, bid conversation and bid offer. Let's use bid conversation as an example.
 
-⚠️ Use proper json tag so that it can be successfully serialized and deserialized.
+This `bid_conversation.go` will at least contains a type definition and a constructor as below
+
+⚠️ Remember to use proper json tag so that it can be successfully serialized and deserialized.
 ```
 type BidConv struct {
 	BidConvId   BidConvId    `json:"bidId"`
 	AssetOwner  keys.Address `json:"assetOwner"`
-	Asset       BidAsset     `json:"asset"`
+	AssetName   string       `json:"assetName"`
 	AssetType   BidAssetType `json:"assetType"`
 	Bidder      keys.Address `json:"bidder"`
 	DeadlineUTC int64        `json:"deadlineUtc"`
 }
 
-func NewBidConv(owner keys.Address, asset BidAsset, assetType BidAssetType, bidder keys.Address, deadline int64, height int64) *BidConv {
+func NewBidConv(owner keys.Address, assetName string, assetType BidAssetType, bidder keys.Address, deadline int64, height int64) *BidConv {
 	return &BidConv{
-		BidConvId:   generateBidConvID(owner.String()+asset.ToString()+bidder.String(), height),
+		BidConvId:   generateBidConvID(owner.String()+assetName+bidder.String(), height),
 		AssetOwner:  owner,
-		Asset:       asset,
+		AssetName:   assetName,
 		AssetType:   assetType,
 		Bidder:      bidder,
 		DeadlineUTC: deadline,
 	}
 }
 ```
-🛠If your data object is an entity that designed to be traded/exchanged among users, you can use `keys.address` as data type for that field. This represents an address on the blockchain network.
+In the bid conversation, we have the bid conversation id to make each conversation unique.
 
+Since this app is to let people bidding on an asset that belongs to an owner, we have owner and bidder here. The data type is OneLedger address.
+
+> 🛠If your data object is an entity that designed to be owned by or traded/exchanged among users, you can use `keys.Address` as data type for that field. This represents an address on the OneLedger blockchain network.
+
+We also have bid asset name and type that will be used in the validation and exchange process. For example, this asset needs to be under owner's address, and it needs to be valid in the period of bidding.
 # 4. Create action(transaction) package
 # 5. Create block function package
 # 6. Create RPC package
