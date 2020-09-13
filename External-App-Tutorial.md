@@ -138,6 +138,7 @@ Later on you will be adding error codes into this file as below. (with your dedi
 const (
 	BidErrInvalidBidConvId = 990001
 	BidErrInvalidAsset = 990002
+	...
 )
 ```
 
@@ -193,9 +194,9 @@ For example, this is a note if your app is a notebook, a product if your app is 
 ```
 In bid example app, we have two different data structs, bid conversation and bid offer. Let's use bid conversation as an example.
 
-This `bid_conversation.go` will at least contains a type definition and a constructor as below
+This `bid_conversation.go` will at least contains a struct definition and a constructor as below.
 
-⚠️ Remember to use proper json tag so that it can be successfully serialized and deserialized.
+⚠️ Remember to use proper json tag so that it can be successfully serialized and deserialized. The naming convention we use for json tag is camel style.
 ```
 type BidConv struct {
 	BidConvId   BidConvId    `json:"bidId"`
@@ -221,9 +222,51 @@ In the bid conversation, we have the bid conversation id to make each conversati
 
 Since this app is to let people bidding on an asset that belongs to an owner, we have owner and bidder here. The data type is OneLedger address.
 
-> 🛠If your data object is an entity that designed to be owned by or traded/exchanged among users, you can use `keys.Address` as data type for that field. This represents an address on the OneLedger blockchain network.
+> 🛠If your data object is an entity that designed to be owned by or traded/exchanged among users, you can use `keys.Address` as data type for that field. This represents an address on the OneLedger blockchain network. The `String()` method for address will return the string value for that address.
 
 We also have bid asset name and type that will be used in the validation and exchange process. For example, this asset needs to be under owner's address, and it needs to be valid in the period of bidding.
+
+The "height" here represents the block height, which is used as another factor to make this id unique.
+
+## Define data stores that will be used in the external app
+This the storage struct that you want to store you data entries from above step.
+
+In bid example app, we also have two different data store structs, bid conversation store and bid offer store. Let's use bid conversation store as an example.
+```
+.
+├── bid(example project folder)  
+│   └── bid_data
+│       ├── bid_conversation.go
+│       ├── bid_conversation_store.go
+│       └── types.go
+├── common(common utility folder)
+└── init.go
+```
+Inside `bid_conversation_store.go`, we first define our data store
+```
+type BidConvStore struct {
+	state *storage.State
+	szlr  serialize.Serializer
+
+	prefix []byte //Current Store Prefix
+
+	prefixActive        []byte
+	prefixSucceed       []byte
+	prefixRejected      []byte
+	prefixCancelled     []byte
+	prefixExpired       []byte
+	prefixExpiredFailed []byte
+}
+```
+todo explain state
+
+There are some parameters here:
+- `state` is where this store is saved, as mentioned before, data in every store is saved in a key-value database, and this database exists in the state of block chain network. We need this state to put our data stores.
+- `szlr` is the serializer we used to handle (de)serialization
+- `prefix` is a list of prefix will be used to store data entries that you can choose per external app. The reason to separate data into different prefixs is to make the getting and iterating process more intuitive.
+  - You can define your own prefix type and value as you want.
+
+
 
 # 4. Create action(transaction) package
 # 5. Create block function package
