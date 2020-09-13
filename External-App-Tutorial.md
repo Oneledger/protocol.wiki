@@ -59,6 +59,11 @@ make install
 ```
 If no error occurs, you are good to go.
 
+### Choose your IDE
+You can use [Goland](https://www.jetbrains.com/go/) or [VScode](https://code.visualstudio.com). For Goland, it comes with a 30-day trial.
+
+### Steps to create an external app
+
 It takes 8 major steps to create an external app:
 - Create your external app folder
 - Create error codes package
