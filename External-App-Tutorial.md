@@ -145,23 +145,25 @@ const (
 # 3. Create data package
 Data package takes care of the functionality to store, set, get and iterate data related to your external app. There will be data structs to represent single entry of data object, and there will be data stores to hold the data. You can use multiple data structs or stores if needed.
 
-Data in all stores is saved in a non-relational key-value database, with different prefix in the key we can differentiate data from different stores.
+Data in all stores is saved in a non-relational key-value database universally, with different prefix in the key we can differentiate data entries in different stores.
 
 ## Create data folder as below
 ```
 .
 ├── bid(example project folder)  
-│   └── bid_data
+│   │── bid_data
+│   └── bid_error
 ├── common(common utility folder)
 └── init.go
 ```
-## Create basic data types that will be used in the external app
+## Define basic data types that will be used in the external app
 Create a new file called `types.go` in your data package.
 ```
 .
 ├── bid(example project folder)  
-│   └── bid_data
-│       └── types.go
+│   │── bid_data
+│   │   └── types.go
+│   └── bid_error
 ├── common(common utility folder)
 └── init.go
 ```
@@ -178,14 +180,39 @@ type (
 	BidDecision          bool
 )
 ```
+## Define data layer errors
+Create a new file called `errors.go`
+```
+.
+├── bid(example project folder)  
+│   │── bid_data
+│   │   ├── errors.go
+│   │   └── types.go
+│   └── bid_error
+├── common(common utility folder)
+└── init.go
+```
+Inside this file, we will define errors that potentially can be triggered in data layer.
+```
+var (
+	ErrInvalidBidConvId                 = codes.ProtocolError{bid_error.BidErrInvalidBidConvId, "invalid bid conversation id"}
+	ErrInvalidAsset                     = codes.ProtocolError{bid_error.BidErrInvalidAsset, "invalid bid asset"}
+	...
+)
+```
+Here we define errors using the error code from `bid_error` package in last step, and combine it with an error message.
+
+Later on we can add more errors to this file.
 
 ## Define constants and other components in init.go file
 ```
 .
 ├── bid(example project folder)  
-│   └── bid_data
-│       ├── init.go
-│       └── types.go
+│   │── bid_data
+│   │   ├── errors.go
+│   │   ├── init.go
+│   │   └── types.go
+│   └── bid_error
 ├── common(common utility folder)
 └── init.go
 ```
@@ -231,10 +258,12 @@ For example, this is a note if your app is a notebook, a product if your app is 
 ```
 .
 ├── bid(example project folder)  
-│   └── bid_data
-│       ├── init.go
-│       ├── bid_conversation.go
-│       └── types.go
+│   │── bid_data
+│   │   ├── errors.go
+│   │   ├── init.go
+│   │   ├── bid_conversation.go
+│   │   └── types.go
+│   └── bid_error
 ├── common(common utility folder)
 └── init.go
 ```
@@ -281,11 +310,13 @@ In bid example app, we also have two different data store structs, bid conversat
 ```
 .
 ├── bid(example project folder)  
-│   └── bid_data
-│       ├── init.go
-│       ├── bid_conversation.go
-│       ├── bid_conversation_store.go
-│       └── types.go
+│   │── bid_data
+│   │   ├── errors.go
+│   │   ├── init.go
+│   │   ├── bid_conversation.go
+│   │   ├── bid_conversation_store.go
+│   │   └── types.go
+│   └── bid_error
 ├── common(common utility folder)
 └── init.go
 ```
@@ -522,12 +553,14 @@ Creating unit test is recommanded for data stores, it's better to fix the proble
 ```
 .
 ├── bid(example project folder)  
-│   └── bid_data
-│       ├── init.go
-│       ├── bid_conversation.go
-│       ├── bid_conversation_store.go
-│       ├── bid_conversation_store_test.go
-│       └── types.go
+│   │── bid_data
+│   │   ├── errors.go
+│   │   ├── init.go
+│   │   ├── bid_conversation.go
+│   │   ├── bid_conversation_store.go
+│   │   ├── bid_conversation_store_test.go
+│   │   └── types.go
+│   └── bid_error
 ├── common(common utility folder)
 └── init.go
 ```
@@ -622,9 +655,28 @@ func TestBidConvStore_Iterate(t *testing.T) {
 	assert.Equal(t, numBids, bidConvCount)
 }
 ```
-Before we try to iterate the store, we need to commit the current state, this is the reason why we shouldn't use iterate method in action layer, if we do so, we may not get all the data we want.
+Before we try to iterate the store, we need to commit the current state using `bidConvStore.state.Commit()`, this is the reason why we shouldn't use iterate method in action layer, if we do so, we may not get all the data we want.
 
-# 4. Create action(transaction) package
+# 4. Create action package
+Action pacakge handles all the transactions in the app. In the blockchain network, every action is achieved by a transaction, such as sending tokens to another address, creating a domain, adding data to stores...
+
+When a fullnode in the blockchain network receives a transaction, it will first do basic validation, then it will be passed into the network. Since blockchain network is a decentralized system, the consensus established among all the nodes is essential.
+
+After this transaction is passed into the network, it will be excuted multiple times in different nodes to achieve the consensus. That means **EVERYTHING** in the transaction should be deterministic, everything should follow the same step for one transaction in multiple nodes. No random number, no random sequence and so on.
+
+## Create action folder as below
+```
+```
+.
+├── bid(example project folder)  
+│   ├── bid_error
+│   └── bid_data
+├── common(common utility folder)
+└── init.go
+```
+```
+
+
 # 5. Create block function package
 # 6. Create RPC package
 # 7. Register the app into OneLedger Blockchain
