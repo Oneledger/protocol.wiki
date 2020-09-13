@@ -43,6 +43,31 @@ and source it(choose `.bashrc` or `.zshrc` that you are using)
 ```
 source ~/.bashrc
 ```
+
+### Install ClevelDB
+For Ubuntu:
+```
+sudo apt-get update
+sudo apt install build-essential
+
+sudo apt-get install libsnappy-dev
+
+wget https://github.com/google/leveldb/archive/v1.20.tar.gz && \
+  tar -zxvf v1.20.tar.gz && \
+  cd leveldb-1.20/ && \
+  make && \
+  sudo cp -r out-static/lib* out-shared/lib* /usr/local/lib/ && \
+  cd include/ && \
+  sudo cp -r leveldb /usr/local/include/ && \
+  sudo ldconfig && \
+  rm -f v1.20.tar.gz
+```
+
+For MacOS:
+```
+brew install leveldb
+```
+
 ### Clone the repo
 ```
 cd $OLROOT
@@ -55,7 +80,7 @@ cd ./protocol
 git checkout develop
 git checkout -b name-of-your-branch
 make update
-make install
+make install_c
 ```
 If no error occurs, you are good to go.
 
