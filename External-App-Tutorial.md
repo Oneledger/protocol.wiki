@@ -10,6 +10,8 @@ An external app will contains 4 layers in total to utilize the OneLedger blockch
 - RPC Layer: in order to interact with blockchain network, for example, trigger the transactions in transaction layer, or query data from data layer, we need RPC layer to be able to make RPC request to block chain network.
 - Block Function Layer: block function provides the ability to run transactions without manually triggering it by RPC request, it will allow automatic or routine based transaction to be executed.
 
+💡Simply put, an external app will use different transactions to perform corresponding actions that will deal with data in store(s) to achieve certain functionalities. We will also use block function to run transactions automatically in the block ender and provide rpc functions to support querying result from outside of blockchain.
+
 # 0. Pre-Start
 ## System Requirements
 
@@ -88,9 +90,6 @@ If no error occurs, you are good to go.
 You can use [Goland](https://www.jetbrains.com/go/) or [VScode](https://code.visualstudio.com). For Goland, it comes with a 30-day trial.
 
 ### Steps to create an external app
-### Steps to create an external app
-💡Simply put, an external app will use different transactions to perform corresponding actions that will deal with data in store(s) to achieve certain functionalities. We will also use block function to run transactions automatically in the block ender and provide rpc functions to support querying result from outside of blockchain.
-
 It takes 8 major steps to create an external app:
 - Create your external app folder
 - Create error codes package
