@@ -179,6 +179,51 @@ type (
 )
 ```
 
+## Define constants and other components in init.go file
+```
+.
+├── bid(example project folder)  
+│   └── bid_data
+│       ├── init.go
+│       └── types.go
+├── common(common utility folder)
+└── init.go
+```
+
+We will define some constants as below
+```
+const (
+	//Bid States
+	BidStateInvalid   BidConvState = 0xEE
+	BidStateActive    BidConvState = 0x01
+	BidStateSucceed   BidConvState = 0x02
+	...
+)
+```
+Since in the bid example app, we have two stores, and we define a master stores to hold both of them.
+```
+type BidMasterStore struct {
+	BidConv  *BidConvStore
+	BidOffer *BidOfferStore
+}
+
+var _ data.ExtStore = &BidMasterStore{}
+
+func (bm *BidMasterStore) WithState(state *storage.State) data.ExtStore {
+	bm.BidConv.WithState(state)
+	bm.BidOffer.WithState(state)
+	return bm
+}
+```
+
+We need to implement `WithState` method as above to impelent `data.ExtStore` interface for our use. And we can use `var _ data.ExtStore = &BidMasterStore{}` to check if the implementation is successful.
+
+todo put the paragraph link to `## Define data stores that will be used in the external app`
+> This part can be done in `## Define data stores that will be used in the external app` if one store is enough for your app.
+> If it's done in there, remember to implement `WithState` method as above.
+
+As default, `init` function is not needed in this part, but since the bid asset is a generic concept and allow any asset implement the BidAsset interface, here we need to register the concrete type of the asset in the `init` function. And later we will use different serializer to perform (de)serialization.
+
 ## Define structs that will be used in the external app
 This is the structs that you want to utilize to represent single entry of data object in the external app.
 
@@ -187,6 +232,7 @@ For example, this is a note if your app is a notebook, a product if your app is 
 .
 ├── bid(example project folder)  
 │   └── bid_data
+│       ├── init.go
 │       ├── bid_conversation.go
 │       └── types.go
 ├── common(common utility folder)
@@ -236,6 +282,7 @@ In bid example app, we also have two different data store structs, bid conversat
 .
 ├── bid(example project folder)  
 │   └── bid_data
+│       ├── init.go
 │       ├── bid_conversation.go
 │       ├── bid_conversation_store.go
 │       └── types.go
@@ -260,13 +307,322 @@ type BidConvStore struct {
 ```
 todo explain state
 
-There are some parameters here:
 - `state` is where this store is saved, as mentioned before, data in every store is saved in a key-value database, and this database exists in the state of block chain network. We need this state to put our data stores.
 - `szlr` is the serializer we used to handle (de)serialization
 - `prefix` is a list of prefix will be used to store data entries that you can choose per external app. The reason to separate data into different prefixs is to make the getting and iterating process more intuitive.
   - You can define your own prefix type and value as you want.
 
+And we add the constructor for this store:
+```
+func NewBidConvStore(prefixActive string, prefixSucceed string, prefixCancelled string, prefixExpired string, prefixRejected string, state *storage.State) *BidConvStore {
+	return &BidConvStore{
+		state:           state,
+		szlr:            serialize.GetSerializer(serialize.LOCAL),
+		prefix:          []byte(prefixActive),
+		prefixActive:    []byte(prefixActive),
+		prefixSucceed:   []byte(prefixSucceed),
+		prefixCancelled: []byte(prefixCancelled),
+		prefixExpired:   []byte(prefixExpired),
+		prefixRejected:  []byte(prefixRejected),
+	}
+}
+```
+For serializer, normally we can just use `serialize.PERSISTENT`, which will do the (de)serialization using JSON. As mentioned above, here `serialize.LOCAL` is used to support generic bid asset in this example app.
 
+Method `GetState` and `WithState` are used to correctly pass/get the state to/from the store.
+```
+func (bcs *BidConvStore) GetState() *storage.State {
+	return bcs.state
+}
+
+func (bcs *BidConvStore) WithState(state *storage.State) *BidConvStore {
+	bcs.state = state
+	return bcs
+}
+```
+Method `WithPrefixType` behaves like a filter, that will return the store with only selected prefix.
+```
+func (bcs *BidConvStore) WithPrefixType(prefixType BidConvState) *BidConvStore {
+	switch prefixType {
+	case BidStateActive:
+		bcs.prefix = bcs.prefixActive
+	case BidStateSucceed:
+		bcs.prefix = bcs.prefixSucceed
+	case BidStateRejected:
+		bcs.prefix = bcs.prefixRejected
+	case BidStateCancelled:
+		bcs.prefix = bcs.prefixCancelled
+	case BidStateExpired:
+		bcs.prefix = bcs.prefixExpired
+
+	}
+	return bcs
+}
+```
+
+Method `Set` is to set data into the store
+```
+func (bcs *BidConvStore) Set(bid *BidConv) error {
+	prefixed := append(bcs.prefix, bid.BidConvId...)
+	data, err := bcs.szlr.Serialize(bid)
+	if err != nil {
+		return ErrFailedInSerialization.Wrap(err)
+	}
+
+	err = bcs.state.Set(prefixed, data)
+
+	return ErrSettingRecord.Wrap(err)
+}
+```
+Here we first append the bid conversation id as a part of key to the prefixed key, and serialize the bid conversation into the store. You can design your own key pattern.
+
+When we design the key pattern, the most important point is to create every data entry with a unique key. In this example, this is achieved by letting bid conversation id be the hash of multiple factors.
+
+Method `Get` is to get data from the store
+```
+func (bcs *BidConvStore) Get(bidId BidConvId) (*BidConv, error) {
+	bid := &BidConv{}
+	prefixed := append(bcs.prefix, bidId...)
+	data, err := bcs.state.Get(prefixed)
+	if err != nil {
+		return nil, ErrGettingRecord.Wrap(err)
+	}
+	err = bcs.szlr.Deserialize(data, bid)
+	if err != nil {
+		return nil, ErrFailedInDeserialization.Wrap(err)
+	}
+
+	return bid, nil
+}
+```
+First we create empty bid conversation object and construct our key, and get the corresponding data from the state. After this, we finally deserialize data into our object.
+
+Method `Exist` will be able to tell if a data entried can be found in the data store.
+```
+func (bcs *BidConvStore) Exists(key BidConvId) bool {
+	active := append(bcs.prefixActive, key...)
+	succeed := append(bcs.prefixSucceed, key...)
+	rejected := append(bcs.prefixRejected, key...)
+	cancelled := append(bcs.prefixCancelled, key...)
+	expired := append(bcs.prefixExpired, key...)
+	expiredFailed := append(bcs.prefixExpiredFailed, key...)
+	return bcs.state.Exists(active) || bcs.state.Exists(succeed) || bcs.state.Exists(rejected) || bcs.state.Exists(cancelled) || bcs.state.Exists(expired) || bcs.state.Exists(expiredFailed)
+}
+```
+Here we check if it exists in stores with any our pre-defined prefixs.
+
+Method `Delete` is to delete data from the store
+```
+func (bcs *BidConvStore) Delete(key BidConvId) (bool, error) {
+	prefixed := append(bcs.prefix, key...)
+	res, err := bcs.state.Delete(prefixed)
+	if err != nil {
+		return false, ErrDeletingRecord.Wrap(err)
+	}
+	return res, err
+}
+```
+
+Method `Iterate` is to iterate all or part of data in the store to get what we want.
+
+> ⚠️ `Iterate` method can only be used in rpc package, not action package. Anything calls this method cannot be a part of action package.
+
+```
+func (bcs *BidConvStore) Iterate(fn func(id BidConvId, bid *BidConv) bool) (stopped bool) {
+	return bcs.state.IterateRange(
+		bcs.prefix,
+		storage.Rangefix(string(bcs.prefix)),
+		true,
+		func(key, value []byte) bool {
+			id := BidConvId(key)
+			bid := &BidConv{}
+			err := bcs.szlr.Deserialize(value, bid)
+			if err != nil {
+				return true
+			}
+			return fn(id, bid)
+		},
+	)
+}
+```
+In this method, we will return the result from `IterateRange` function in the state, we first pass the prefix of the store we want to iterate, and generate the range prefix from it, using assending direction when iterating.
+
+And we use a function to get info from the key and value.
+
+At the end we pass a customized function `fn` into the `Iterate` method, after we successfully get and deserialize the key and value for each data entry in the data store, we will call this `fn` function to do the logic we want.
+
+As an example, we call `Iterate` method in `FilterBidConvs` method:
+```
+func (bcs *BidConvStore) FilterBidConvs(bidState BidConvState, owner keys.Address, assetName string, assetType BidAssetType, bidder keys.Address) []BidConv {
+	prefix := bcs.prefix
+	defer func() { bcs.prefix = prefix }()
+
+	bidConvs := make([]BidConv, 0)
+	bcs.WithPrefixType(bidState).Iterate(func(id BidConvId, bidConv *BidConv) bool {
+		if len(owner) != 0 && !bidConv.AssetOwner.Equal(owner) {
+			return false
+		}
+		if len(bidder) != 0 && !bidConv.Bidder.Equal(bidder) {
+			return false
+		}
+		if bidConv.AssetType != assetType {
+			return false
+		}
+		if len(assetName) != 0 && !cmp.Equal(assetName, bidConv.AssetName) {
+			return false
+		}
+
+		bidConvs = append(bidConvs, *bidConv)
+		return false
+	})
+	return bidConvs
+}
+```
+todo figure out this why we need this defer stuff
+In this method, we pass a function that will check it the given query info is a match of the data entry that being iterated, and here return false means continue next round of iteration.
+
+
+If the key includes multiple infomation,  we can use the `iterate` method in `bid_offer_store.go` as another example.
+```
+func (bos *BidOfferStore) iterate(fn func(bidConvId BidConvId, offerType BidOfferType, offerTime int64, offer BidOffer) bool) bool {
+	return bos.State.IterateRange(
+		assembleInactiveOfferPrefix(bos.prefix),
+		storage.Rangefix(string(assembleInactiveOfferPrefix(bos.prefix))),
+		true,
+		func(key, value []byte) bool {
+			offer := &BidOffer{}
+			err := serialize.GetSerializer(serialize.PERSISTENT).Deserialize(value, offer)
+			if err != nil {
+				return true
+			}
+			arr := strings.Split(string(key), storage.DB_PREFIX)
+			// key example: bidOffer_INACTIVE_bidConvId_offerType_offerTime
+			bidConvId := arr[2]
+			offerType, err := strconv.Atoi(arr[3])
+			if err != nil {
+				fmt.Println("Error Parsing Offer Type", err)
+				return true
+			}
+			offerTime, err := strconv.ParseInt(arr[len(arr)-1], 10, 64)
+			if err != nil {
+				fmt.Println("Error Parsing Offer Time", err)
+				return true
+			}
+			return fn(BidConvId(bidConvId), BidOfferType(offerType), int64(offerTime), *offer)
+		},
+	)
+}
+```
+In bid offer section, we use offer status(ACTIVE/INACTIVE), related bid conversation id, offer type and offer time as key to make it unique.
+
+And in the function where we get info from the key, we split the key into different components, which is separated by underscore.
+
+## Create unit test for data stores
+Creating unit test is recommanded for data stores, it's better to fix the problem at data layer before going forward.
+```
+.
+├── bid(example project folder)  
+│   └── bid_data
+│       ├── init.go
+│       ├── bid_conversation.go
+│       ├── bid_conversation_store.go
+│       ├── bid_conversation_store_test.go
+│       └── types.go
+├── common(common utility folder)
+└── init.go
+```
+
+In the `bid_conversation_store_test.go` file, we need to setup the testing environment in `init` function.
+
+We first define some variables and constants that will be used in the test
+```
+const (
+	numPrivateKeys = 10
+	numBids        = 10
+	testDeadline   = 1596740920
+	height         = 111
+)
+
+var (
+	addrList []keys.Address
+	bidConvs []*BidConv
+
+	bidConvStore *BidConvStore
+
+	assetNames []string
+)
+```
+And next is to create an `init` function to prepare the test
+```
+func init() {
+	fmt.Println("####### TESTING BID CONV STORE #######")
+
+	//Generate key pairs
+	for i := 0; i < numPrivateKeys; i++ {
+		pub, _, _ := keys.NewKeyPairFromTendermint()
+		h, _ := pub.GetHandler()
+		addrList = append(addrList, h.Address())
+	}
+
+	//Create new bid conversations
+	for i := 0; i < numBids; i++ {
+		j := i / 2                  //owner address list ranges from 0 - 4
+		k := numPrivateKeys - 1 - j //bidder address list ranges from 9 - 5
+
+		owner := addrList[j]
+		assetNames = append(assetNames, "test"+strconv.Itoa(i)+".ol")
+		bidder := addrList[k]
+
+		bidConvs = append(bidConvs, NewBidConv(owner, assetNames[i], BidAssetOns,
+			bidder, testDeadline, height))
+	}
+
+	//Create Test DB
+	newDB := db.NewDB("test", db.MemDBBackend, "")
+	cs := storage.NewState(storage.NewChainState("chainstate", newDB))
+
+	//Create bid conversation store
+	bidConvStore = NewBidConvStore("p_active", "p_succeed", "p_cancelled", "p_expired", "p_rejected", cs)
+}
+```
+In the `init` function, we first create some addresses from key pairs, and create some bid conversations.
+
+Next is to create a test db, as mentioned before, data in every store is saved in one key-value database universally, here we create the database and from which we get a chainstate.
+
+Then we use the chainstate to create our store.
+
+After the environment is set, we call our functions in the test to see if we can get expected results.
+```
+func TestBidConvStore_Set(t *testing.T) {
+	err := bidConvStore.Set(bidConvs[0])
+	assert.Equal(t, nil, err)
+
+	bidConv, err := bidConvStore.Get(bidConvs[0].BidConvId)
+	assert.Equal(t, nil, err)
+
+	assert.Equal(t, bidConv.BidConvId, bidConvs[0].BidConvId)
+}
+```
+For example, here we set a data entry and try to get it.
+
+And for iterate test, we need one more step
+```
+func TestBidConvStore_Iterate(t *testing.T) {
+	for _, val := range bidConvs {
+		_ = bidConvStore.Set(val)
+	}
+	bidConvStore.state.Commit()
+
+	bidConvCount := 0
+	bidConvStore.Iterate(func(id BidConvId, bidConv *BidConv) bool {
+		bidConvCount++
+		return false
+	})
+
+	assert.Equal(t, numBids, bidConvCount)
+}
+```
+Before we try to iterate the store, we need to commit the current state, this is the reason why we shouldn't use iterate method in action layer, if we do so, we may not get all the data we want.
 
 # 4. Create action(transaction) package
 # 5. Create block function package
