@@ -224,6 +224,7 @@ Since this app is to let people bidding on an asset that belongs to an owner, we
 > 🛠If your data object is an entity that designed to be owned by or traded/exchanged among users, you can use `keys.Address` as data type for that field. This represents an address on the OneLedger blockchain network.
 
 We also have bid asset name and type that will be used in the validation and exchange process. For example, this asset needs to be under owner's address, and it needs to be valid in the period of bidding.
+
 # 4. Create action(transaction) package
 # 5. Create block function package
 # 6. Create RPC package
