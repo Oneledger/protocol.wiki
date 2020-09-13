@@ -30,7 +30,7 @@ Operating System must be one of the following:
 Use `which go` to check were Golang is installed
 
 In your `.bashrc` or `.zshrc` file, set up environment variables as below:
-```
+```shell
 export GOPATH="folder for all your Golang project"
 export PATH=$PATH:$GOPATH/bin
 export GO111MODULE=auto
@@ -42,13 +42,13 @@ export OLSETUP="$OLROOT/protocol/node/setup"
 export OLDATA="$GOPATH/test"
 ```
 and source it(choose `.bashrc` or `.zshrc` that you are using)
-```
+```shell
 source ~/.bashrc
 ```
 
 ### Install ClevelDB
 For Ubuntu:
-```
+```shell
 sudo apt-get update
 sudo apt install build-essential
 
@@ -66,18 +66,18 @@ wget https://github.com/google/leveldb/archive/v1.20.tar.gz && \
 ```
 
 For MacOS:
-```
+```shell
 brew install leveldb
 ```
 
 ### Clone the repo
-```
+```shell
 cd $OLROOT
 git clone github.com/Oneledger/protocol
 ```
 
 ### Install the required dependencies
-```
+```shell
 cd ./protocol
 git checkout develop
 git checkout -b name-of-your-branch
@@ -134,7 +134,7 @@ All packages inside your app folder should follow the naming convention of  `app
 └── init.go
 ```
 Later on you will be adding error codes into this file as below. (with your dedicated error codes)
-```
+```go
 const (
 	BidErrInvalidBidConvId = 990001
 	BidErrInvalidAsset = 990002
@@ -168,7 +168,7 @@ Create a new file called `types.go` in your data package.
 └── init.go
 ```
 This file will store all the basic types you will need in the app. This way they can be easily maintained in the future.
-```
+```go
 type (
 	BidConvId            string
 	BidConvState         int
@@ -193,7 +193,7 @@ Create a new file called `errors.go`
 └── init.go
 ```
 Inside this file, we will define errors that potentially can be triggered in data layer.
-```
+```go
 var (
 	ErrInvalidBidConvId                 = codes.ProtocolError{bid_error.BidErrInvalidBidConvId, "invalid bid conversation id"}
 	ErrInvalidAsset                     = codes.ProtocolError{bid_error.BidErrInvalidAsset, "invalid bid asset"}
@@ -218,7 +218,7 @@ Later on we can add more errors to this file.
 ```
 
 We will define some constants as below
-```
+```go
 const (
 	//Bid States
 	BidStateInvalid   BidConvState = 0xEE
@@ -228,7 +228,7 @@ const (
 )
 ```
 Since in the bid example app, we have two stores, and we define a master stores to hold both of them.
-```
+```go
 type BidMasterStore struct {
 	BidConv  *BidConvStore
 	BidOffer *BidOfferStore
@@ -272,7 +272,7 @@ In bid example app, we have two different data structs, bid conversation and bid
 This `bid_conversation.go` will at least contains a struct definition and a constructor as below.
 
 ⚠️ Remember to use proper json tag so that it can be successfully serialized and deserialized. The naming convention we use for json tag is camel style.
-```
+```go
 type BidConv struct {
 	BidConvId   BidConvId    `json:"bidId"`
 	AssetOwner  keys.Address `json:"assetOwner"`
@@ -321,7 +321,7 @@ In bid example app, we also have two different data store structs, bid conversat
 └── init.go
 ```
 Inside `bid_conversation_store.go`, we first define our data store
-```
+```go
 type BidConvStore struct {
 	state *storage.State
 	szlr  serialize.Serializer
@@ -344,7 +344,7 @@ todo explain state
   - You can define your own prefix type and value as you want.
 
 And we add the constructor for this store:
-```
+```go
 func NewBidConvStore(prefixActive string, prefixSucceed string, prefixCancelled string, prefixExpired string, prefixRejected string, state *storage.State) *BidConvStore {
 	return &BidConvStore{
 		state:           state,
@@ -361,7 +361,7 @@ func NewBidConvStore(prefixActive string, prefixSucceed string, prefixCancelled 
 For serializer, normally we can just use `serialize.PERSISTENT`, which will do the (de)serialization using JSON. As mentioned above, here `serialize.LOCAL` is used to support generic bid asset in this example app.
 
 Method `GetState` and `WithState` are used to correctly pass/get the state to/from the store.
-```
+```go
 func (bcs *BidConvStore) GetState() *storage.State {
 	return bcs.state
 }
@@ -372,7 +372,7 @@ func (bcs *BidConvStore) WithState(state *storage.State) *BidConvStore {
 }
 ```
 Method `WithPrefixType` behaves like a filter, that will return the store with only selected prefix.
-```
+```go
 func (bcs *BidConvStore) WithPrefixType(prefixType BidConvState) *BidConvStore {
 	switch prefixType {
 	case BidStateActive:
@@ -392,7 +392,7 @@ func (bcs *BidConvStore) WithPrefixType(prefixType BidConvState) *BidConvStore {
 ```
 
 Method `Set` is to set data into the store
-```
+```go
 func (bcs *BidConvStore) Set(bid *BidConv) error {
 	prefixed := append(bcs.prefix, bid.BidConvId...)
 	data, err := bcs.szlr.Serialize(bid)
@@ -410,7 +410,7 @@ Here we first append the bid conversation id as a part of key to the prefixed ke
 When we design the key pattern, the most important point is to create every data entry with a unique key. In this example, this is achieved by letting bid conversation id be the hash of multiple factors.
 
 Method `Get` is to get data from the store
-```
+```go
 func (bcs *BidConvStore) Get(bidId BidConvId) (*BidConv, error) {
 	bid := &BidConv{}
 	prefixed := append(bcs.prefix, bidId...)
@@ -429,7 +429,7 @@ func (bcs *BidConvStore) Get(bidId BidConvId) (*BidConv, error) {
 First we create empty bid conversation object and construct our key, and get the corresponding data from the state. After this, we finally deserialize data into our object.
 
 Method `Exist` will be able to tell if a data entried can be found in the data store.
-```
+```go
 func (bcs *BidConvStore) Exists(key BidConvId) bool {
 	active := append(bcs.prefixActive, key...)
 	succeed := append(bcs.prefixSucceed, key...)
@@ -443,7 +443,7 @@ func (bcs *BidConvStore) Exists(key BidConvId) bool {
 Here we check if it exists in stores with any our pre-defined prefixs.
 
 Method `Delete` is to delete data from the store
-```
+```go
 func (bcs *BidConvStore) Delete(key BidConvId) (bool, error) {
 	prefixed := append(bcs.prefix, key...)
 	res, err := bcs.state.Delete(prefixed)
@@ -458,7 +458,7 @@ Method `Iterate` is to iterate all or part of data in the store to get what we w
 
 > ⚠️ `Iterate` method can only be used in rpc package, not action package. Anything calls this method cannot be a part of action package.
 
-```
+```go
 func (bcs *BidConvStore) Iterate(fn func(id BidConvId, bid *BidConv) bool) (stopped bool) {
 	return bcs.state.IterateRange(
 		bcs.prefix,
@@ -483,7 +483,7 @@ And we use a function to get info from the key and value.
 At the end we pass a customized function `fn` into the `Iterate` method, after we successfully get and deserialize the key and value for each data entry in the data store, we will call this `fn` function to do the logic we want.
 
 As an example, we call `Iterate` method in `FilterBidConvs` method:
-```
+```go
 func (bcs *BidConvStore) FilterBidConvs(bidState BidConvState, owner keys.Address, assetName string, assetType BidAssetType, bidder keys.Address) []BidConv {
 	prefix := bcs.prefix
 	defer func() { bcs.prefix = prefix }()
@@ -514,7 +514,7 @@ In this method, we pass a function that will check it the given query info is a 
 
 
 If the key includes multiple infomation,  we can use the `iterate` method in `bid_offer_store.go` as another example.
-```
+```go
 func (bos *BidOfferStore) iterate(fn func(bidConvId BidConvId, offerType BidOfferType, offerTime int64, offer BidOffer) bool) bool {
 	return bos.State.IterateRange(
 		assembleInactiveOfferPrefix(bos.prefix),
@@ -568,7 +568,7 @@ Creating unit test is recommanded for data stores, it's better to fix the proble
 In the `bid_conversation_store_test.go` file, we need to setup the testing environment in `init` function.
 
 We first define some variables and constants that will be used in the test
-```
+```go
 const (
 	numPrivateKeys = 10
 	numBids        = 10
@@ -586,7 +586,7 @@ var (
 )
 ```
 And next is to create an `init` function to prepare the test
-```
+```go
 func init() {
 	fmt.Println("####### TESTING BID CONV STORE #######")
 
@@ -625,7 +625,7 @@ Next is to create a test db, as mentioned before, data in every store is saved i
 Then we use the chainstate to create our store.
 
 After the environment is set, we call our functions in the test to see if we can get expected results.
-```
+```go
 func TestBidConvStore_Set(t *testing.T) {
 	err := bidConvStore.Set(bidConvs[0])
 	assert.Equal(t, nil, err)
@@ -639,7 +639,7 @@ func TestBidConvStore_Set(t *testing.T) {
 For example, here we set a data entry and try to get it.
 
 And for iterate test, we need one more step
-```
+```go
 func TestBidConvStore_Iterate(t *testing.T) {
 	for _, val := range bidConvs {
 		_ = bidConvStore.Set(val)
