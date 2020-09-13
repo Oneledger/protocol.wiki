@@ -151,7 +151,7 @@ Data in all stores is saved in a non-relational key-value database universally, 
 ```
 .
 ├── bid(example project folder)  
-│   │── bid_data
+│   ├── bid_data
 │   └── bid_error
 ├── common(common utility folder)
 └── init.go
@@ -161,7 +161,7 @@ Create a new file called `types.go` in your data package.
 ```
 .
 ├── bid(example project folder)  
-│   │── bid_data
+│   ├── bid_data
 │   │   └── types.go
 │   └── bid_error
 ├── common(common utility folder)
@@ -185,7 +185,7 @@ Create a new file called `errors.go`
 ```
 .
 ├── bid(example project folder)  
-│   │── bid_data
+│   ├── bid_data
 │   │   ├── errors.go
 │   │   └── types.go
 │   └── bid_error
@@ -208,7 +208,7 @@ Later on we can add more errors to this file.
 ```
 .
 ├── bid(example project folder)  
-│   │── bid_data
+│   ├── bid_data
 │   │   ├── errors.go
 │   │   ├── init.go
 │   │   └── types.go
@@ -258,7 +258,7 @@ For example, this is a note if your app is a notebook, a product if your app is 
 ```
 .
 ├── bid(example project folder)  
-│   │── bid_data
+│   ├── bid_data
 │   │   ├── errors.go
 │   │   ├── init.go
 │   │   ├── bid_conversation.go
@@ -310,7 +310,7 @@ In bid example app, we also have two different data store structs, bid conversat
 ```
 .
 ├── bid(example project folder)  
-│   │── bid_data
+│   ├── bid_data
 │   │   ├── errors.go
 │   │   ├── init.go
 │   │   ├── bid_conversation.go
@@ -553,7 +553,7 @@ Creating unit test is recommanded for data stores, it's better to fix the proble
 ```
 .
 ├── bid(example project folder)  
-│   │── bid_data
+│   ├── bid_data
 │   │   ├── errors.go
 │   │   ├── init.go
 │   │   ├── bid_conversation.go
@@ -666,16 +666,38 @@ After this transaction is passed into the network, it will be excuted multiple t
 
 ## Create action folder as below
 ```
-```
 .
 ├── bid(example project folder)  
-│   ├── bid_error
-│   └── bid_data
+│   ├── bid_action
+│   ├── bid_data
+│   └── bid_error
 ├── common(common utility folder)
 └── init.go
 ```
+## Create initialization file in action package
 ```
-
+.
+├── bid(example project folder)  
+│   ├── bid_action
+│   │   └── init.go
+│   ├── bid_data
+│   └── bid_error
+├── common(common utility folder)
+└── init.go
+```
+todo confirm the transaction type code
+Inside this `init.go`, first we will define some constants as the transaction type. You will be provided with a range of three-digit transaction type codes in hex. For example `0x910` to `0x91F`.
+```go
+const (
+	//Bid
+	BID_CREATE          action.Type = 0x901
+	BID_CONTER_OFFER    action.Type = 0x902
+	BID_CANCEL          action.Type = 0x903
+	BID_BIDDER_DECISION action.Type = 0x904
+	BID_EXPIRE          action.Type = 0x905
+	BID_OWNER_DECISION  action.Type = 0x906
+)
+```
 
 # 5. Create block function package
 # 6. Create RPC package
