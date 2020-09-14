@@ -685,8 +685,8 @@ After this transaction is passed into the network, it will be excuted multiple t
 ├── common(common utility folder)
 └── init.go
 ```
-todo confirm the transaction type code
-Inside this `init.go`, first we will define some constants as the transaction type. You will be provided with a range of three-digit transaction type codes in hex. For example `0x910` to `0x91F`.
+todo confirm the action type code
+Inside this `init.go`, first we will define some constants as the action type. You will be provided with a range of three-digit action type codes in hex. For example `0x910` to `0x91F`.
 ```go
 const (
 	//Bid
@@ -698,8 +698,333 @@ const (
 	BID_OWNER_DECISION  action.Type = 0x906
 )
 ```
+todo figure out this RegisterConcrete part, maybe do not need that
+And we need to register our action type and our action object in the `init` funtion.
+```go
+func init() {
+	serialize.RegisterConcrete(new(CreateBid), "action_cb")
+	serialize.RegisterConcrete(new(CancelBid), "action_cab")
+	serialize.RegisterConcrete(new(BidderDecision), "action_bd")
+	serialize.RegisterConcrete(new(OwnerDecision), "action_od")
+	serialize.RegisterConcrete(new(CounterOffer), "action_co")
+	serialize.RegisterConcrete(new(ExpireBid), "action_eb")
+	action.RegisterTxType(BID_CREATE, "BID_CREATE")
+	action.RegisterTxType(BID_CONTER_OFFER, "BID_CONTER_OFFER")
+	action.RegisterTxType(BID_CANCEL, "BID_CANCEL")
+	action.RegisterTxType(BID_BIDDER_DECISION, "BID_BIDDER_DECISION")
+	action.RegisterTxType(BID_EXPIRE, "BID_EXPIRE")
+	action.RegisterTxType(BID_OWNER_DECISION, "BID_OWNER_DECISION")
+}
+```
+After this we register some bid assets into the bid asset map. This is only needed if your app has similar concept.
+
+## Create a transaction
+```
+.
+├── bid(example project folder)  
+│   ├── bid_action
+│   │   ├── create_bid.go
+│   │   └── init.go
+│   ├── bid_data
+│   └── bid_error
+├── common(common utility folder)
+└── init.go
+```
+First let's create a file called `create_bid.go`. Inside this file we will create one transaction.
+
+As mentioned before, a transaction will be validated first when received by a fullnode, then broadcasted into the blockchain network. This requires the transaction to be written following a specific pattern.
+
+There will be two objects for this transaction, remember to put correct json tag for deserialization.
+```go
+type CreateBid struct {
+	BidConvId  bid_data.BidConvId    `json:"bidConvId"`
+	AssetOwner keys.Address          `json:"assetOwner"`
+	AssetName  string                `json:"assetName"`
+	AssetType  bid_data.BidAssetType `json:"assetType"`
+	Bidder     keys.Address          `json:"bidder"`
+	Amount     action.Amount         `json:"amount"`
+	Deadline   int64                 `json:"deadline"`
+}
+
+type CreateBidTx struct {
+}
+```
+
+we use `var _ action.Msg = &CreateBid{}` and `var _ action.Tx = &CreateBidTx{}` to check if these two objects implement `action.Msg` and `action.Tx` interface separately. Right now there will be compiling errors saying the lack of methods, we will add them below.
+
+Method `Signer` will specify the signer of this transaction. Every transaction needs to be signed by an address, and pay a small amount of fee in OLT token to keep the support the network. That means in the `CreateBid` struct, there must be at least one parameter of `keys.Address` type.
+```go
+func (c CreateBid) Signers() []action.Address {
+	return []action.Address{c.Bidder}
+}
+```
+
+Method `Type` will return the action type we created for this transaction.
+```go
+func (c CreateBid) Type() action.Type {
+	return BID_CREATE
+}
+```
+
+Method `Tag` will return a list of key-value pairs that contains some of the chosen parameters, this list will be included in the transaction events for future use.
+```go
+func (c CreateBid) Tags() kv.Pairs {
+	tags := make([]kv.Pair, 0)
+
+	tag := kv.Pair{
+		Key:   []byte("tx.bidConvId"),
+		Value: []byte(c.BidConvId),
+	}
+	tag1 := kv.Pair{
+		Key:   []byte("tx.type"),
+		Value: []byte(c.Type().String()),
+	}
+	tag2 := kv.Pair{
+		Key:   []byte("tx.assetOwner"),
+		Value: c.AssetOwner.Bytes(),
+	}
+	tag3 := kv.Pair{
+		Key:   []byte("tx.asset"),
+		Value: []byte(c.AssetName),
+	}
+	tag4 := kv.Pair{
+		Key:   []byte("tx.assetType"),
+		Value: []byte(strconv.Itoa(int(c.AssetType))),
+	}
+
+	tags = append(tags, tag, tag1, tag2, tag3, tag4)
+	return tags
+}
+```
+Method `Marshal` and `Unmarahal` will provide the functionalities of (de)serialization in action layer.
+```go
+func (c CreateBid) Marshal() ([]byte, error) {
+	return json.Marshal(c)
+}
+
+func (c *CreateBid) Unmarshal(bytes []byte) error {
+	return json.Unmarshal(bytes, c)
+}
+```
+
+Method `Validate` is needed to do basic validation when a fullnode receives the transaction. The receiver of this method is `CreateBidTx`.
+
+```go
+func (c CreateBidTx) Validate(ctx *action.Context, signedTx action.SignedTx) (bool, error) {
+	createBid := CreateBid{}
+	err := createBid.Unmarshal(signedTx.Data)
+	if err != nil {
+		return false, errors.Wrap(action.ErrWrongTxType, err.Error())
+	}
+
+	//validate basic signature
+	err = action.ValidateBasic(signedTx.RawBytes(), createBid.Signers(), signedTx.Signatures)
+	if err != nil {
+		return false, err
+	}
+	err = action.ValidateFee(ctx.FeePool.GetOpt(), signedTx.Fee)
+	if err != nil {
+		return false, err
+	}
+
+	// the currency should be OLT
+	currency, ok := ctx.Currencies.GetCurrencyById(0)
+	if !ok {
+		panic("no default currency available in the network")
+	}
+	if currency.Name != createBid.Amount.Currency {
+		return false, errors.Wrap(action.ErrInvalidAmount, createBid.Amount.String())
+	}
+
+	//Check if bid ID is valid(if provided)
+	if len(createBid.BidConvId) > 0 && createBid.BidConvId.Err() != nil {
+		return false, bid_data.ErrInvalidBidConvId
+	}
+
+	//Check if bidder and owner address is valid oneLedger address(if bid id is not provided)
+	if len(createBid.BidConvId) == 0 {
+		err = createBid.Bidder.Err()
+		if err != nil {
+			return false, errors.Wrap(action.ErrInvalidAddress, err.Error())
+		}
+
+		err = createBid.AssetOwner.Err()
+		if err != nil {
+			return false, errors.Wrap(action.ErrInvalidAddress, err.Error())
+		}
+	}
+
+	return true, nil
+}
+```
+In the `Validate` method, we first create an object of `CreateBid`, and deserialize the transaction data into this object. You can reuse some errors here from `action` package.
+
+Then we validate basic signatures so that the we are sure this transaction is properly signed by an address.
+
+After that, we need to make sure the currency for this transaction should be OLT.
+
+At the end, we do some basic validation related to our app logic, such as the address validation.
+
+> ⚠️ Do not do any complex validation that involves accessing chainstate or data store in the `Validate` method, it will raise concurrency problem in the app.
+
+Method `ProcessFee` will process the amount of fee payed by the transaction signer.
+```go
+func (c CreateBidTx) ProcessFee(ctx *action.Context, signedTx action.SignedTx, start action.Gas, size action.Gas) (bool, action.Response) {
+	return action.BasicFeeHandling(ctx, signedTx, start, size, 1)
+}
+```
+
+Method `ProcessCheck` and `ProcessDeliever` represent different stage of including the transaction into the network. As mentioned before, to achieve consensus, a transaction will be excuted multiple times.
+
+Inside these two methods, we will use function `runCreateBid` to perform the actual transaction logic.
+
+```go
+func runCreateBid(ctx *action.Context, tx action.RawTx) (bool, action.Response) {
+	// if this is to create bid conversation, everything except bidConvId is needed
+	// if this is just to add an offer from bidder, only needs bidConvId, bidder(to sign), amount
+	createBid := CreateBid{}
+	err := createBid.Unmarshal(tx.Data)
+	if err != nil {
+		return helpers.LogAndReturnFalse(ctx.Logger, action.ErrWrongTxType, createBid.Tags(), err)
+	}
+
+	//1. check if this is to create a bid conversation or just add an offer
+	if len(createBid.BidConvId) == 0 {
+		// check asset availability
+		available, err := IsAssetAvailable(ctx, createBid.AssetName, createBid.AssetType, createBid.AssetOwner)
+		if err != nil || available == false {
+			return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrInvalidAsset, createBid.Tags(), err)
+		}
+		err = createBid.createBidConv(ctx)
+		if err != nil {
+			return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrFailedCreateBidConv, createBid.Tags(), err)
+		}
+	}
+
+	//2. verify bidConvId exists in ACTIVE store
+	bidMasterStore, err := GetBidMasterStore(ctx)
+	if err != nil {
+		return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrGettingBidMasterStore, createBid.Tags(), err)
+	}
+
+	if !bidMasterStore.BidConv.WithPrefixType(bid_data.BidStateActive).Exists(createBid.BidConvId) {
+		return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrBidConvNotFound, createBid.Tags(), err)
+	}
+
+	bidConv, err := bidMasterStore.BidConv.WithPrefixType(bid_data.BidStateActive).Get(createBid.BidConvId)
+	if err != nil {
+		return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrGettingBidConv, createBid.Tags(), err)
+	}
+
+	//3. check asset availability if this is just to add an offer
+	if len(createBid.BidConvId) != 0 {
+		available, err := IsAssetAvailable(ctx, bidConv.AssetName, bidConv.AssetType, bidConv.AssetOwner)
+		if err != nil || available == false {
+			return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrInvalidAsset, createBid.Tags(), err)
+		}
+	}
+
+	//4. check expiry
+	deadLine := time.Unix(bidConv.DeadlineUTC, 0)
+
+	if deadLine.Before(ctx.Header.Time.UTC()) {
+		return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrExpiredBid, createBid.Tags(), err)
+	}
+
+	offerCoin := createBid.Amount.ToCoin(ctx.Currencies)
+
+	//5. get the active counter offer
+	activeCounterOffer, err := bidMasterStore.BidOffer.GetActiveOffer(createBid.BidConvId, bid_data.TypeCounterOffer)
+	// in this case there can be no counter offer if this is the beginning of bid conversation
+	if err != nil || (len(createBid.BidConvId) != 0 && activeCounterOffer == nil) {
+		return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrGettingActiveCounterOffer, createBid.Tags(), err)
+	}
+	if activeCounterOffer != nil {
+		//6. amount needs to be less than active counter offer from owner
+		activeOfferCoin := activeCounterOffer.Amount.ToCoin(ctx.Currencies)
+		if activeOfferCoin.LessThanEqualCoin(offerCoin) {
+			return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrAmountMoreThanActiveCounterOffer, createBid.Tags(), err)
+		}
+		//7. set active counter offer to inactive
+		err = DeactivateOffer(false, bidConv.Bidder, ctx, activeCounterOffer, bidMasterStore)
+		if err != nil {
+			return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrDeactivateOffer, createBid.Tags(), err)
+		}
+	}
+	//8. lock amount
+	err = ctx.Balances.MinusFromAddress(createBid.Bidder, offerCoin)
+	if err != nil {
+		return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrLockAmount, createBid.Tags(), err)
+	}
+
+	//9. add new offer to offer store
+	createBidOffer := bid_data.NewBidOffer(
+		createBid.BidConvId,
+		bid_data.TypeBidOffer,
+		ctx.Header.Time.UTC().Unix(),
+		createBid.Amount,
+		bid_data.BidAmountLocked,
+	)
+
+	err = bidMasterStore.BidOffer.SetActiveOffer(*createBidOffer)
+	if err != nil {
+		return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrAddingOffer, createBid.Tags(), err)
+	}
+
+	return helpers.LogAndReturnTrue(ctx.Logger, createBid.Tags(), "create_bid_success")
+}
+```
+First we deserialize the transaction into `CreateBid` struct as done in `Validate` method.
+
+> 🛠 To return error or info in run function, we can utilize `LogAndReturnFalse` and `LogAndReturnTrue` functions from `helpers` package.
+
+And we check from the given parameters after deserialization, if the bid conversation id is not provided, then we need to create a new bid conversation. Before doing this we will also check the availability of the bid asset.
+
+After this we will get our store from context, this part is wrapped in `GetBidMasterStore` function in `common.go`, you can follow the logic in this function to get your external data store.
+```go
+func GetBidMasterStore(ctx *action.Context) (*bid_data.BidMasterStore, error) {
+	store, err := ctx.ExtStores.Get("extBidMaster")
+	if err != nil {
+		return nil, bid_data.ErrGettingBidMasterStore.Wrap(err)
+	}
+	bidMasterStore, ok := store.(*bid_data.BidMasterStore)
+	if ok == false {
+		return nil, bid_data.ErrAssertingBidMasterStore
+	}
+
+	return bidMasterStore, nil
+}
+```
+After we getting the store from context, we need to assert it into our store type.
+
+Store name for external app will start with `ext`, this will be elaborated in step 7 later when we register the external app into OneLedger blockchain main application.
+
+Once we have our store, we check if the bid conversation id exists in the ACTIVE store, which means this bid conversation is active.
+
+And we need to check asset availability again if this transaction has bid conversation id in the first place, which means its purpose is to just add another offer into the bid conversation.
+
+Then we need to check the expiry of the bid conversation, in case it is expired.
+
+> 🛠 We can use `ctx.Header.Time.UTC()` to get the current block time in utc timestamp.
+> This timestamp represents the creation time of a block.
+> This timestamp is synced across the network, be sure to use the UTC version.
+
+After expiry is checked, we need to get active counter offer of this bid conversation. As per design of this example app, there will only be zero to one active offer for one bid conversation at one time, the offer can be bid offer or counter offer.
+
+It makes sense if we cannot get any counter offer right now if bid conversation id is not included in the transaction, which means this is the beginning of the bid conversation.
+
+If there is counter offer then we need to check if the current offer amount is lower then counter offer amount.
+
+> 🛠 We can use `action.Amount` for OLT amount operations.
+> When we dealing with amount operations, float can cause trouble in terms of inacuracy. So we need to convert the amount to a smallest unit that represent the amount.
+> We can use `activeCounterOffer.Amount.ToCoin(ctx.Currencies)` to converter `x` amount of any currency to `x * 10^18` coins
+> Then we can compare/calculate the amounts easily.
+
+After this, we deactivate current active counter offer, and lock the amount from bidders address using builtin function `ctx.Balances.MinusFromAddress(createBid.Bidder, offerCoin)`. This way we can prevent spam that calls for bidding without corresponding amount of OLT.
+
+And finally we set the new offer to be the active offer.
 
 # 5. Create block function package
 # 6. Create RPC package
-# 7. Register the app into OneLedger Blockchain
+# 7. Register the app into OneLedger blockchain
 # 8. Create integration test using python or any script you like
