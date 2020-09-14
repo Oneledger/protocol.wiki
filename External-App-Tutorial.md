@@ -102,7 +102,7 @@ It takes 8 major steps to create an external app:
 
 This tutorial will use an example app called "bid" to show the steps you need to take to build an external app.
 
-This example app will provide the functionality of bidding on OneLedger Naming Service.
+This example app will provide the functionality of bidding on OneLedger Naming Service(ONS).
 
 > OneLedger Naming Service: The Domains created on the OneLedger Network can be tied directly to an Account (OneLedger Address) and can be associated to a website URLs, so that Businesses can connect their web properties to a OneLedger Account and send crypto-payments to any online business. 
 
@@ -1035,7 +1035,7 @@ As mentioned before, block function provides the ability to run transactions aut
 
 We can setup conditions based on business logic or just based on timing.
 
-## Create block function folder as below
+## Create block function folder
 ```
 .
 ├── bid(example project folder)  
@@ -1047,7 +1047,7 @@ We can setup conditions based on business logic or just based on timing.
 └── init.go
 ```
 
-## Create block function file as below
+## Create block function file
 ```
 .
 ├── bid(example project folder)  
@@ -1233,6 +1233,291 @@ After this, we directly pass it to `ProcessDeliver`, and commit this transaction
 Finally we delete all our transactions from `InternalTxStore` and commit the state.
 
 # 6. Create RPC package
-RPC pacakge will handle all the 
+RPC pacakge will handle all the query request that pointing to supported query service. We will add some query services in this package.
+
+## Create RPC query folder
+```
+.
+├── bid(example project folder)  
+│   ├── bid_action
+│   ├── bid_block_func
+│   ├── bid_data
+│   ├── bid_error
+│   └── bid_rpc
+│       └── bid_rpc_query
+├── common(common utility folder)
+└── init.go
+```
+## Define your request types
+```
+.
+├── bid(example project folder)  
+│   ├── bid_action
+│   ├── bid_block_func
+│   ├── bid_data
+│   ├── bid_error
+│   └── bid_rpc
+│       ├── bid_rpc_query
+│       └── bid_request_types.go
+├── common(common utility folder)
+└── init.go
+```
+Inside this file you can define your request and reply types.
+## Define your rpc service errors
+```
+.
+├── bid(example project folder)  
+│   ├── bid_action
+│   ├── bid_block_func
+│   ├── bid_data
+│   ├── bid_error
+│   └── bid_rpc
+│       ├── bid_rpc_query
+│       ├── bid_request_types.go
+│       └── errors.go
+├── common(common utility folder)
+└── init.go
+```
+Inside this file you can define your rpc service errors as before.
+## Create RPC query file
+```
+.
+├── bid(example project folder)  
+│   ├── bid_action
+│   ├── bid_block_func
+│   ├── bid_data
+│   ├── bid_error
+│   └── bid_rpc
+│       ├── bid_rpc_query
+│       │   └── service.go
+│       ├── bid_request_types.go
+│       └── errors.go
+├── common(common utility folder)
+└── init.go
+```
+In this `service.go` file, first we need to define our service and its constructor, also `Name` function, which will be used in the registeration part in step 7.
+```go
+type Service struct {
+	balances   *balance.Store
+	currencies *balance.CurrencySet
+	ons        *ons.DomainStore
+	logger     *log.Logger
+	bidMaster  *bid_data.BidMasterStore
+}
+
+func Name() string {
+	return "bid_query"
+}
+
+func NewService(balances *balance.Store, currencies *balance.CurrencySet,
+	domains *ons.DomainStore, logger *log.Logger, bidMaster *bid_data.BidMasterStore) *Service {
+	return &Service{
+		currencies: currencies,
+		balances:   balances,
+		ons:        domains,
+		logger:     logger,
+		bidMaster:  bidMaster,
+	}
+}
+```
+The parameters in the `Service` struct can be chosen when register the app in step 7.
+
+For example, if your app has nothing to do with OneLedger Naming Service(ONS), you don't need to include `ons` as a parameter.
+
+And we will create some services, for example, one is to return a bid conversation by id, the other is to return all the bid conversation that satisfy the query conditions.
+```go
+func (svc *Service) ShowBidConv(req bid_rpc.ListBidConvRequest, reply *bid_rpc.ListBidConvsReply) error {
+	bidConv, _, err := svc.bidMaster.BidConv.QueryAllStores(req.BidConvId)
+	if err != nil {
+		return bid_rpc.ErrGettingBidConvInQuery.Wrap(err)
+	}
+
+	inactiveOffers := svc.bidMaster.BidOffer.GetInActiveOffers(bidConv.BidConvId, bid_data.TypeInvalid)
+	activeOffer, err := svc.bidMaster.BidOffer.GetActiveOffer(bidConv.BidConvId, bid_data.TypeInvalid)
+	if err != nil {
+		return bid_rpc.ErrGettingActiveOfferInQuery.Wrap(err)
+	}
+	activeOfferField := bid_data.BidOffer{}
+	if activeOffer != nil {
+		activeOfferField = *activeOffer
+	}
+
+	bcs := bid_rpc.BidConvStat{
+		BidConv:        *bidConv,
+		ActiveOffer:    activeOfferField,
+		InactiveOffers: inactiveOffers,
+	}
+
+	*reply = bid_rpc.ListBidConvsReply{
+		BidConvStats: []bid_rpc.BidConvStat{bcs},
+		Height:       svc.bidMaster.BidConv.GetState().Version(),
+	}
+	return nil
+}
+
+func (svc *Service) ListBidConvs(req bid_rpc.ListBidConvsRequest, reply *bid_rpc.ListBidConvsReply) error {
+	// Validate parameters
+	if len(req.Owner) != 0 {
+		err := req.Owner.Err()
+		if err != nil {
+			return bid_rpc.ErrInvalidOwnerAddressInQuery.Wrap(err)
+		}
+	}
+
+	if len(req.Bidder) != 0 {
+		err := req.Bidder.Err()
+		if err != nil {
+			return bid_rpc.ErrInvalidBidderAddressInQuery.Wrap(err)
+		}
+	}
+	// Query in single store if specified
+	var bidConvs []bid_data.BidConv
+	if req.State != bid_data.BidStateInvalid {
+		bidConvs = svc.bidMaster.BidConv.FilterBidConvs(req.State, req.Owner, req.AssetName, req.AssetType, req.Bidder)
+	} else { // Query in all stores otherwise
+		active := svc.bidMaster.BidConv.FilterBidConvs(bid_data.BidStateActive, req.Owner, req.AssetName, req.AssetType, req.Bidder)
+		succeed := svc.bidMaster.BidConv.FilterBidConvs(bid_data.BidStateSucceed, req.Owner, req.AssetName, req.AssetType, req.Bidder)
+		rejected := svc.bidMaster.BidConv.FilterBidConvs(bid_data.BidStateRejected, req.Owner, req.AssetName, req.AssetType, req.Bidder)
+		expired := svc.bidMaster.BidConv.FilterBidConvs(bid_data.BidStateExpired, req.Owner, req.AssetName, req.AssetType, req.Bidder)
+		cancelled := svc.bidMaster.BidConv.FilterBidConvs(bid_data.BidStateCancelled, req.Owner, req.AssetName, req.AssetType, req.Bidder)
+		bidConvs = append(bidConvs, active...)
+		bidConvs = append(bidConvs, succeed...)
+		bidConvs = append(bidConvs, rejected...)
+		bidConvs = append(bidConvs, expired...)
+		bidConvs = append(bidConvs, cancelled...)
+	}
+
+	// Organize reply packet:
+	// Bid conversations and their offers
+	bidConvStats := make([]bid_rpc.BidConvStat, len(bidConvs))
+	for i, bidConv := range bidConvs {
+		inactiveOffers := svc.bidMaster.BidOffer.GetInActiveOffers(bidConv.BidConvId, bid_data.TypeInvalid)
+		activeOffer, err := svc.bidMaster.BidOffer.GetActiveOffer(bidConv.BidConvId, bid_data.TypeInvalid)
+		if err != nil {
+			return bid_rpc.ErrGettingActiveOfferInQuery.Wrap(err)
+		}
+		activeOfferField := bid_data.BidOffer{}
+		if activeOffer != nil {
+			activeOfferField = *activeOffer
+		}
+
+		bcs := bid_rpc.BidConvStat{
+			BidConv:        bidConv,
+			ActiveOffer:    activeOfferField,
+			InactiveOffers: inactiveOffers,
+		}
+		bidConvStats[i] = bcs
+	}
+
+	*reply = bid_rpc.ListBidConvsReply{
+		BidConvStats: bidConvStats,
+		Height:       svc.bidMaster.BidConv.GetState().Version(),
+	}
+	return nil
+}
+```
+In both services above, we use `BidConv.GetState().Version()` to get the current height and put it into the reply.
+
+When we call our services using rpc protocol, the method will be `bid_query.ShowBidConv` and `bid_query.ListBidConvs`
+
 # 7. Register the app into OneLedger blockchain
-# 8. Create integration test using python or any script you like
+At this point, all the functionalities are done, but they are not connected with the main application yet. We need to register all the layers into it.
+## Create `init.go` file in our external app folder
+```
+.
+├── bid(example project folder)  
+│   ├── bid_action
+│   ├── bid_block_func
+│   ├── bid_data
+│   ├── bid_error
+│   ├── bid_rpc
+│   └── init.go
+├── common(common utility folder)
+└── init.go
+```
+Inside this `init.go` (under `bid` directory) we will add a function called `LoadAppData`
+```go
+func LoadAppData(appData *common.ExtAppData) {
+	logWriter := os.Stdout
+	logger := log.NewLoggerWithPrefix(logWriter, "extApp").WithLevel(log.Level(4))
+	//load txs
+	bidCreate := common.ExtTx{
+		Tx:  bid_action.CreateBidTx{},
+		Msg: &bid_action.CreateBid{},
+	}
+	bidCancel := common.ExtTx{
+		Tx:  bid_action.CancelBidTx{},
+		Msg: &bid_action.CancelBid{},
+	}
+	bidExpire := common.ExtTx{
+		Tx:  bid_action.ExpireBidTx{},
+		Msg: &bid_action.ExpireBid{},
+	}
+	counterOffer := common.ExtTx{
+		Tx:  bid_action.CounterOfferTx{},
+		Msg: &bid_action.CounterOffer{},
+	}
+	bidderDecision := common.ExtTx{
+		Tx:  bid_action.BidderDecisionTx{},
+		Msg: &bid_action.BidderDecision{},
+	}
+	ownerDecision := common.ExtTx{
+		Tx:  bid_action.OwnerDecisionTx{},
+		Msg: &bid_action.OwnerDecision{},
+	}
+	appData.ExtTxs = append(appData.ExtTxs, bidCreate)
+	appData.ExtTxs = append(appData.ExtTxs, bidCancel)
+	appData.ExtTxs = append(appData.ExtTxs, bidExpire)
+	appData.ExtTxs = append(appData.ExtTxs, counterOffer)
+	appData.ExtTxs = append(appData.ExtTxs, bidderDecision)
+	appData.ExtTxs = append(appData.ExtTxs, ownerDecision)
+
+	//load stores
+	if dupName, ok := appData.ExtStores["extBidMaster"]; ok {
+		logger.Errorf("Trying to register external store %s failed, same name already exists", dupName)
+		return
+	} else {
+		appData.ExtStores["extBidMaster"] = bid_data.NewBidMasterStore(appData.ChainState)
+	}
+
+	//load services
+	balances := balance.NewStore("b", storage.NewState(appData.ChainState))
+	domains := ons.NewDomainStore("ons", storage.NewState(appData.ChainState))
+	olt := balance.Currency{Id: 0, Name: "OLT", Chain: chain.ONELEDGER, Decimal: 18, Unit: "nue"}
+	currencies := balance.NewCurrencySet()
+	err := currencies.Register(olt)
+	if err != nil {
+		logger.Errorf("failed to register currency %s", olt.Name, err)
+		return
+	}
+	appData.ExtServiceMap[bid_rpc_query.Name()] = bid_rpc_query.NewService(balances, currencies, domains, logger, bid_data.NewBidMasterStore(appData.ChainState))
+	appData.ExtServiceMap[bid_rpc_tx.Name()] = bid_rpc_tx.NewService(balances, logger)
+
+	//load beginner and ender functions
+	err = appData.ExtBlockFuncs.Add(common.BlockBeginner, bid_block_func.AddExpireBidTxToQueue)
+	if err != nil {
+		logger.Errorf("failed to load block beginner func", err)
+		return
+	}
+	err = appData.ExtBlockFuncs.Add(common.BlockEnder, bid_block_func.PopExpireBidTxFromQueue)
+	if err != nil {
+		logger.Errorf("failed to load block ender func", err)
+		return
+	}
+
+}
+```
+First we create a log writer and include it into a logger, so that we can use it to log info and errors in the app.
+
+Then we objects of transactions, and wrap each pair of them into the `common.ExtTx` struct. And add them to `appData.ExtTxs`.
+
+After this we load all our external stores into `appData.ExtStores` map, the key will start with `ext` as mentioned before.
+
+Next is to load our rpc services, if your app needs to check balance or ONS ownership in query part, you can pull those stores from chainstate using `balances := balance.NewStore("b", storage.NewState(appData.ChainState))` and `domains := ons.NewDomainStore("ons", storage.NewState(appData.ChainState))`. Here `b` and `ons` are fixed prefix for those stores.
+
+And we need to put OLT as our currency in the external app.
+
+Next we will add our block functions into `appData.ExtBlockFuncs`, make sure functions for block beginner and block ender are added with correct key (`common.BlockBeginner` and `common.BlockEnder`)
+
+And finally in the `init.go` of `external_apps`, we need to add one line into the `init` function, `common.Handlers.Register(bid.LoadAppData)`. This way the registeration part is finished.
+
