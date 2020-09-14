@@ -2,7 +2,7 @@ This tutorial will focus on how to create an app on top of OneLedger blockchain 
 # Introduction
 Blockchain is a Distributed Ledger Technology (DLT), that abstracts away trust among 2 or more parties by introducing a technology that is unhackable, immutable and trusted. Any use case that involves trust between 2 or more parties, is where blockchain can be applied, and so it’s thought of regularly in Supply Chain and Logistics, Finance, Insurance, Litigation, Health Care and many others. 
 
-Unlike Bitcoin with Proof of Work (PoW), OneLedger blockchain network is based on Proof of Stake (PoS), which will increase transactions per second (TPS) and create sidechains for higher throughput.
+Unlike Bitcoin with Proof of Work (PoW), OneLedger blockchain network is based on Proof of Stake (PoS), which will increase transactions per second (TPS) and the block generation will not need mining process.
 
 An external app will contains 4 layers in total to utilize the OneLedger blockchain network. 
 - Data Layer: store varies data that will be used in the app
@@ -752,7 +752,7 @@ type CreateBidTx struct {
 
 we use `var _ action.Msg = &CreateBid{}` and `var _ action.Tx = &CreateBidTx{}` to check if these two objects implement `action.Msg` and `action.Tx` interface separately. Right now there will be compiling errors saying the lack of methods, we will add them below.
 
-Method `Signer` will specify the signer of this transaction. Every transaction needs to be signed by an address, and pay a small amount of fee in OLT token to keep the support the network. That means in the `CreateBid` struct, there must be at least one parameter of `keys.Address` type.
+Method `Signer` will specify the signer of this transaction. Every transaction needs to be signed by an address, and the address needs to pay a small amount of fee in OLT token to the support the network. That means in the `CreateBid` struct, there must be at least one parameter of `keys.Address` type.
 ```go
 func (c CreateBid) Signers() []action.Address {
 	return []action.Address{c.Bidder}
@@ -923,8 +923,12 @@ func runCreateBid(ctx *action.Context, tx action.RawTx) (bool, action.Response) 
 			return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrInvalidAsset, createBid.Tags(), err)
 		}
 	}
+	//4. check bidder's identity
+	if !createBid.Bidder.Equal(bidConv.Bidder) {
+		return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrWrongBidder, createBid.Tags(), err)
+	}
 
-	//4. check expiry
+	//5. check expiry
 	deadLine := time.Unix(bidConv.DeadlineUTC, 0)
 
 	if deadLine.Before(ctx.Header.Time.UTC()) {
@@ -933,31 +937,31 @@ func runCreateBid(ctx *action.Context, tx action.RawTx) (bool, action.Response) 
 
 	offerCoin := createBid.Amount.ToCoin(ctx.Currencies)
 
-	//5. get the active counter offer
+	//6. get the active counter offer
 	activeCounterOffer, err := bidMasterStore.BidOffer.GetActiveOffer(createBid.BidConvId, bid_data.TypeCounterOffer)
 	// in this case there can be no counter offer if this is the beginning of bid conversation
 	if err != nil || (len(createBid.BidConvId) != 0 && activeCounterOffer == nil) {
 		return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrGettingActiveCounterOffer, createBid.Tags(), err)
 	}
 	if activeCounterOffer != nil {
-		//6. amount needs to be less than active counter offer from owner
+		//7. amount needs to be less than active counter offer from owner
 		activeOfferCoin := activeCounterOffer.Amount.ToCoin(ctx.Currencies)
 		if activeOfferCoin.LessThanEqualCoin(offerCoin) {
 			return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrAmountMoreThanActiveCounterOffer, createBid.Tags(), err)
 		}
-		//7. set active counter offer to inactive
+		//8. set active counter offer to inactive
 		err = DeactivateOffer(false, bidConv.Bidder, ctx, activeCounterOffer, bidMasterStore)
 		if err != nil {
 			return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrDeactivateOffer, createBid.Tags(), err)
 		}
 	}
-	//8. lock amount
+	//9. lock amount
 	err = ctx.Balances.MinusFromAddress(createBid.Bidder, offerCoin)
 	if err != nil {
 		return helpers.LogAndReturnFalse(ctx.Logger, bid_data.ErrLockAmount, createBid.Tags(), err)
 	}
 
-	//9. add new offer to offer store
+	//10. add new offer to offer store
 	createBidOffer := bid_data.NewBidOffer(
 		createBid.BidConvId,
 		bid_data.TypeBidOffer,
@@ -995,7 +999,7 @@ func GetBidMasterStore(ctx *action.Context) (*bid_data.BidMasterStore, error) {
 	return bidMasterStore, nil
 }
 ```
-After we getting the store from context, we need to assert it into our store type.
+After we got the store from context, we need to assert it into our store type.
 
 Store name for external app will start with `ext`, this will be elaborated in step 7 later when we register the external app into OneLedger blockchain main application.
 
@@ -1025,6 +1029,205 @@ After this, we deactivate current active counter offer, and lock the amount from
 And finally we set the new offer to be the active offer.
 
 # 5. Create block function package
+Block function includes two parts that will run separately at block beginner and block ender.
+
+As mentioned before, block function provides the ability to run transactions automatically based on some conditions.
+
+We can setup conditions based on business logic or just based on timing.
+
+## Create block function folder as below
+```
+.
+├── bid(example project folder)  
+│   ├── bid_action
+│   ├── bid_block_func
+│   ├── bid_data
+│   └── bid_error
+├── common(common utility folder)
+└── init.go
+```
+
+## Create block function file as below
+```
+.
+├── bid(example project folder)  
+│   ├── bid_action
+│   ├── bid_block_func
+│   │   └── bid_block_func.go
+│   ├── bid_data
+│   └── bid_error
+├── common(common utility folder)
+└── init.go
+```
+Inside this `bid_block_func.go` there will be two parts of functions. 
+
+Let's use bid app as the example. 
+
+Function `AddExpireBidTxToQueue` will handle the condition checking part, if any bid conversation has reached the deadline, we will add the expire bid transaction to a queue, those will be excuted later in block ender.
+```go
+func AddExpireBidTxToQueue(i interface{}) {
+
+	// 1. get all the needed stores
+	extParam, ok := i.(common.ExtParam)
+	if ok == false {
+		extParam.Logger.Error("failed to assert extParam in block beginner")
+		return
+	}
+	bidMaster, err := extParam.ActionCtx.ExtStores.Get("extBidMaster")
+	if err != nil {
+		extParam.Logger.Error("failed to get bid master store in block beginner", err)
+		return
+	}
+	bidMasterStore, ok := bidMaster.(*bid_data.BidMasterStore)
+	if ok == false {
+		extParam.Logger.Error("failed to assert bid master store in block beginner", err)
+		return
+	}
+
+	bidConvStore := bidMasterStore.BidConv
+
+	// 2. iterate all the bid conversations and pick the ones that needs to be expired
+	bidConvStore.Iterate(func(id bid_data.BidConvId, bidConv *bid_data.BidConv) bool {
+		// check expiry
+		deadLine := time.Unix(bidConv.DeadlineUTC, 0)
+
+		if deadLine.Before(extParam.Header.Time) {
+			// get tx
+			tx, err := GetExpireBidTX(bidConv.BidConvId, extParam.Validator)
+			if err != nil {
+				extParam.Logger.Error("Error in building TX of type RequestDeliverTx(expire)", err)
+				return true
+			}
+			// Add tx to expire prefix of transaction store
+			err = extParam.InternalTxStore.AddCustom("extBidExpire", string(bidConv.BidConvId), &tx)
+			if err != nil {
+				extParam.Logger.Error("Error in adding to Expired Queue :", err)
+				return true
+			}
+
+			// Commit the state
+			extParam.InternalTxStore.State.Commit()
+		}
+		return false
+	})
+}
+```
+First we can get all the external stores we need from input, and assert it to `common.ExtParam`
+
+This struct looks like this:
+```go
+type ExtParam struct {
+	InternalTxStore *transactions.TransactionStore
+	Logger          *log.Logger
+	ActionCtx       action.Context
+	Validator       keys.Address
+	Header          abci.Header
+	Deliver         *storage.State
+}
+```
+> 🛠 `InternalTxStore` is where we save the transaction to be excuted later
+> `Logger` will provide the logging functionality
+> `ActionCtx` will contain all the stores we need
+> `Validator` will be the address that signs the transactions
+> `Header` will provide the current block height and block time, which can be used to check expiry
+> `Deliver` state will be used to directly commit the state, this is only needed in block function transactions
+
+Similar as before, we can get our external strore by `extParam.ActionCtx.ExtStores.Get("extBidMaster")`.
+
+After we have our store, we iterate all the bid conversations to look for anyone that has reached deadline. And construct the corresponding expire bid transaction to the using `GetExpireBidTX`
+```go
+func GetExpireBidTX(bidConvId bid_data.BidConvId, validatorAddress keys.Address) (abci.RequestDeliverTx, error) {
+	expireBid := &bid_action.ExpireBid{
+		BidConvId:        bidConvId,
+		ValidatorAddress: validatorAddress,
+	}
+
+	txData, err := expireBid.Marshal()
+	if err != nil {
+		return abci.RequestDeliverTx{}, err
+	}
+
+	internalFinalizeTx := abci.RequestDeliverTx{
+		Tx:                   txData,
+		XXX_NoUnkeyedLiteral: struct{}{},
+		XXX_unrecognized:     nil,
+		XXX_sizecache:        0,
+	}
+	return internalFinalizeTx, nil
+}
+```
+First we need to create a pointer to the expire bid transaction, and serialize it, and include it into an `abci.RequestDeliverTx` object.
+
+After successfully constructed the transaction, we add it into `InternalTxStore` with custom prefix `extBidExpire`.
+
+Then in the function `PopExpireBidTxFromQueue` below, we will pop the transactions and excute them in blockender.
+
+```go
+func PopExpireBidTxFromQueue(i interface{}) {
+
+	//1. get the internal bid tx store
+	bidParam, ok := i.(common.ExtParam)
+	if ok == false {
+		bidParam.Logger.Error("failed to assert bidParam in block ender")
+		return
+	}
+
+	//2. get all the pending txs
+	var expiredBidConvs []abci.RequestDeliverTx
+	bidParam.InternalTxStore.IterateCustom("extBidExpire", func(key string, tx *abci.RequestDeliverTx) bool {
+		expiredBidConvs = append(expiredBidConvs, *tx)
+		return false
+	})
+
+	//3. execute all the txs
+	for _, bidConv := range expiredBidConvs {
+		bidParam.Deliver.BeginTxSession()
+		actionctx := bidParam.ActionCtx
+		txData := bidConv.Tx
+		newExpireTx := bid_action.ExpireBidTx{}
+		newExpire := bid_action.ExpireBid{}
+		err := newExpire.Unmarshal(txData)
+		if err != nil {
+			bidParam.Logger.Error("Unable to UnMarshal TX(Expire) :", txData)
+			continue
+		}
+		uuidNew, _ := uuid.NewUUID()
+		rawTx := action.RawTx{
+			Type: bid_action.BID_EXPIRE,
+			Data: txData,
+			Fee:  action.Fee{},
+			Memo: uuidNew.String(),
+		}
+		ok, _ := newExpireTx.ProcessDeliver(&actionctx, rawTx)
+		if !ok {
+			bidParam.Logger.Error("Failed to Expire : ", txData, "Error : ", err)
+			bidParam.Deliver.DiscardTxSession()
+			continue
+		}
+		bidParam.Deliver.CommitTxSession()
+	}
+
+	//4. clear txs in transaction store
+	bidParam.InternalTxStore.IterateCustom("extBidExpire", func(key string, tx *abci.RequestDeliverTx) bool {
+		ok, err := bidParam.InternalTxStore.DeleteCustom("extBidExpire", key)
+		if !ok {
+			bidParam.Logger.Error("Failed to clear expired bids queue :", err)
+			return true
+		}
+		return false
+	})
+	bidParam.InternalTxStore.State.Commit()
+}
+```
+We first get the all the pending transactions with our customized prefix `extBidExpire` from `bidParam.InternalTxStore`.
+
+Then for each pending transaction, we use `bidParam.Deliver.BeginTxSession()` to start a transaction session, deserialize the transaction data into transaction object, add a uuid to the memo field to construct the raw transaction.
+
+After this, we directly pass it to `ProcessDeliver`, and commit this transaction session if everything is ok, or disgard this session if any error occurs.
+
+Finally we delete all our transactions from `InternalTxStore` and commit the state.
+
 # 6. Create RPC package
+RPC pacakge will handle all the 
 # 7. Register the app into OneLedger blockchain
 # 8. Create integration test using python or any script you like
