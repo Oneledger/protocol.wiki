@@ -1126,10 +1126,15 @@ type ExtParam struct {
 }
 ```
 > 🛠 `InternalTxStore` is where we save the transaction to be excuted later
+> 
 > `Logger` will provide the logging functionality
+> 
 > `ActionCtx` will contain all the stores we need
+> 
 > `Validator` will be the address that signs the transactions
+> 
 > `Header` will provide the current block height and block time, which can be used to check expiry
+> 
 > `Deliver` state will be used to directly commit the state, this is only needed in block function transactions
 
 Similar as before, we can get our external strore by `extParam.ActionCtx.ExtStores.Get("extBidMaster")`.
