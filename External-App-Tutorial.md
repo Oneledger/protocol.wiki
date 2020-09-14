@@ -254,8 +254,7 @@ func (bm *BidMasterStore) WithState(state *storage.State) data.ExtStore {
 
 We need to implement `WithState` method as above to impelent `data.ExtStore` interface for our use. And we can use `var _ data.ExtStore = &BidMasterStore{}` to check if the implementation is successful.
 
-todo put the paragraph link to `## Define data stores that will be used in the external app`
-> This part can be done in `## Define data stores that will be used in the external app` if one store is enough for your app.
+> This part can be done in [Define data stores that will be used in the external app](#define-data-stores-that-will-be-used-in-the-external-app) if one store is enough for your app.
 > If it's done in there, remember to implement `WithState` method as above.
 
 As default, `init` function is not needed in this part, but since the bid asset is a generic concept and allow any asset implement the BidAsset interface, here we need to register the concrete type of the asset in the `init` function. And later we will use different serializer to perform (de)serialization.
@@ -518,9 +517,9 @@ func (bcs *BidConvStore) FilterBidConvs(bidState BidConvState, owner keys.Addres
 	return bidConvs
 }
 ```
-todo figure out this why we need this defer stuff
 In this method, we pass a function that will check it the given query info is a match of the data entry that being iterated, and here return false means continue next round of iteration.
 
+> ⚠️ Here we add this `defer func() { bcs.prefix = prefix }()` to revert the change we made to the store. Because `WithPrefixType` will re-point the store to a different child prefix.
 
 If the key includes multiple infomation,  we can use the `iterate` method in `bid_offer_store.go` as another example.
 ```go
@@ -707,16 +706,9 @@ const (
 	BID_OWNER_DECISION  action.Type = 0x906
 )
 ```
-todo figure out this RegisterConcrete part, maybe do not need that
-And we need to register our action type and our action object in the `init` funtion.
+And we need to register our action types in the `init` funtion.
 ```go
 func init() {
-	serialize.RegisterConcrete(new(CreateBid), "action_cb")
-	serialize.RegisterConcrete(new(CancelBid), "action_cab")
-	serialize.RegisterConcrete(new(BidderDecision), "action_bd")
-	serialize.RegisterConcrete(new(OwnerDecision), "action_od")
-	serialize.RegisterConcrete(new(CounterOffer), "action_co")
-	serialize.RegisterConcrete(new(ExpireBid), "action_eb")
 	action.RegisterTxType(BID_CREATE, "BID_CREATE")
 	action.RegisterTxType(BID_CONTER_OFFER, "BID_CONTER_OFFER")
 	action.RegisterTxType(BID_CANCEL, "BID_CANCEL")
