@@ -82,7 +82,7 @@ brew install leveldb
 
 ### Clone the repo
 ```shell
-cd $OLROOT
+cd $OLPATH
 git clone github.com/Oneledger/protocol
 ```
 
