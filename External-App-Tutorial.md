@@ -14,8 +14,13 @@ An external app will contains 4 layers in total to utilize the OneLedger blockch
 💡Simply put, an external app will use different transactions to perform corresponding actions that deal with data in store(s) to achieve certain functionalities. We will also use block function to run transactions automatically in the block ender and provide rpc functions to support querying result from outside of blockchain.
 
 0. [Pre Start](#0-pre-start)
-2. [GCP Marketplace Image](#gcp-marketplace-image)
-3. [Docker Image](#docker-image)
+1. [Create your external app folder](#1-create-your-external-app-folder)
+2. [Create error codes package](#2-create-error-codes-package)
+3. [Create data package](#3-create-data-package)
+4. [Create action package](#4-create-action-package)
+5. [Create block function package](#5-create-block-function-package)
+6. [Create RPC package](#6-create-rpc-package)
+7. [Register the app into OneLedger blockchain](#7-register-the-app-into-oneledger-blockchain)
 
 # 0. Pre-Start
 ## System Requirements
