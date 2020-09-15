@@ -6,7 +6,7 @@ Blockchain is a Distributed Ledger Technology (DLT), that abstracts away trust a
 Unlike Bitcoin with Proof of Work (PoW), OneLedger blockchain network is based on Proof of Stake (PoS), which will increase transactions per second (TPS) and the block generation will not need mining process.
 
 An external app will contains 4 layers in total to utilize the OneLedger blockchain network. 
-- Data Layer: store varies data that will be used in the app
+- Data Layer: stores varies data that will be used in the app
 - Transaction Layer: any actions in the blockchain system will be executed as a transaction, and this transaction will be processed multiple times in the blockchain network to let all the blockchain node reach a consensus state.
 - RPC Layer: in order to interact with blockchain network, for example, trigger the transactions in transaction layer, or query data from data layer, we need RPC layer to be able to make RPC request to block chain network.
 - Block Function Layer: block function provides the ability to run transactions without manually triggering it by RPC request, it will allow automatic or routine based transaction to be executed.
