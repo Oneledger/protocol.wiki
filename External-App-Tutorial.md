@@ -119,7 +119,7 @@ Inside `protocol` folder, there is a folder named `external_apps`, everything th
 The structure inside `external_apps` is shown in the below, which includes a common utility folder, an example project folder and an initialization file.
 ```
 external_apps
-├── bid(example project folder)  
+├── bid(example project folder) <---
 ├── common(common utility folder)
 └── init.go
 ```
@@ -134,9 +134,9 @@ All packages inside your app folder should follow the naming convention of  `app
 
 ```
 external_apps
-├── bid(example project folder)  
+├── bid(example project folder) 
 │   └── bid_error
-│       └── codes.go
+│       └── codes.go <---
 ├── common(common utility folder)
 └── init.go
 ```
@@ -158,7 +158,7 @@ Data in all stores is saved in a non-relational key-value(leveldb) database univ
 ```
 external_apps
 ├── bid(example project folder)  
-│   ├── bid_data
+│   ├── bid_data <---
 │   └── bid_error
 ├── common(common utility folder)
 └── init.go
@@ -169,7 +169,7 @@ Create a new file called `types.go` in your data package.
 external_apps
 ├── bid(example project folder)  
 │   ├── bid_data
-│   │   └── types.go
+│   │   └── types.go <---
 │   └── bid_error
 ├── common(common utility folder)
 └── init.go
@@ -193,7 +193,7 @@ Create a new file called `errors.go`
 external_apps
 ├── bid(example project folder)  
 │   ├── bid_data
-│   │   ├── errors.go
+│   │   ├── errors.go <---
 │   │   └── types.go
 │   └── bid_error
 ├── common(common utility folder)
@@ -217,7 +217,7 @@ external_apps
 ├── bid(example project folder)  
 │   ├── bid_data
 │   │   ├── errors.go
-│   │   ├── init.go
+│   │   ├── init.go <---
 │   │   └── types.go
 │   └── bid_error
 ├── common(common utility folder)
@@ -267,7 +267,7 @@ external_apps
 │   ├── bid_data
 │   │   ├── errors.go
 │   │   ├── init.go
-│   │   ├── bid_conversation.go
+│   │   ├── bid_conversation.go <---
 │   │   └── types.go
 │   └── bid_error
 ├── common(common utility folder)
@@ -320,7 +320,7 @@ external_apps
 │   │   ├── errors.go
 │   │   ├── init.go
 │   │   ├── bid_conversation.go
-│   │   ├── bid_conversation_store.go
+│   │   ├── bid_conversation_store.go <---
 │   │   └── types.go
 │   └── bid_error
 ├── common(common utility folder)
@@ -564,7 +564,7 @@ external_apps
 │   │   ├── init.go
 │   │   ├── bid_conversation.go
 │   │   ├── bid_conversation_store.go
-│   │   ├── bid_conversation_store_test.go
+│   │   ├── bid_conversation_store_test.go <---
 │   │   └── types.go
 │   └── bid_error
 ├── common(common utility folder)
@@ -668,13 +668,13 @@ Action pacakge handles all the transactions in the app. In the blockchain networ
 
 When a fullnode in the blockchain network receives a transaction, it will first do basic validation, then it will be passed into the network. Since blockchain network is a decentralized system, the consensus established among all the nodes is essential.
 
-After this transaction is passed into the network, it will be excuted multiple times in different nodes to achieve the consensus. That means **EVERYTHING** in the transaction should be deterministic, everything should follow the same step for one transaction in multiple nodes. No random number, no random sequence and so on.
+After this transaction is passed into the network, it will be excuted in different nodes to achieve the consensus. **That means EVERYTHING in the transaction should be deterministic, everything should follow the same step for one transaction in multiple nodes. No random number, no random sequence and so on**.
 
 ## Create action folder as below
 ```
 external_apps
 ├── bid(example project folder)  
-│   ├── bid_action
+│   ├── bid_action <---
 │   ├── bid_data
 │   └── bid_error
 ├── common(common utility folder)
@@ -685,7 +685,7 @@ external_apps
 external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
-│   │   └── init.go
+│   │   └── init.go <---
 │   ├── bid_data
 │   └── bid_error
 ├── common(common utility folder)
@@ -722,7 +722,7 @@ After this we register some bid assets into the bid asset map. This is only need
 external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
-│   │   ├── create_bid.go
+│   │   ├── create_bid.go <---
 │   │   └── init.go
 │   ├── bid_data
 │   └── bid_error
@@ -795,7 +795,7 @@ func (c CreateBid) Tags() kv.Pairs {
 	return tags
 }
 ```
-Method `Marshal` and `Unmarahal` will provide the functionalities of (de)serialization in action layer.
+Method `Marshal` and `Unmarshal` will provide the functionalities of (de)serialization in action layer.
 ```go
 func (c CreateBid) Marshal() ([]byte, error) {
 	return json.Marshal(c)
@@ -873,7 +873,8 @@ func (c CreateBidTx) ProcessFee(ctx *action.Context, signedTx action.SignedTx, s
 }
 ```
 
-Method `ProcessCheck` and `ProcessDeliever` represent different stage of including the transaction into the network. As mentioned before, to achieve consensus, a transaction will be excuted multiple times.
+Method `ProcessCheck` and `ProcessDeliver` represent different stage of including the transaction into the network. As mentioned before, to achieve consensus, a transaction will be excuted in different nodes.
+todo why and what `ProcessCheck` and `ProcessDeliver`
 
 Inside these two methods, we will use function `runCreateBid` to perform the actual transaction logic.
 
@@ -1040,7 +1041,7 @@ We can setup conditions based on business logic or just based on timing.
 external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
-│   ├── bid_block_func
+│   ├── bid_block_func <---
 │   ├── bid_data
 │   └── bid_error
 ├── common(common utility folder)
@@ -1053,7 +1054,7 @@ external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
 │   ├── bid_block_func
-│   │   └── bid_block_func.go
+│   │   └── bid_block_func.go <---
 │   ├── bid_data
 │   └── bid_error
 ├── common(common utility folder)
@@ -1243,8 +1244,7 @@ external_apps
 │   ├── bid_block_func
 │   ├── bid_data
 │   ├── bid_error
-│   └── bid_rpc
-│       └── bid_rpc_query
+│   └── bid_rpc <---
 ├── common(common utility folder)
 └── init.go
 ```
@@ -1257,8 +1257,7 @@ external_apps
 │   ├── bid_data
 │   ├── bid_error
 │   └── bid_rpc
-│       ├── bid_rpc_query
-│       └── bid_request_types.go
+│       └── bid_request_types.go <---
 ├── common(common utility folder)
 └── init.go
 ```
@@ -1272,9 +1271,8 @@ external_apps
 │   ├── bid_data
 │   ├── bid_error
 │   └── bid_rpc
-│       ├── bid_rpc_query
 │       ├── bid_request_types.go
-│       └── errors.go
+│       └── errors.go <---
 ├── common(common utility folder)
 └── init.go
 ```
@@ -1288,10 +1286,9 @@ external_apps
 │   ├── bid_data
 │   ├── bid_error
 │   └── bid_rpc
-│       ├── bid_rpc_query
-│       │   └── service.go
-│       ├── bid_request_types.go
-│       └── errors.go
+│       ├── bid_request_types.go
+│       ├── bid_rpc_query.go <---
+│       └── errors.go
 ├── common(common utility folder)
 └── init.go
 ```
@@ -1431,7 +1428,7 @@ external_apps
 │   ├── bid_data
 │   ├── bid_error
 │   ├── bid_rpc
-│   └── init.go
+│   └── init.go <---
 ├── common(common utility folder)
 └── init.go
 ```
@@ -1507,7 +1504,7 @@ func LoadAppData(appData *common.ExtAppData) {
 ```
 First we create a log writer and include it into a logger, so that we can use it to log info and errors in the app.
 
-Then we objects of transactions, and wrap each pair of them into the `common.ExtTx` struct. And add them to `appData.ExtTxs`.
+Then we create objects of transactions, and wrap each pair of them into the `common.ExtTx` struct. And add them to `appData.ExtTxs`.
 
 After this we load all our external stores into `appData.ExtStores` map, the key will start with `ext` as mentioned before.
 
