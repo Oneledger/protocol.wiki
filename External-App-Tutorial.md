@@ -3,24 +3,22 @@ This tutorial will focus on how to create an app on top of OneLedger blockchain 
 # Introduction
 Blockchain is a Distributed Ledger Technology (DLT), that abstracts away trust among 2 or more parties by introducing a technology that is unhackable, immutable and trusted. Any use case that involves trust between 2 or more parties, is where blockchain can be applied, and so it’s thought of regularly in Supply Chain and Logistics, Finance, Insurance, Litigation, Health Care and many others. 
 
-Unlike Bitcoin with Proof of Work (PoW), OneLedger blockchain network is based on Proof of Stake (PoS), which will increase transactions per second (TPS) and the block generation will not need mining process.
-
 An external app will contains 4 layers in total to utilize the OneLedger blockchain network. 
-- Data Layer: stores varies data that will be used in the app
+- Data Layer: stores data that will be used in the app
 - Transaction Layer: any actions in the blockchain system will be executed as a transaction, and this transaction will be processed multiple times in the blockchain network to let all the blockchain node reach a consensus state.
 - RPC Layer: in order to interact with blockchain network, for example, trigger the transactions in transaction layer, or query data from data layer, we need RPC layer to be able to make RPC request to block chain network.
 - Block Function Layer: block function provides the ability to run transactions without manually triggering it by RPC request, it will allow automatic or routine based transaction to be executed.
 
 💡Simply put, an external app will use different transactions to perform corresponding actions that deal with data in store(s) to achieve certain functionalities. We will also use block function to run transactions automatically in the block ender and provide rpc functions to support querying result from outside of blockchain.
 
-0. [Pre Start](#0-pre-start)
-1. [Create your external app folder](#1-create-your-external-app-folder)
-2. [Create error codes package](#2-create-error-codes-package)
-3. [Create data package](#3-create-data-package)
-4. [Create action package](#4-create-action-package)
-5. [Create block function package](#5-create-block-function-package)
-6. [Create RPC package](#6-create-rpc-package)
-7. [Register the app into OneLedger blockchain](#7-register-the-app-into-oneledger-blockchain)
+1. [Pre Start](#0-pre-start)
+2. [Create your external app folder](#1-create-your-external-app-folder)
+3. [Create error codes package](#2-create-error-codes-package)
+4. [Create data package](#3-create-data-package)
+5. [Create action package](#4-create-action-package)
+6. [Create block function package](#5-create-block-function-package)
+7. [Create RPC package](#6-create-rpc-package)
+8. [Register the app into OneLedger blockchain](#7-register-the-app-into-oneledger-blockchain)
 
 # 0. Pre-Start
 ## System Requirements
