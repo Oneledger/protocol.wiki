@@ -9,7 +9,7 @@ An external app will contains 4 layers in total to utilize the OneLedger blockch
 - RPC Layer: in order to interact with blockchain network, for example, trigger the transactions in transaction layer, or query data from data layer, we need RPC layer to be able to make RPC requests to block chain network.
 - Block Function Layer: block function could contain the logic that can be excuted in the beginning of block or end of block.
 
-💡Simply put, an external app will use different transactions to perform corresponding actions that deal with data in store(s) to achieve certain functionalities. We will also use block functions to run logics in the block beginner or block ender and provide rpc functions to support querying result from outside of blockchain.
+💡Simply put, an external app will use different transactions to perform corresponding actions that deal with data in store(s) to achieve certain functionalities. We will also use block functions to run logic in the block beginner or block ender and provide rpc functions to support querying result from outside of blockchain.
 
 1. [Pre Start](#0-pre-start)
 2. [Create your external app folder](#1-create-your-external-app-folder)
@@ -35,7 +35,7 @@ Operating System must be one of the following:
 
 ## Configurations
 ### Setup Environment Variables
-Use `which go` to check were Golang is installed
+Use `which go` to check where Golang is installed
 
 In your `.bashrc` or `.zshrc` file, set up environment variables as below:
 ```shell
@@ -107,18 +107,18 @@ It takes 7 major steps to create an external app:
 - Create RPC package
 - Register the app into OneLedger Blockchain
 
-This tutorial will use an example app called "bid" to show the steps you need to take to build an external app.
+This tutorial will use an example app called "BID" to show the steps you need to take to build an external app.
 
 This example app will provide the functionality of bidding on OneLedger Naming Service(ONS).
 
 > OneLedger Naming Service: The Domains created on the OneLedger Network can be tied directly to an Account (OneLedger Address) and can be associated to a website URLs, so that Businesses can connect their web properties to a OneLedger Account and send crypto-payments to any online business. 
 
 # 1. Create your external app folder
-Inside `protocol` folder, there is a folder named `external_apps`, everything need to be done will be in this folder.
+Inside `protocol` folder, there is a folder named `external_apps`, everything that needs to be done will be in this folder.
 
 The structure inside `external_apps` is shown in the below, which includes a common utility folder, an example project folder and an initialization file.
 ```
-.
+external_apps
 ├── bid(example project folder)  
 ├── common(common utility folder)
 └── init.go
@@ -133,7 +133,7 @@ All external app error codes will be a six digit number starts with 99, and for 
 All packages inside your app folder should follow the naming convention of  `app name + underscore + package name`, such as `bid_error`.
 
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   └── bid_error
 │       └── codes.go
@@ -152,11 +152,11 @@ const (
 # 3. Create data package
 Data package takes care of the functionality to store, set, get and iterate data related to your external app. There will be data structs to represent single entry of data object, and there will be data stores to hold the data. You can use multiple data structs or stores if needed.
 
-Data in all stores is saved in a non-relational key-value database universally, with different prefix in the key we can differentiate data entries in different stores.
+Data in all stores is saved in a non-relational key-value(leveldb) database universally, with different prefix in the key we can differentiate data entries in different stores.
 
 ## Create data folder as below
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_data
 │   └── bid_error
@@ -166,7 +166,7 @@ Data in all stores is saved in a non-relational key-value database universally, 
 ## Define basic data types that will be used in the external app
 Create a new file called `types.go` in your data package.
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_data
 │   │   └── types.go
@@ -190,7 +190,7 @@ type (
 ## Define data layer errors
 Create a new file called `errors.go`
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_data
 │   │   ├── errors.go
@@ -213,7 +213,7 @@ Later on we can add more errors to this file.
 
 ## Define constants and other components in init.go file
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_data
 │   │   ├── errors.go
@@ -262,7 +262,7 @@ This is the structs that you want to utilize to represent single entry of data o
 
 For example, this is a note if your app is a notebook, a product if your app is a product management system.
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_data
 │   │   ├── errors.go
@@ -314,7 +314,7 @@ This the storage struct that you want to store you data entries from above step.
 
 In bid example app, we also have two different data store structs, bid conversation store and bid offer store. Let's use bid conversation store as an example.
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_data
 │   │   ├── errors.go
@@ -557,7 +557,7 @@ And in the function where we get info from the key, we split the key into differ
 ## Create unit test for data stores
 Creating unit test is recommanded for data stores, it's better to fix the problem at data layer before going forward.
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_data
 │   │   ├── errors.go
@@ -672,7 +672,7 @@ After this transaction is passed into the network, it will be excuted multiple t
 
 ## Create action folder as below
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
 │   ├── bid_data
@@ -682,7 +682,7 @@ After this transaction is passed into the network, it will be excuted multiple t
 ```
 ## Create initialization file in action package
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
 │   │   └── init.go
@@ -719,7 +719,7 @@ After this we register some bid assets into the bid asset map. This is only need
 
 ## Create a transaction
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
 │   │   ├── create_bid.go
@@ -1037,7 +1037,7 @@ We can setup conditions based on business logic or just based on timing.
 
 ## Create block function folder
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
 │   ├── bid_block_func
@@ -1049,7 +1049,7 @@ We can setup conditions based on business logic or just based on timing.
 
 ## Create block function file
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
 │   ├── bid_block_func
@@ -1237,7 +1237,7 @@ RPC pacakge will handle all the query request that pointing to supported query s
 
 ## Create RPC query folder
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
 │   ├── bid_block_func
@@ -1250,7 +1250,7 @@ RPC pacakge will handle all the query request that pointing to supported query s
 ```
 ## Define your request types
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
 │   ├── bid_block_func
@@ -1265,7 +1265,7 @@ RPC pacakge will handle all the query request that pointing to supported query s
 Inside this file you can define your request and reply types.
 ## Define your rpc service errors
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
 │   ├── bid_block_func
@@ -1281,7 +1281,7 @@ Inside this file you can define your request and reply types.
 Inside this file you can define your rpc service errors as before.
 ## Create RPC query file
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
 │   ├── bid_block_func
@@ -1424,7 +1424,7 @@ When we call our services using rpc protocol, the method will be `bid_query.Show
 At this point, all the functionalities are done, but they are not connected with the main application yet. We need to register all the layers into it.
 ## Create `init.go` file in our external app folder
 ```
-.
+external_apps
 ├── bid(example project folder)  
 │   ├── bid_action
 │   ├── bid_block_func
