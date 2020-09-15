@@ -5,11 +5,11 @@ Blockchain is a Distributed Ledger Technology (DLT), that abstracts away trust a
 
 An external app will contains 4 layers in total to utilize the OneLedger blockchain network. 
 - Data Layer: stores data that will be used in the app
-- Transaction Layer: any actions in the blockchain system will be executed as a transaction, and this transaction will be processed multiple times in the blockchain network to let all the blockchain node reach a consensus state.
-- RPC Layer: in order to interact with blockchain network, for example, trigger the transactions in transaction layer, or query data from data layer, we need RPC layer to be able to make RPC request to block chain network.
-- Block Function Layer: block function provides the ability to run transactions without manually triggering it by RPC request, it will allow automatic or routine based transaction to be executed.
+- Transaction Layer: any actions in the blockchain system will be executed as a transaction, each and every node in the blockchain network will run a transaction in the same order to reach a consensus state.
+- RPC Layer: in order to interact with blockchain network, for example, trigger the transactions in transaction layer, or query data from data layer, we need RPC layer to be able to make RPC requests to block chain network.
+- Block Function Layer: block function could contain the logic that can be excuted in the beginning of block or end of block.
 
-💡Simply put, an external app will use different transactions to perform corresponding actions that deal with data in store(s) to achieve certain functionalities. We will also use block function to run transactions automatically in the block ender and provide rpc functions to support querying result from outside of blockchain.
+💡Simply put, an external app will use different transactions to perform corresponding actions that deal with data in store(s) to achieve certain functionalities. We will also use block functions to run logics in the block beginner or block ender and provide rpc functions to support querying result from outside of blockchain.
 
 1. [Pre Start](#0-pre-start)
 2. [Create your external app folder](#1-create-your-external-app-folder)
