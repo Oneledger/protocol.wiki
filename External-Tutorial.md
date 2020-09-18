@@ -12,7 +12,7 @@ An external app will contains 3 layers in total to utilize the OneLedger blockch
 
 💡Simply put, an external app will use different transactions to perform corresponding actions that deal with data in store(s) to achieve certain functionalities. We provide rpc functions to support querying result from outside of blockchain.
 
-💡And once our app is finished, a typical workflow we will see when testing it:
+💡And once our app is finished, a typical workflow when testing it:
 1. Store the data into blockchain network
    1. Use sdk to generate and sign the transaction.
    2. Use sdk to broadcast the transaction to one fullnode in the blockchain network
@@ -52,8 +52,11 @@ An external app will contains 3 layers in total to utilize the OneLedger blockch
   - [Create RPC query file](#create-rpc-query-file)
 - [6. Register the app into OneLedger blockchain](#6-register-the-app-into-oneledger-blockchain)
   - [Create `init.go` file in our farm app folder](#create-initgo-file-in-our-farm-app-folder)
-
-todo check the links
+  - [Register our app](#register-our-app)
+- [7. Test our app](#7-test-our-app)
+  - [Start the blockchain network](#start-the-blockchain-network)
+  - [Send transactions using OneLedger SDK](#send-transactions-using-oneledger-sdk)
+  - [Directly see the transaction in the blockchain](#directly-see-the-transaction-in-the-blockchain)
 
 # 0. Pre-Start
 ## System Requirements
@@ -133,13 +136,14 @@ If no error occurs, you are good to go.
 You can use [Goland](https://www.jetbrains.com/go/) or [VScode](https://code.visualstudio.com). For Goland, it comes with a 30-day trial.
 
 ### Steps to create an external app
-It takes 6 major steps to create an external app:
+It takes 7 major steps to create an external app:
 - Create your external app folder
 - Create error codes package
 - Create data package
 - Create action(transaction) package
 - Create RPC package
 - Register the app into OneLedger Blockchain
+- See if we can start the blockchain network locally without any errors
 
 This tutorial will use an example app called "farm_produce" to show the steps you need to take to build an external app.
 
@@ -946,6 +950,7 @@ Next is to load our rpc services.
 
 And we need to put OLT as our currency in the external app.
 
+## Register our app
 And finally in the `init.go` of `external_apps`, we need to add one line into the `init` function, `common.Handlers.Register(bid.LoadAppData)`. This way the registration part is finished.
 ```
 external_apps
@@ -966,6 +971,91 @@ func init() {
 	common.Handlers.Register(farm_produce.LoadAppData)
 }
 ```
+
+# 7. Test our app
+## Start the blockchain network
+Go to the protocol folder
+```
+cd $OLROOT/protocol
+```
+Compile the code, there should be no error.
+```
+make install_c
+```
+
+Start the blockchain network
+```
+make reset
+```
+
+Go to the node folder
+```
+cd $OLDATA/devnet/0-Node
+```
+
+Check consensus log
+```
+tail -f consensus.log
+```
+And wait for a while, if you see the height of last message is increasing, that means the network is running.
+
+## Send transactions using OneLedger SDK
+This part is covered in [SDK tutorial](https://github.com/Oneledger/hackathon-sdk).
+
+## Directly see the transaction in the blockchain
+Every successful transaction will return a unique transaction hash, and we can get it from the last step after we send transaction through SDK.
+
+We can query the transaction itself directly(this has to be done in `bash`, not `zsh` if that's what you are using):
+```bash
+curl localhost:26600/tx?hash=YourTxHash
+```
+
+You will get similar result as below:
+```
+{
+  "jsonrpc": "2.0",
+  "id": -1,
+  "result": {
+    "hash": "845E8126F6A242F1A77B873DA9BAA8D1950EEC1D61B80B3C823D353996FE9E42",
+    "height": "8",
+    "index": 1,
+    "tx_result": {
+      "code": 0,
+      "data": null,
+      "log": "",
+      "info": "",
+      "gasWanted": "400000",
+      "gasUsed": "18500",
+      "events": [
+        {
+          "type": "insert_produce_success",
+          "attributes": [
+            {
+              "key": "dHguYmF0Y2hJZA==",
+              "value": "MTAwMDAwMDAx"
+            },
+            {
+              "key": "dHgudHlwZQ==",
+              "value": "RkFSTV9JTlNFUlRfUFJPRFVDRQ=="
+            }
+          ]
+        }
+      ],
+      "codespace": ""
+    },
+    "tx": "eyJ0eXBlIjo5OTAxMDEsImRhdGEiOiJleUppWVhSamFFbGtJam9pTVRBd01EQXdNREF4SWl3aWFYUmxiVlI1Y0dVaU9pSmhjSEJzWlhNaUxDSm1ZWEp0U1dRaU9pSkdNVEl6TkRVaUxDSm1ZWEp0VG1GdFpTSTZJbk4xYm01NUlpd2lhR0Z5ZG1WemRFeHZZMkYwYVc5dUlqb2lhR2xuYUNCbmNtOTFibVFpTENKb1lYSjJaWE4wUkdGMFpTSTZNVFl3TURNMk1EYzJNU3dpWTJ4aGMzTnBabWxqWVhScGIyNGlPaUpCUVVFaUxDSnhkV0Z1ZEdsMGVTSTZNVEF3TENKa1pYTmpjbWx3ZEdsdmJpSTZJaUlzSW05d1pYSmhkRzl5SWpvaU1HeDBNREppWlRKaU5UUmtNR0ZtTWprMU5HVmtZMlEzTmpBek1XRmhPRFE1TlRabE5qYzRPRGsxWXlKOSIsImZlZSI6eyJwcmljZSI6eyJjdXJyZW5jeSI6Ik9MVCIsInZhbHVlIjoiMTAwMDAwMDAwMCJ9LCJnYXMiOjQwMDAwMH0sIm1lbW8iOiI2MDdjZjM5MC1mOWU1LTExZWEtODc1Zi0zMzZhODg0ODZjOWIiLCJzaWduYXR1cmVzIjpbeyJTaWduZXIiOnsia2V5VHlwZSI6ImVkMjU1MTkiLCJkYXRhIjoid2tpRE8wYzdjUWJPWmtFQTZIdTJHc2RKTXB5TUJneUJHRENjL3VvMmY5QT0ifSwiU2lnbmVkIjoiK1dVSEdkTjJvWVBveUlDbVhDZ09pTWhYUXczb1FISHM5Y24wY1gwdi8vZDExQ3FpRFA0a1VTdzNoYlZJNFJkaXlWU3FyTXdTdS9SZkZNMUczZ0hLQ3c9PSJ9XX0="
+```
+
+And we can decode the last base64 part, the result will be similar as below:
+```
+{"type":990101,"data":"eyJiYXRjaElkIjoiMTAwMDAwMDAxIiwiaXRlbVR5cGUiOiJhcHBsZXMiLCJmYXJtSWQiOiJGMTIzNDUiLCJmYXJtTmFtZSI6InN1bm55IiwiaGFydmVzdExvY2F0aW9uIjoiaGlnaCBncm91bmQiLCJoYXJ2ZXN0RGF0ZSI6MTYwMDM2MDc2MSwiY2xhc3NpZmljYXRpb24iOiJBQUEiLCJxdWFudGl0eSI6MTAwLCJkZXNjcmlwdGlvbiI6IiIsIm9wZXJhdG9yIjoiMGx0MDJiZTJiNTRkMGFmMjk1NGVkY2Q3NjAzMWFhODQ5NTZlNjc4ODk1YyJ9","fee":{"price":{"currency":"OLT","value":"1000000000"},"gas":400000},"memo":"607cf390-f9e5-11ea-875f-336a88486c9b","signatures":[{"Signer":{"keyType":"ed25519","data":"wkiDO0c7cQbOZkEA6Hu2GsdJMpyMBgyBGDCc/uo2f9A="},"Signed":"+WUHGdN2oYPoyICmXCgOiMhXQw3oQHHs9cn0cX0v//d11CqiDP4kUSw3hbVI4RdiyVSqrMwSu/RfFM1G3gHKCw=="}]}
+```
+And after decoding the `data` field, we can get all the data in this transaction:
+```
+{"batchId":"100000001","itemType":"apples","farmId":"F12345","farmName":"sunny","harvestLocation":"high ground","harvestDate":1600360761,"classification":"AAA","quantity":100,"description":"","operator":"0lt02be2b54d0af2954edcd76031aa84956e678895c"}
+```
+
+
 
 
 
