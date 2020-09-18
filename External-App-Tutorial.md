@@ -407,11 +407,8 @@ func (bcs *BidConvStore) Set(bid *BidConv) error {
 	}
 
 	err = bcs.state.Set(prefixed, data)
-	if err != nil {
-		return ErrSettingRecord.Wrap(err)
-	}
 
-	return nil
+	return ErrSettingRecord.Wrap(err)
 }
 ```
 Here we first append the bid conversation id as a part of key to the prefixed key, and serialize the bid conversation into the store. You can design your own key pattern.
