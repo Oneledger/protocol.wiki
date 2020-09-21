@@ -26,32 +26,32 @@ An external app will contains 3 layers in total to utilize the OneLedger blockch
 
 - [Introduction](#introduction)
 - [0. Pre-Start](#0-pre-start)
-  - [Steps to create an external app](#steps-to-create-an-external-app)
+	- [Steps to create an external app](#steps-to-create-an-external-app)
 - [1. Create your external app folder](#1-create-your-external-app-folder)
 - [2. Create error codes package](#2-create-error-codes-package)
 - [3. Create data package](#3-create-data-package)
-  - [Create data folder as below](#create-data-folder-as-below)
-  - [Define constants and other components in init.go file](#define-constants-and-other-components-in-initgo-file)
-  - [Define basic data types that will be used in the external app](#define-basic-data-types-that-will-be-used-in-the-external-app)
-  - [Define data layer errors](#define-data-layer-errors)
-  - [Define structs that will be used in the external app](#define-structs-that-will-be-used-in-the-external-app)
-  - [Define data stores that will be used in the external app](#define-data-stores-that-will-be-used-in-the-external-app)
+	- [Create data folder as below](#create-data-folder-as-below)
+	- [Define constants and other components in init.go file](#define-constants-and-other-components-in-initgo-file)
+	- [Define basic data types that will be used in the external app](#define-basic-data-types-that-will-be-used-in-the-external-app)
+	- [Define data layer errors](#define-data-layer-errors)
+	- [Define structs that will be used in the external app](#define-structs-that-will-be-used-in-the-external-app)
+	- [Define data stores that will be used in the external app](#define-data-stores-that-will-be-used-in-the-external-app)
 - [4. Create action package](#4-create-action-package)
-  - [Create action folder as below](#create-action-folder-as-below)
-  - [Define action layer errors](#define-action-layer-errors)
-  - [Create a transaction](#create-a-transaction)
+	- [Create action folder as below](#create-action-folder-as-below)
+	- [Define action layer errors](#define-action-layer-errors)
+	- [Create a transaction](#create-a-transaction)
 - [5. Create RPC package](#5-create-rpc-package)
-  - [Create RPC folder](#create-rpc-folder)
-  - [Define your request types](#define-your-request-types)
-  - [Define your rpc service errors](#define-your-rpc-service-errors)
-  - [Create RPC query file](#create-rpc-query-file)
+	- [Create RPC folder](#create-rpc-folder)
+	- [Define your request types](#define-your-request-types)
+	- [Define your rpc service errors](#define-your-rpc-service-errors)
+	- [Create RPC query file](#create-rpc-query-file)
 - [6. Register the app into OneLedger blockchain](#6-register-the-app-into-oneledger-blockchain)
-  - [Create `init.go` file in our farm app folder](#create-initgo-file-in-our-farm-app-folder)
-  - [Register our app](#register-our-app)
+	- [Create `init.go` file in our farm app folder](#create-initgo-file-in-our-farm-app-folder)
+	- [Register our app](#register-our-app)
 - [7. Test our app](#7-test-our-app)
-  - [Start the blockchain network](#start-the-blockchain-network)
-  - [Send transactions using OneLedger SDK](#send-transactions-using-oneledger-sdk)
-  - [Directly see the transaction in the blockchain](#directly-see-the-transaction-in-the-blockchain)
+	- [Start the blockchain network](#start-the-blockchain-network)
+	- [Send transactions using OneLedger SDK](#send-transactions-using-oneledger-sdk)
+	- [Directly see the transaction in the blockchain](#directly-see-the-transaction-in-the-blockchain)
 
 # 0. Pre-Start
 Please check this tutorial to setup the develop environment: [External-Tutorial-Setup](https://github.com/Oneledger/protocol/wiki/External-Tutorial-Setup)
@@ -485,7 +485,7 @@ var _ action.Msg = &InsertProduce{}
 var _ action.Tx = &InsertProduceTx{}
 ```
 
-We use `var _ action.Msg = &CreateBid{}` and `var _ action.Tx = &CreateBidTx{}` to check if these two objects implement `action.Msg` and `action.Tx` interface respectively. Right now there will be compiling errors saying the lack of methods, we will add them below.
+We use `var _ action.Msg = &InsertProduce{}` and `var _ action.Tx = &InsertProduceTx{}` to check if these two objects implement `action.Msg` and `action.Tx` interface respectively. Right now there will be compiling errors saying the lack of methods, we will add them below.
 
 Method `Signer` will specify the signer of this transaction. Every transaction needs to be signed by an address, and the address needs to pay a small amount of fee in OLT token to the support the network. That means in the `InsertProduce` struct, there must be at least one parameter of `keys.Address` type. Here we use `Operator` as the signer.
 
@@ -523,16 +523,16 @@ func (i InsertProduce) Tags() kv.Pairs {
 
 Method `Marshal` and `Unmarshal` will provide the functionalities of (de)serialization in action layer.
 ```go
-func (c CreateBid) Marshal() ([]byte, error) {
-	return json.Marshal(c)
+func (i InsertProduce) Marshal() ([]byte, error) {
+	return json.Marshal(i)
 }
 
-func (c *CreateBid) Unmarshal(bytes []byte) error {
-	return json.Unmarshal(bytes, c)
+func (i *InsertProduce) Unmarshal(bytes []byte) error {
+	return json.Unmarshal(bytes, i)
 }
 ```
 
-Method `Validate` is needed to do basic validation when a fullnode receives the transaction. The receiver of this method is `CreateBidTx`.
+Method `Validate` is needed to do basic validation when a fullnode receives the transaction. The receiver of this method is `InsertProduceTx`.
 
 ```go
 func (i InsertProduceTx) Validate(ctx *action.Context, signedTx action.SignedTx) (bool, error) {
@@ -585,7 +585,7 @@ At the end, we do some basic validation related to our app logic, such as the ad
 
 Method `ProcessFee` will process the amount of fee payed by the transaction signer.
 ```go
-func (c CreateBidTx) ProcessFee(ctx *action.Context, signedTx action.SignedTx, start action.Gas, size action.Gas) (bool, action.Response) {
+func (i InsertProduceTx) ProcessFee(ctx *action.Context, signedTx action.SignedTx, start action.Gas, size action.Gas) (bool, action.Response) {
 	return action.BasicFeeHandling(ctx, signedTx, start, size, 1)
 }
 ```
