@@ -16,11 +16,12 @@ An external app will contains 3 layers in total to utilize the OneLedger blockch
 1. Store the data into blockchain network
    1. Use sdk to generate and sign the transaction.
    2. Use sdk to broadcast the transaction to one fullnode in the blockchain network
-   3. This fullnode will do the basic validation first to ensure the signature and address is valid.
-   4. Then `process check` will be called, which runs the transaction as a simulation to make sure nothing is wrong with this transaction
-   5. After this, the transaction will be broadcasted to the blockchain network
-   6. Validators will pick up this transaction and run `process deliver`, which will run the transaction again, the consensus mechanism will make sure the outcome of this transaction is same in all the nodes.
-   7. Once the blockchain consensus is reached, this transaction will be committed into a block.
+   3. This fullnode will do the basic validation first to ensure the signature and address is valid, then broadcast to tendermint
+   4. Then process check will be called, which runs the transaction as a simulation to make sure nothing is wrong with this transaction
+   5. After this, the transaction will be added into mempool and broadcasted to the blockchain network
+   6. A validator will select transactions and include them into a new proposed block
+   7. Other validators will check if the block is valid and try to reach a consensus. The consensus will be reached when at least 2/3 validator nodes agree that this proposed block is valid.
+   8. Once the blockchain consensus is reached, this block will be committed, and all txs inside will be run again in the process deliver
 2. Retrieve the data
    - Use sdk to call rpc query service and get data from data store
 
