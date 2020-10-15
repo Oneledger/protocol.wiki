@@ -1,7 +1,7 @@
 ### 1. Delete old Key file
 In your node folder you will find a directory named "keystore". Go into that folder and delete all the files.
 
-### 2. Create a new Key file. (You need to be in the node's working directory where your configuration file is "config.toml")
+### 2. Create a new Key file. (You need to be in the node's working directory `$OLDATA` where your configuration file is "config.toml")
 update or create an account
 
 Usage:<br />
