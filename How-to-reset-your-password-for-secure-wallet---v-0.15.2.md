@@ -20,7 +20,7 @@ Global Flags:<br />
 
 ### 3. Example of Creating a new Key file:
 
-> $>olclient account add --password NEWPASSWORD --privkey XXXXXX --pubkey XXXXXX --name YOURNAME
+> $>olclient account add --password NEWPASSWORD --privkey XXXXXX --pubkey XXXXXX --name YOURACCOUNTNAME
 
 ### 4. You should see under "keystore" folder a new file was created. Should look something like this:
 > OL_2020-10-15T10:19:43.607177297EDT_0lt36976ea8b19cff97ddbe286511a690dbcbfbb3ab
