@@ -8,12 +8,12 @@ Usage:<br />
 >  olclient account add [flags]<br />
 
 Flags:<br />
->       --chain string          Specify the chain (default "OneLedger")<br />
->       -h, --help              help for add<br />
->       --name string           Account Name<br />
->       --password string       password to access secure wallet<br />
->       --privkey bytesBase64   Specify a base64 private key<br />
->       --pubkey bytesBase64    Specify a base64 public key<br />
+>       --chain string          Specify the chain (default "OneLedger")
+>       -h, --help              help for add
+>       --name string           Account Name
+>       --password string       password to access secure wallet
+>       --privkey bytesBase64   Specify a base64 private key
+>       --pubkey bytesBase64    Specify a base64 public key
 
 Global Flags:<br />
 >      --root string   Set root directory (default "./")
