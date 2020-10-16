@@ -10,7 +10,7 @@ cd $OLDATA
 ### 2. Backup old Key file
 In your node folder you will find a directory named `keystore`. Backup this folder first.
 ### 3. Delete old Key file
-Go into `keystore` folder and delete the file that related to the account you want reset password.
+Go into `keystore` folder and delete the file that is related to the account you want reset password.
 > For example, if your account address is 0lt1234536976ea8b19cff97ddbe286511a690dbcbf, you should delete the file with a name similar to this: "OL_2020-10-15T10:11:30.748412467EDT_0lt1234536976ea8b19cff97ddbe286511a690dbcbf"
 
 ### 4. Create a new Key file
@@ -33,7 +33,7 @@ Global Flags:<br />
 >      --root string   Set root directory (default "./")
 
 ### 5. Example of Creating a new Key file:
-You can choose a name for this account.
+You can choose a name for this account. (Optional)
 ```
 olclient account add --password NEWPASSWORD --privkey XXXXXX --pubkey XXXXXX --name YOURACCOUNTNAME
 ```
