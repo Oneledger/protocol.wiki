@@ -1,5 +1,3 @@
-# Docker Network
-
 ## Setup
 - [Ubuntu](#ubuntu)
     * [Install Docker](#install-docker)
