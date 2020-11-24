@@ -3,7 +3,7 @@
     * [Install Docker](#install-docker)
     * [Install Docker Compose](#install-docker-compose)
     * [Install Python Dependencies](#install-python-dependencies)
-    * [Clone Protocol Source Code](#clone-protocol-sourcecode)
+    * [Clone Protocol Source Code](#clone-protocol-source-code)
     * [Build Docker Image](#build-docker-image)
 
 - [MacOS](#example2)
