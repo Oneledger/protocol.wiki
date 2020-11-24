@@ -10,6 +10,8 @@
 - [Windows](#third-example)
 
 ## Usage
+- [Description](#description)
+- [Commands](#commands)
 
 
 ### Ubuntu
@@ -50,8 +52,11 @@ $ sudo sh get-docker.sh</code></pre>
 <pre><code>$ mkdir ~/go</code></pre>
 3. Clone Protocol repository.
 <pre><code>$ git clone https://github.com/Oneledger/protocol.git</code></pre>
-4. Create directories to map as your shared volumes.
-<pre><code>$ mkdir -p -- ~/oldata/docker ~/oldata/docker/bin</code></pre>
+4. Create directories to map as your shared volumes and export as environment variables.
+<pre><code>$ mkdir -p -- ~/oldata/docker ~/oldata/docker/bin
+$ export DOCKERPATH=~/oldata/docker
+$ export DOCKERBIN=~/oldata/docker/bin
+$ export PROTOCOLPATH=~/go/protocol</code></pre>
 
 #### Build Docker Image
 1. Navigate to default folder in the protocol source code.
@@ -64,3 +69,129 @@ $ sudo sh get-docker.sh</code></pre>
 ### Windows
 
 <pre><code></code></pre>
+
+### Description
+In order to use the Oneledger docker network you will have to use the python command line interface application located in the protocol repository:
+
+.../protocol/DOCKER-network/dockernet
+
+This application allows a developer to build and run a local blockchain network with custom specifications.
+
+General expected flow of commands:
+1. Initialize docker compose files (init)
+2. Start Network (start)
+3. Rebuild binaries an restart network (update) - Can be done multiple times
+4. Stop and remove containers and networks (stop)
+
+<pre><code>
+usage: dockernet [-h] {init,start,update,stop,run} ...
+
+positional arguments:
+  {init,start,update,stop,run}
+                        sub-command help
+    init                generate docker compose files
+    start               start network with generated docker compose files
+    update              stop containers, rebuild binaries and start back up
+    stop                stop and remove all containers and networks
+    run                 run command inside container
+
+optional arguments:
+  -h, --help            show this help message and exit
+</code></pre>
+
+### Commands
+1. Initialize - init
+<pre><code>
+usage: dockernet init [-h] [--validators VALIDATORS]
+                      [--nonvalidators NONVALIDATORS] [--loglevel LOGLEVEL]
+                      [--total_funds TOTAL_FUNDS]
+                      [--maturity_time MATURITY_TIME]
+                      [--deleg_rewards_maturity_time DELEG_REWARDS_MATURITY_TIME]
+                      [--rewards_interval REWARDS_INTERVAL]
+                      [--funding_deadline FUNDING_DEADLINE]
+                      [--voting_deadline VOTING_DEADLINE]
+                      [--timeout_commit TIMEOUT_COMMIT] [--docker]
+                      [--subnet SUBNET] [--empty_blocks] [--eth_rpc ETH_RPC]
+                      [--deploy_smart_contracts] [--eth_pk ETH_PK] [--default]
+                      [--image IMAGE] [--protocol_path PROTOCOL_PATH]
+                      [--docker_path DOCKER_PATH] [--docker_bin DOCKER_BIN]
+optional arguments:
+  -h, --help            show this help message and exit
+  --validators VALIDATORS
+                        number of validator nodes
+  --nonvalidators NONVALIDATORS
+                        number of non validator nodes
+  --loglevel LOGLEVEL   level of logging for each node
+  --total_funds TOTAL_FUNDS
+                        initial funds for the network
+  --maturity_time MATURITY_TIME
+                        staking maturity time in blocks
+  --deleg_rewards_maturity_time DELEG_REWARDS_MATURITY_TIME
+                        delegation rewards maturity in blocks
+  --rewards_interval REWARDS_INTERVAL
+                        number of reward blocks stored in one record
+  --funding_deadline FUNDING_DEADLINE
+                        governance proposal funding deadline in blocks
+  --voting_deadline VOTING_DEADLINE
+                        governance proposal voting deadline in blocks
+  --timeout_commit TIMEOUT_COMMIT
+                        time between each block creation in (ms)
+  --docker              docker flag used by olfullnode init
+  --subnet SUBNET       subnet of all node IP addresses
+  --empty_blocks        create empty blocks
+  --eth_rpc ETH_RPC     smart contract url
+  --deploy_smart_contracts
+                        deploy ethereum smart contract
+  --eth_pk ETH_PK       ethereum test private key
+  --default             use default docker compose files
+  --image IMAGE         name of docker image
+  --protocol_path PROTOCOL_PATH
+                        protocol source code path (env variable used if not specified)
+  --docker_path DOCKER_PATH
+                        docker shared volume for nodes (env variable used if not specified)
+  --docker_bin DOCKER_BIN
+                        path for protocol executables (env variable used if not specified)
+</code></pre>
+
+2. Start - start
+<pre><code>
+usage: dockernet start [-h] [--docker_path DOCKER_PATH]
+                       [--docker_bin DOCKER_BIN] [--deploy_smart_contracts]
+optional arguments:
+  -h, --help            show this help message and exit
+  --docker_path DOCKER_PATH
+                        docker shared volume for nodes (env variable used if not specified)
+  --docker_bin DOCKER_BIN
+                        path for protocol executables (env variable used if not specified)
+  --deploy_smart_contracts
+                        wait for smart contract to be deployed before starting nodes
+                        (argument is only necessary if it was specified in the init command)
+</code></pre>
+
+3. Update - update
+<pre><code>
+usage: dockernet update [-h] [--genesis]
+optional arguments:
+  -h, --help  show this help message and exit
+  --genesis   clean node data and start from genesis stored in $DOCKERPATH
+</code></pre>
+
+4. Stop - stop
+<pre><code>
+usage: dockernet stop [-h] [--clean]
+optional arguments:
+  -h, --help  show this help message and exit
+  --clean     clean node data
+</code></pre>
+
+5. Run - run
+<pre><code>
+usage: dockernet run [-h] container cmd
+.
+positional arguments:
+  container   container to execute command in
+  cmd         command to be executed in container
+.
+optional arguments:
+  -h, --help  show this help message and exit
+</code></pre>
