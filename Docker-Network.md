@@ -1,10 +1,21 @@
 ## Setup
-- [Ubuntu](#ubuntu)
-    * [Install Docker](#install-docker)
-    * [Install Docker Compose](#install-docker-compose)
-    * [Install Python Dependencies](#install-python-dependencies)
-    * [Clone Protocol Source Code](#clone-protocol-source-code)
-    * [Build Docker Image](#build-docker-image)
+- [Setup](#setup)
+- [Usage](#usage)
+  - [Ubuntu](#ubuntu)
+    - [Install Docker](#install-docker)
+    - [Install Docker Compose](#install-docker-compose)
+    - [Install Python Dependencies](#install-python-dependencies)
+    - [Clone Protocol Source Code](#clone-protocol-source-code)
+    - [Build Docker Image](#build-docker-image)
+  - [MacOS](#macos)
+    - [Install HomeBrew](#install-homebrew)
+    - [Install Docker](#install-docker-1)
+    - [Install Docker Compose](#install-docker-compose-1)
+    - [Install Python Dependencies](#install-python-dependencies-1)
+    - [Clone Protocol Source Code](#clone-protocol-source-code-1)
+  - [Windows](#windows)
+  - [Description](#description)
+  - [Commands](#commands)
 
 - [MacOS](#example2)
 - [Windows](#third-example)
@@ -65,7 +76,47 @@ $ export PROTOCOLPATH=~/go/protocol</code></pre>
 <pre><code>docker build -t olprotocol .</code></pre>
 
 ### MacOS
-<pre><code></code></pre>
+#### Install HomeBrew
+> If HomeBrew is already installed, please skip this step
+
+- Install using official script:
+
+<pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
+- Check result:
+<pre><code>brew -v</code></pre>
+
+Some version info should come out after this command.
+
+#### Install Docker
+> Here CASK is needed, since only docker desktop version works on macOS
+<pre><code>brew install cask docker</code></pre>
+
+After this is done, open docker desktop from launchpad, it will take some time to start.
+
+Once it shows docker is running, try:
+<pre><code>docker ps</code></pre>
+If there is no error, docker is installed and working fine.
+
+#### Install Docker Compose
+<pre><code>brew install docker-compose</code></pre>
+After it's installed, try:
+<pre><code>docker-compose -v</code></pre>
+
+There should be some version info come out.
+
+#### Install Python Dependencies
+> macOS comes with python2
+1. Install pip for python 2.7XX
+<pre><code>sudo -H python -m ensurepip</code></pre>
+2. Install python yaml package
+<pre><code>$ pip install pyyaml</code></pre>
+
+#### Clone Protocol Source Code
+- Install git if you haven't already.
+<pre><code>brew install git</code></pre>
+
+And follow the rest part in Ubuntu section: [Clone Protocol Source Code](#clone-protocol-source-code)
+
 ### Windows
 
 <pre><code></code></pre>
