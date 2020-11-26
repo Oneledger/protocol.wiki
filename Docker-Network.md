@@ -88,7 +88,7 @@ $ export PROTOCOLPATH=~/go/protocol</code></pre>
 Some version info should come out after this command.
 
 #### Install Docker
-> Here CASK is needed, since only docker desktop version works on macOS
+> Here CASK is needed, we need to install desktop version to handle macOS's permission request. After installed, we can use the cli version comes with desktop version.
 <pre><code>brew install cask docker</code></pre>
 
 After this is done, open docker desktop from launchpad, it will take some time to start.
