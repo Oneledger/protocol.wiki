@@ -1,5 +1,5 @@
 ## Setup
-- [Setup](#setup)
+
   - [Ubuntu](#ubuntu)
     - [Install Docker](#install-docker)
     - [Install Docker Compose](#install-docker-compose)
@@ -13,6 +13,9 @@
     - [Install Python Dependencies](#install-python-dependencies-1)
     - [Clone Protocol Source Code](#clone-protocol-source-code-1)
   - [Windows](#windows)
+    - [Install Docker Desktop](#install-docker-desktop)
+    - [Install Python Dependencies](#install-python-dependencies-2)
+    - [Clone Protocol Source Code](#clone-protocol-source-code-2)
 
 ## Usage
 - [Description](#description)
@@ -111,9 +114,28 @@ There should be some version info come out.
 
 And follow the rest part in Ubuntu section: [Clone Protocol Source Code](#clone-protocol-source-code)
 
-### Windows
 
-<pre><code></code></pre>
+### Windows
+#### Install Docker Desktop
+1. Visit Docker's official website to download Docker Desktop: https://docs.docker.com/docker-for-windows/install/ (Keep in mind you will need a specific version of Windows 10 or higher)
+2. Once you have followed all the installation steps, you will be prompted to restart.
+3. After you have resarted, the docker deamon will attempt to start, then will prompt you to upgrade WSL2(Windows Subsystem for Linux). Follow the link provided and follow the steps.
+4. Once WSL2 has been updated, the docker daemon will start.
+
+
+#### Install Python Dependencies
+1. Install python 2.7 for Windows: https://www.python.org/download/releases/2.7/
+2. Install python module pyyaml
+    - pip for python 2.7 doesn't seem to be supported for Windows 10 so you will have to get the module from: https://pyyaml.org/wiki/PyYAML
+    - use 7zip to unpack the tar file and run the setup instructions specified by PyYAML (http://pyyaml.org/download/pyyaml/PyYAML-5.3.1.tar.gz)
+3. Note - In powershell the default command is <code>py</code>, if you have other versions of python installed on your machine use the command <code>py -2</code> to specify python 2.7
+
+
+#### Clone Protocol Source Code
+1. Install Git for Windows: https://git-scm.com/download/win
+    - If you are going to use the portable version remember to add the git binary path to your <code>PATH</code> environment variable.
+2. Follow the instructions from Ubuntu section: [Clone Protocol Source Code](#clone-protocol-source-code) (Remember to create appropriate directories and environment variables in Windows)
+
 
 ### Description
 In order to use the Oneledger docker network you will have to use the python command line interface application located in the protocol repository:
