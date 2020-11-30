@@ -1,6 +1,5 @@
 ## Setup
 - [Setup](#setup)
-- [Usage](#usage)
   - [Ubuntu](#ubuntu)
     - [Install Docker](#install-docker)
     - [Install Docker Compose](#install-docker-compose)
@@ -14,11 +13,6 @@
     - [Install Python Dependencies](#install-python-dependencies-1)
     - [Clone Protocol Source Code](#clone-protocol-source-code-1)
   - [Windows](#windows)
-  - [Description](#description)
-  - [Commands](#commands)
-
-- [MacOS](#example2)
-- [Windows](#third-example)
 
 ## Usage
 - [Description](#description)
