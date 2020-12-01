@@ -39,8 +39,8 @@ $ sudo sh get-docker.sh</code></pre>
 1. Upgrade apt sources.
 <pre><code>$ sudo apt-get upgrade</code></pre>
 
-2. Download Docker Compose v1.24.0 (You can install a newer version but the behaviour isn't  fully tested)
-<pre><code>$ sudo curl -L "https://github.com/docker/compose/releases/download/1.24.0/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose</code></pre>
+2. Download Docker Compose v1.27.4
+<pre><code>$ sudo curl -L "https://github.com/docker/compose/releases/download/1.27.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose</code></pre>
 
 3. Change mode of the binary to executable.
 <pre><code>$ sudo chmod +x /usr/local/bin/docker-compose</code></pre>
