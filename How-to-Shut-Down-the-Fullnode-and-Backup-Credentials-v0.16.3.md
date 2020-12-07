@@ -48,13 +48,13 @@ cd $OLDATA
 2. backup all credential files
 
 ```
-cp -r consensus/config path_to_target_folder
+cp -r consensus/config path_to_destination_folder
 ```
 
 if there is `keystore` folder under `$OLDATA`:
 
 ```
-cp -r keystore path_to_target_folder
+cp -r keystore path_to_destination_folder
 ```
 
 3. keep your credential files in an offline secure place
