@@ -1,0 +1,60 @@
+> This tutorial applies to the below scenario you may find yourself in:
+
+> Your fullnode is running, and you want to shut down it for a period of time(e.g. for updating deployment)
+
+If your Fullnode is running in GCP image or Docker, please add `sudo` before commands in this tutorial
+
+## Shut Down the Fullnode
+
+1. check if your fullnode is running
+
+```
+ps aux | grep fullnode
+```
+
+if you see the result contains info below, then proceed to next step:
+
+```
+username    6419  ...... /path/olfullnode node ......
+```
+
+2. kill the fullnode
+
+Use the process number from last step, which is `6419` in this case:
+
+```
+kill 6419
+```
+
+3. re-check if your fullnode is running
+
+after 1 to 2 seconds, run command below:
+
+```
+ps aux | grep fullnode
+```
+
+The previous result that contains `/path/olfullnode node` should be gone
+
+## Backup Your Credential
+
+**This is highly recommended whenever you shutdown the fullnode**
+1. go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions-v0.15.2](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.15.2)
+
+```
+cd $OLDATA
+```
+
+2. backup all credential files
+
+```
+cp -r consensus/config path_to_target_folder
+```
+
+if there is `keystore` folder under `$OLDATA`:
+
+```
+cp -r keystore path_to_target_folder
+```
+
+3. keep your credential files in an offline secure place
