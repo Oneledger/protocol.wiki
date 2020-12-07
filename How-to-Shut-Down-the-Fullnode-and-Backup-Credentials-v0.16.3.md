@@ -96,7 +96,7 @@ rm -rf backup
 ```
 and check if the `backup.tar` file can be successfully decompressed:
 ```
-tar -xvf result.tar
+tar -xvf backup.tar
 ```
 after this step, see if the files are there:
 ```
