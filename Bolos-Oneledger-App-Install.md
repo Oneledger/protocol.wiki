@@ -1,5 +1,5 @@
 ## Setup
-If you are running Mac or Windows OS then you need to set up a virtual machine before installing the app. Please check the [VirtualBox](#virtualbox) section for instructions.
+If you are running Mac OS or Windows then you need to set up a virtual machine before installing the app. Please check the [VirtualBox](#virtualbox) section for instructions.
 
 - [Install App](#install-app)
 - [Virtualbox](#virtualbox)    
