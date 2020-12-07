@@ -12,7 +12,9 @@ If your Fullnode is running in GCP image or Docker, please add `sudo` before com
 ps aux | grep olfullnode
 ```
 
-if you see the result contains info below, then proceed to next step:
+if you see the result similar to below, then proceed to next step:
+
+> For different environment the result structure may be different, what we need is the process number in this step
 
 ```
 username    6419  ...... /path/olfullnode node ......
