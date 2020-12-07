@@ -9,7 +9,7 @@ If your Fullnode is running in GCP image or Docker, please add `sudo` before com
 1. check if your fullnode is running
 
 ```
-ps aux | grep fullnode
+ps aux | grep olfullnode
 ```
 
 if you see the result contains info below, then proceed to next step:
@@ -31,7 +31,7 @@ kill 6419
 after 1 to 2 seconds, run command below:
 
 ```
-ps aux | grep fullnode
+ps aux | grep olfullnode
 ```
 
 The previous result that contains `/path/olfullnode node` should be gone
