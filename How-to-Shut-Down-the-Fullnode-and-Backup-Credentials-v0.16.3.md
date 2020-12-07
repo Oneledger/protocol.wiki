@@ -68,13 +68,13 @@ mkdir ~/backup
 ```
 
 ```
-cp -r consensus/config ~/backup
+sudo cp -r consensus/config ~/backup
 ```
 
 if there is `keystore` folder under `$OLDATA`:
 
 ```
-cp -r keystore ~/backup
+cp -r keystore ~/olbackup
 ```
 
 ```
@@ -82,7 +82,7 @@ cd ~
 ```
 
 ```
-tar -cvf backup.tar backup
+tar -cvf backup.tar olbackup
 ```
 
 ```
@@ -92,7 +92,7 @@ you will see a file names `backup.tar` in current folder
 
 after this, remove the folder:
 ```
-rm -rf backup
+rm -rf olbackup
 ```
 and check if the `backup.tar` file can be successfully decompressed:
 ```
@@ -102,7 +102,7 @@ after this step, see if the files are there:
 ```
 ls
 ```
-you will see a folder names `backup` in current folder
+you will see a folder names `olbackup` in current folder
 
 finally download the backup file
 ```
