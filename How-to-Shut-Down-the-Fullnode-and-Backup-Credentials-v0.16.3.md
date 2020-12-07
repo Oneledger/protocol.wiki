@@ -49,6 +49,8 @@ cd $OLDATA
 
 2. backup all credential files
 
+2.1 if your node is in a local machine
+
 ```
 cp -r consensus/config path_to_destination_folder
 ```
@@ -58,5 +60,57 @@ if there is `keystore` folder under `$OLDATA`:
 ```
 cp -r keystore path_to_destination_folder
 ```
+
+2.2 if your node is in gcp
+
+```
+mkdir ~/backup
+```
+
+```
+cp -r consensus/config ~/backup
+```
+
+if there is `keystore` folder under `$OLDATA`:
+
+```
+cp -r keystore ~/backup
+```
+
+```
+cd ~
+```
+
+```
+tar -cvf backup.tar backup
+```
+
+```
+ls
+```
+you will see a file names `backup.tar` in current folder
+
+after this, remove the folder:
+```
+rm -rf backup
+```
+and check if the `backup.tar` file can be successfully decompressed:
+```
+tar -xvf result.tar
+```
+after this step, see if the files are there:
+```
+ls
+```
+you will see a folder names `backup` in current folder
+
+finally download the backup file
+```
+pwd
+```
+this will show the current path as `current_path` for example
+
+then find the setting button at top right corner, and click "Download File", then input `current_path/backup.tar`
+
 
 3. keep your credential files in an offline secure place
