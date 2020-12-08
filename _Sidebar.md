@@ -1,6 +1,6 @@
 [Home](Home)
 
-## Kratos v0.15.2
+## Kratos v0.16.3
 
 [Set Up Instructions](Kratos-Fullnode-Set-Up-Instructions-v0.15.2)
 
