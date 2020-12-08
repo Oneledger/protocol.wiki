@@ -16,15 +16,17 @@ cd $OLDATA
 2. Clean the old data just following below commands one by one.
 
 ```
-- rm -rf $OLDATA/nodedata/*.db
+- rm genesis.json
 
-- rm -rf $OLDATA/consensus/data/*.db
+- rm -rf nodedata/*.db
 
-- rm -rf $OLDATA/consensus/data/cs.wal
+- rm -rf consensus/data/*.db
 
-- rm -rf $OLDATA/consensus.log
+- rm -rf consensus/data/cs.wal
 
-- rm -rf $OLDATA/fullnode.log
+- rm consensus.log
+
+- rm fullnode.log
 
 - chdir=$OLDATA/consensus/data/
 
@@ -37,20 +39,26 @@ cd $OLDATA
 EOF
 ```
 
-3. Now delete the old binary files, go to your binary folder, $PATH should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
+3. Get the genesis file.
+
+```
+wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json
+```
+
+4. Now delete the old binary files, go to your binary folder, $PATH should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
 
 ```
 cd $PATH
 ```
 
-4. Run below commands to remove old binary files.
+5. Run below commands to remove old binary files.
 
 ```
 - rm olfullnode
 - rm olclient
 ```
 
-5. Get the latest version binary files.
+6. Get the latest version binary files.
 
 ```
 wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olclient
@@ -59,7 +67,7 @@ chmod +x olclient
 chmod +x olfullnode
 ```
 
-6. Now start the olfullnode and check the process.
+7. Now start the olfullnode and check the process.
 
 ```
 cd $OLDATA
