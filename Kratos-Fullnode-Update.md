@@ -39,9 +39,10 @@ cd $OLDATA
 EOF
 ```
 
-3. Get the genesis file.
+3. Get the genesis file to your node folder.
 
 ```
+cd $OLDATA
 wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json
 ```
 
