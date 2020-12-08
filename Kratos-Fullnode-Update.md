@@ -13,7 +13,7 @@ For instructions please follow this [link](https://github.com/Oneledger/protocol
 cd $OLDATA
 ```
 
-2. Now clean the old data just following below commands.
+2. Now clean the old data just following below commands one by one.
 
 ```
 - rm -rf $OLDATA/nodedata/*.db
@@ -37,4 +37,5 @@ cd $OLDATA
 EOF
 ```
 
-3.
+3. Now delete the old binary files, go to your binary folder, $PATH should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions-v0.15.2](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
+
