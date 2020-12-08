@@ -2,7 +2,7 @@
 
 > Your fullnode is running, and you want to shut down it for a period of time(e.g. for updating deployment)
 
-If your Fullnode is running in GCP image or Docker, please add `sudo` before commands in this tutorial
+If your Fullnode is running in GCP image or Docker, please add `sudo` before commands in this tutorial, and DO NOT SHUT DOWN the gcp machine/image!
 
 ## Kill the olfullnode process
 
