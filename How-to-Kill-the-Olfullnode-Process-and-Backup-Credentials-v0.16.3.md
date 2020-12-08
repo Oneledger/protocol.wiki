@@ -108,9 +108,16 @@ after this step, see if the files are there:
 ```
 ls
 ```
-you will see a folder names `olbackup` in current folder, inside this `olbackup`, the file struture will be this:
+you will see a folder names `olbackup` in current folder, inside this `olbackup`, the file struture will be similar to below:
 ```
-
+├── config
+│   ├── addrbook.json
+│   ├── genesis.json
+│   ├── node_key.json
+│   ├── priv_validator_key.json
+│   └── priv_validator_key_ecdsa.json
+└── keystore
+    └── OL_2020-09-11T17:39:36.888996000EDT_0lt2dfd011ba5e3c8186c76bec7dc09ca04d3d2bd59
 ```
 
 finally download the backup file
