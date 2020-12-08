@@ -16,15 +16,15 @@ cd $OLDATA
 2. Now clean the old data just following below commands.
 
 ```
-* rm -rf $OLDATA/nodedata/*.db
-* rm -rf $OLDATA/consensus/data/*.db
-* rm -rf $OLDATA/consensus/data/cs.wal
-* rm -rf $OLDATA/consensus.log
-* rm -rf $OLDATA/fullnode.log
+**  rm -rf $OLDATA/nodedata/*.db
+**  rm -rf $OLDATA/consensus/data/*.db
+**  rm -rf $OLDATA/consensus/data/cs.wal
+**  rm -rf $OLDATA/consensus.log
+**  rm -rf $OLDATA/fullnode.log
 
-* chdir=$OLDATA/consensus/data/
+**  chdir=$OLDATA/consensus/data/
 
-* cat > priv_validator_state.json <<EOF
+**  cat > priv_validator_state.json <<EOF
 {
   "height": "0",
   "round": "0",
