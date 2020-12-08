@@ -33,6 +33,7 @@ cd consensus/data/
 
 also the command below(copy everything from `cat` to `EOF`)
 
+```
 cat > priv_validator_state.json <<EOF
 {
   "height": "0",
