@@ -39,7 +39,7 @@ The previous result that contains `/some_path/olfullnode node ...` should be gon
 ## Backup Your Credential
 
 **This is highly recommended whenever you shutdown the fullnode**
-1. go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions-v0.15.2](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.15.2)
+1. go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions-v0.16.3](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
 
 ```
 cd $OLDATA
