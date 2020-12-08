@@ -1,0 +1,38 @@
+## Summary
+This document explains how to update and setup an existing OneLedger Fullnode to latest version for the Kratos Mainnet.
+
+
+## Kill olfullnode Process and take Backup
+For instructions please follow this [link](https://github.com/Oneledger/protocol/wiki/How-to-Kill-the-Olfullnode-Process-and-Backup-Credentials-v0.16.3)
+
+
+## Create clean script to clean old data
+1. go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions-v0.15.2](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.15.2)
+
+```
+cd $OLDATA
+```
+
+2. create a clean script as shown below
+
+```
+sudo vi clean.sh (Add below content)
+
+#!/bin/bash
+
+echo "cleaning node directory"
+rm -rf $OLDATA/nodedata/*.db
+rm -rf $OLDATA/consensus/data/*.db
+rm -rf $OLDATA/consensus/data/cs.wal
+rm -rf $OLDATA/consensus.log
+rm -rf $OLDATA/fullnode.log
+
+chdir=$OLDATA/consensus/data/
+cat > priv_validator_state.json <<EOF
+{
+  "height": "0",
+  "round": "0",
+  "step": 0
+}
+EOF
+```
