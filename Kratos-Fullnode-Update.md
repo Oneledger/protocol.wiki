@@ -15,8 +15,10 @@ cd $OLDATA
 
 2. Clean the old data just following below commands one by one.
 
+If your Fullnode is running in GCP image or Docker, please add `sudo` before `rm` and `cat`
+
 ```
-rm genesis.json
+rm -f genesis.json
 
 rm -rf nodedata/*.db
 
@@ -24,14 +26,14 @@ rm -rf consensus/data/*.db
 
 rm -rf consensus/data/cs.wal
 
-rm consensus.log
-
-rm fullnode.log
-
+rm -f *.log
+```
+then go to this folder
+```
 cd consensus/data/
 ```
 
-also the command below(copy everything from `cat` to `EOF`)
+run the command below(copy the whole thing from `cat` to `EOF`)
 
 ```
 cat > priv_validator_state.json <<EOF
@@ -42,8 +44,21 @@ cat > priv_validator_state.json <<EOF
 }
 EOF
 ```
+and check if the change is made:
+```
+cat priv_validator_state.json
+```
+the result should be exactly same as below:
+```
+{
+  "height": "0",
+  "round": "0",
+  "step": 0
+}
+```
 
 3. Get the genesis file to your node folder.
+If your Fullnode is running in GCP image or Docker, please add `sudo` before `wget`
 
 ```
 cd $OLDATA
