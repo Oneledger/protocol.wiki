@@ -28,12 +28,24 @@ rm -rf consensus/data/cs.wal
 
 rm -f *.log
 ```
+let's check what current folder looks like:
+```
+ls
+```
+the result should be exactly same as below:
+```
+config.toml  consensus  nodedata
+```
 then go to this folder
 ```
 cd consensus/data/
 ```
 
-run the command below(copy the whole thing from `cat` to `EOF`)
+```
+sudo chmod 777 priv_validator_state.json
+```
+
+and run the command below(copy the whole thing from `cat` to the bottom `EOF`)
 
 ```
 cat > priv_validator_state.json <<EOF
