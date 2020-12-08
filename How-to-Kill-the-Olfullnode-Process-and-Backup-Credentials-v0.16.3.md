@@ -72,12 +72,20 @@ sudo cp -r consensus/config ~/olbackup
 if there is `keystore` folder under `$OLDATA`:
 
 ```
-cp -r keystore ~/olbackup
+sudo cp -r keystore ~/olbackup
 ```
 
 ```
 cd ~
 ```
+
+change the permission of the backup folder
+
+```
+sudo chmod -R 777 olbackup
+```
+
+compress the backup to a file
 
 ```
 tar -cvf backup.tar olbackup
@@ -100,7 +108,10 @@ after this step, see if the files are there:
 ```
 ls
 ```
-you will see a folder names `olbackup` in current folder
+you will see a folder names `olbackup` in current folder, inside this `olbackup`, the file struture will be this:
+```
+
+```
 
 finally download the backup file
 ```
