@@ -28,7 +28,7 @@ cd $OLDATA
 
 - rm fullnode.log
 
-- chdir=$OLDATA/consensus/data/
+- cd consensus/data/
 
 - cat > priv_validator_state.json <<EOF
 {
