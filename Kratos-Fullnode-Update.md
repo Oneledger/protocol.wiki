@@ -107,6 +107,7 @@ ls | grep olfullnode
 ls | grep olclient
 ```
 both commands should have no result like below:
+
 ![](https://i.imgur.com/dM18979.png)
 
 ## Get the latest version of binary files and start fullnode
@@ -124,6 +125,7 @@ let's check the result:
 ls -l
 ```
 the result will contain all files in this folder, we are looking for `olfullnode` and `olclient`, they should be among the files, and the marked field should be exact same:
+
 ![](https://i.imgur.com/W7jWhfk.png)
 
 2. Check the md5 of the binaries
