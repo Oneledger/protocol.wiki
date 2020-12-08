@@ -4,7 +4,7 @@
 
 If your Fullnode is running in GCP image or Docker, please add `sudo` before commands in this tutorial
 
-## Shut Down the Fullnode
+## Kill the olfullnode process
 
 1. check if your fullnode is running
 
@@ -17,7 +17,7 @@ if you see the result similar to below, then proceed to next step:
 > For different environment the result structure may be different, what we need is the process number in this step
 
 ```
-username    6419  ...... /path/olfullnode node ......
+username    6419  ...... /some_path/olfullnode node ......
 ```
 
 2. kill the fullnode
@@ -36,7 +36,7 @@ after 1 to 2 seconds, run command below:
 ps aux | grep olfullnode
 ```
 
-The previous result that contains `/path/olfullnode node` should be gone
+The previous result that contains `/some_path/olfullnode node` should be gone
 
 ## Backup Your Credential
 
@@ -52,13 +52,13 @@ cd $OLDATA
 2.1 if your node is in a local machine
 
 ```
-cp -r consensus/config path_to_destination_folder
+cp -r consensus/config PATH_TO_DESTINATION_FOLDER
 ```
 
 if there is `keystore` folder under `$OLDATA`:
 
 ```
-cp -r keystore path_to_destination_folder
+cp -r keystore PATH_TO_DESTINATION_FOLDER
 ```
 
 2.2 if your node is in gcp
