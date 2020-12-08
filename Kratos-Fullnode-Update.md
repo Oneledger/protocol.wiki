@@ -13,14 +13,9 @@ For instructions please follow this [link](https://github.com/Oneledger/protocol
 cd $OLDATA
 ```
 
-2. create a clean script as shown below
+2. Now clean the old data just following below commands.
 
 ```
-sudo vi clean.sh (Add below content)
-
-#!/bin/bash
-
-echo "cleaning node directory"
 rm -rf $OLDATA/nodedata/*.db
 rm -rf $OLDATA/consensus/data/*.db
 rm -rf $OLDATA/consensus/data/cs.wal
@@ -36,3 +31,5 @@ cat > priv_validator_state.json <<EOF
 }
 EOF
 ```
+
+3.
