@@ -37,7 +37,7 @@ cd $OLDATA
 EOF
 ```
 
-3. Now delete the old binary files, go to your binary folder, $PATH should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions-v0.16.3](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
+3. Now delete the old binary files, go to your binary folder, $PATH should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
 
 ```
 cd $PATH
