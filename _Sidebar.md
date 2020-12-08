@@ -4,6 +4,8 @@
 
 [Set Up Instructions](Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
 
+[Updating Kratos Fullnode to Latest Version](Kratos-Fullnode-Update)
+
 [Account & Transfer](Kratos-Account-&-Transfer-Tutorial-v0.16.3)
 
 [Validator & Staking](Kratos-Validator-&-Staking-Tutorial-v0.16.3)
