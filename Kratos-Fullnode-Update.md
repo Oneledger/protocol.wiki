@@ -16,21 +16,24 @@ cd $OLDATA
 2. Clean the old data just following below commands one by one.
 
 ```
-- rm genesis.json
+rm genesis.json
 
-- rm -rf nodedata/*.db
+rm -rf nodedata/*.db
 
-- rm -rf consensus/data/*.db
+rm -rf consensus/data/*.db
 
-- rm -rf consensus/data/cs.wal
+rm -rf consensus/data/cs.wal
 
-- rm consensus.log
+rm consensus.log
 
-- rm fullnode.log
+rm fullnode.log
 
-- cd consensus/data/
+cd consensus/data/
+```
 
-- cat > priv_validator_state.json <<EOF
+also the command below(copy everything from `cat` to `EOF`)
+
+cat > priv_validator_state.json <<EOF
 {
   "height": "0",
   "round": "0",
