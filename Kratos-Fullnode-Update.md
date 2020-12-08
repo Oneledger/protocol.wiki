@@ -146,8 +146,14 @@ deeba93c41194645f387eda3576e02e5  olclient
 ```
 
 3. Check the binary version
-
-
+```
+olfullnode version
+```
+the result should be exactly same as below:
+```
+Protocol version: v0.16.3-kratos+Protocol
+Olfullnode version: v0.16.3-kratos+Fullnode
+```
 
 4. Now start the olfullnode and check the process.
 
