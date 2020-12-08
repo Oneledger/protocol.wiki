@@ -6,7 +6,7 @@ This document explains how to update and setup an existing OneLedger Fullnode to
 For instructions please follow this [link](https://github.com/Oneledger/protocol/wiki/How-to-Kill-the-Olfullnode-Process-and-Backup-Credentials-v0.16.3)
 
 
-## Create clean script to clean old data
+## Clean the old data
 1. go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
 
 ```
