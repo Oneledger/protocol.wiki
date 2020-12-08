@@ -134,7 +134,7 @@ md5sum olfullnode
 ```
 the result should be exactly same to: 
 ```
-c46b65fcce259e2511aa68dd539fab87  olfullnode
+9618d6b48d6e34406f7532bea2c80708  olfullnode
 ```
 and check the other one
 ```
@@ -142,10 +142,11 @@ md5sum olclient
 ```
 the result should be exactly same to: 
 ```
-3dffee6da4b901d0e5f3fc2d81e4926d  olclient
+deeba93c41194645f387eda3576e02e5  olclient
 ```
 
 3. Check the binary version
+
 
 
 4. Now start the olfullnode and check the process.
