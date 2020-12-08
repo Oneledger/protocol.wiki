@@ -13,7 +13,7 @@ For instructions please follow this [link](https://github.com/Oneledger/protocol
 cd $OLDATA
 ```
 
-2. Now clean the old data just following below commands one by one.
+2. Clean the old data just following below commands one by one.
 
 ```
 - rm -rf $OLDATA/nodedata/*.db
@@ -49,4 +49,22 @@ cd $PATH
 - rm olfullnode
 - rm olclient
 ```
+
+5. Get the latest version binary files.
+
+```
+wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olfullnode
+chmod +x olclient
+chmod +x olfullnode
+```
+
+6. Now start the olfullnode and check the process.
+
+```
+cd $OLDATA
+sudo service olfullnode start
+sudo service olfullnode status
+```
+
 
