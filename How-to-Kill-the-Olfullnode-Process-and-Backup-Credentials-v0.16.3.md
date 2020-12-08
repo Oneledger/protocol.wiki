@@ -122,6 +122,9 @@ you will see a folder names `olbackup` in current folder, inside this `olbackup`
 
 finally download the backup file
 ```
+cd ~
+```
+```
 pwd
 ```
 this will show the current path as `current_path` for example
