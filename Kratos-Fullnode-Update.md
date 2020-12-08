@@ -108,7 +108,8 @@ ls | grep olclient
 ```
 both command should have NO result
 
-5. Get the latest version binary files.
+## Get the latest version of binary files and start fullnode
+1. Get the latest version binary files.
 
 > If your Fullnode is running in GCP image or Docker, please add `sudo` before `wget` and `chmod`
 ```
@@ -124,7 +125,7 @@ ls -l
 the result will contain all files in this folder, we are looking for `olfullnode` and `olclient`, they should be among the files, and the marked field should be exact same:
 ![](https://i.imgur.com/W7jWhfk.png)
 
-6. Check the md5 of the binaries
+2. Check the md5 of the binaries
 ```
 md5sum olfullnode
 ```
@@ -141,10 +142,10 @@ the result should be exactly same to:
 3dffee6da4b901d0e5f3fc2d81e4926d  olclient
 ```
 
-8. Check the binary version
+3. Check the binary version
 
 
-9. Now start the olfullnode and check the process.
+4. Now start the olfullnode and check the process.
 
 ```
 cd $OLDATA
