@@ -16,16 +16,14 @@ if you see the result similar to below, then proceed to next step:
 
 > For different environment the result structure may be different, what we need is the process number in this step
 
-```
-username    6419  ...... /some_path/olfullnode node ......
-```
+![](https://i.imgur.com/nfVCXWA.png)
 
-2. kill the fullnode
+2. kill the fullnode process
 
-Use the process number from last step, which is `6419` in this case:
+Use the process number from last step that has a description of `/some_path/olfullnode node ...`, which is `10870` in this case:
 
 ```
-kill 6419
+kill 10870
 ```
 
 3. re-check if your fullnode is running
@@ -36,7 +34,7 @@ after 1 to 2 seconds, run command below:
 ps aux | grep olfullnode
 ```
 
-The previous result that contains `/some_path/olfullnode node` should be gone
+The previous result that contains `/some_path/olfullnode node ...` should be gone
 
 ## Backup Your Credential
 
