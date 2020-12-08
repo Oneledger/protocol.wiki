@@ -15,7 +15,7 @@ cd $OLDATA
 
 2. Clean the old data just following below commands one by one.
 
-If your Fullnode is running in GCP image or Docker, please add `sudo` before `rm` and `cat`
+> If your Fullnode is running in GCP image or Docker, please add `sudo` before `rm` and `cat`
 
 ```
 rm -f genesis.json
@@ -70,36 +70,81 @@ the result should be exactly same as below:
 ```
 
 3. Get the genesis file to your node folder.
-If your Fullnode is running in GCP image or Docker, please add `sudo` before `wget`
+
+> If your Fullnode is running in GCP image or Docker, please add `sudo` before `wget`
 
 ```
 cd $OLDATA
 wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json
 ```
 
-4. Now delete the old binary files, go to your binary folder, $PATH should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
+4. Now delete the old binary files
 
 ```
-cd $PATH
+which olfullnode
+```
+the result will be similar to below:
+```
+/SOME_PATH/olfullnode
+```
+go to your binary folder
+```
+cd /SOME_PATH
 ```
 
-5. Run below commands to remove old binary files.
+Run below commands to remove old binary files.
+
+> If your Fullnode is running in GCP image or Docker, please add `sudo` before `rm`
 
 ```
-- rm olfullnode
-- rm olclient
+rm olfullnode
+rm olclient
 ```
 
-6. Get the latest version binary files.
+and check the result:
+```
+ls | grep olfullnode
+ls | grep olclient
+```
+both command should have NO result
 
+5. Get the latest version binary files.
+
+> If your Fullnode is running in GCP image or Docker, please add `sudo` before `wget` and `chmod`
 ```
 wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olclient
 wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
+let's check the result:
+```
+ls -l
+```
+the result will contain all files in this folder, we are looking for `olfullnode` and `olclient`, they should be among the files, and the marked field should be exact same:
+![](https://i.imgur.com/W7jWhfk.png)
 
-7. Now start the olfullnode and check the process.
+6. Check the md5 of the binaries
+```
+md5sum olfullnode
+```
+the result should be exactly same to: 
+```
+c46b65fcce259e2511aa68dd539fab87  olfullnode
+```
+and check the other one
+```
+md5sum olclient
+```
+the result should be exactly same to: 
+```
+3dffee6da4b901d0e5f3fc2d81e4926d  olclient
+```
+
+8. Check the binary version
+
+
+9. Now start the olfullnode and check the process.
 
 ```
 cd $OLDATA
