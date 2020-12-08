@@ -106,7 +106,8 @@ and check the result:
 ls | grep olfullnode
 ls | grep olclient
 ```
-both command should have NO result
+both commands should have no result like below:
+![](https://i.imgur.com/dM18979.png)
 
 ## Get the latest version of binary files and start fullnode
 1. Get the latest version binary files.
