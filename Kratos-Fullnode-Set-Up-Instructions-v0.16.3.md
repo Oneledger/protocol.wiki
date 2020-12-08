@@ -17,8 +17,8 @@ sudo timedatectl set-timezone UTC
 ```
 2. Download the binaries
 ```
-wget https://github.com/Oneledger/protocol/releases/download/v0.15.2/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.15.2/olfullnode
+wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
@@ -45,14 +45,14 @@ md5sum olfullnode
 ```
 should get
 ```
- 19471656d433a2e79a1879282424338a  olfullnode
+ c46b65fcce259e2511aa68dd539fab87  olfullnode
 ```
 ```
 md5sum olclient 
 ```
 should get 
 ```
- bfecfa151f2b13a8abd53a7509dc9b84  olclient
+ 3dffee6da4b901d0e5f3fc2d81e4926d  olclient
 ```
 
 5. Initialize the node 
@@ -100,7 +100,7 @@ There are two ways to do this, either of them works
     Type=simple
     #User=alertmanager
     #Group=alertmanager
-    ExecStart=/PATH/TO/olfullnode node --root /PATH/TO/OLDATA > /PATH/TO/OLDATA/fullnode.log &
+    ExecStart=/PATH/TO/olfullnode node --root /PATH/TO/OLDATA >> /PATH/TO/OLDATA/fullnode.log &
 
     #Restart=on-failure
 
@@ -236,7 +236,7 @@ sudo apt-get install docker-ce
 3. Now pull Kratos Fullnode docker image from dockerhub.
 
 ```
-sudo docker pull oneledgertech/kratos:v0.15.2
+sudo docker pull oneledgertech/kratos:v0.16.3
 ```
 
 4. List out docker images
@@ -247,7 +247,7 @@ sudo docker images
 The result will be similar to the below
 ```
 REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
-oneledgertech/kratos   v0.15.2             e20d8d1abd0a        20 hours ago        971MB
+oneledgertech/kratos   v0.16.3             e20d8d1abd0a        20 hours ago        971MB
 ```
 
 5. Now run the docker image to start kratos Fullnode inside a docker container, "image-id" can be found in the above result, use available port(in this case we are using 8000 port)
