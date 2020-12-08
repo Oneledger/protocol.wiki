@@ -62,11 +62,11 @@ cp -r keystore PATH_TO_DESTINATION_FOLDER
 2.2 if your node is in gcp
 
 ```
-mkdir ~/backup
+mkdir ~/olbackup
 ```
 
 ```
-sudo cp -r consensus/config ~/backup
+sudo cp -r consensus/config ~/olbackup
 ```
 
 if there is `keystore` folder under `$OLDATA`:
