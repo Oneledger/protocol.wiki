@@ -134,7 +134,7 @@ the result will contain all files in this folder, we are looking for `olfullnode
 ```
 md5sum olfullnode
 ```
-the result should be exact same to: 
+the result should be exact same as: 
 ```
 9618d6b48d6e34406f7532bea2c80708  olfullnode
 ```
@@ -142,7 +142,7 @@ and check the other one
 ```
 md5sum olclient
 ```
-the result should be exact same to: 
+the result should be exact same as: 
 ```
 deeba93c41194645f387eda3576e02e5  olclient
 ```
@@ -180,9 +180,9 @@ Go to [kratos explorer](https://kratos.oneledger.network/), check out the curren
 
 Use `olclient validatorset` command to see the block height showing on this node
 
-⚠️Make sure these two heights are same before you send Mainnet OLT token to any account on this node!
+⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!
 
-6. Validate validator status
+6. Validate validator status(if you are a validator, please follow this step)
 > If your node is running in GCP image or Docker, please add `sudo` before `olclient`
 
 find your node in the list of validators from the result of last step
@@ -198,3 +198,9 @@ Name YOUR_NAME
 Staking YOUR_STAKING
 ```
 make sure the `Active` is true, and `Frozen` is false
+
+if `Frozen` is True:
+    run release command:
+    ```
+    
+    ```
