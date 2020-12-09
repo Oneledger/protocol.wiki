@@ -169,7 +169,9 @@ Use `olclient validatorset` command to see the block height showing on this node
 
 ⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!
 
-3. Validate validator status(if you are a validator, please follow this step)
+
+## If you are a validator, please follow this step
+### Validate validator status
 > If your node is running in GCP image or Docker, please add `sudo` before `olclient`
 
 find your node in the list of validators from the result of last step
