@@ -1,6 +1,6 @@
 > This tutorial applies to the below scenario you may find yourself in:
 
-> Your fullnode is running, and you want to shut down it for a period of time(e.g. for updating deployment)
+> Your fullnode is running, and you want to kill the process for a period of time(e.g. for updating deployment)
 
 If your Fullnode is running in GCP image or Docker, please add `sudo` before commands in this tutorial, and DO NOT SHUT DOWN the gcp machine/image!
 
@@ -38,7 +38,7 @@ The previous result that contains `/some_path/olfullnode node ...` should be gon
 
 ## Backup Your Credential
 
-**This is highly recommended whenever you shutdown the fullnode**
+**This is highly recommended whenever you kill the fullnode**
 1. go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
 
 ```
