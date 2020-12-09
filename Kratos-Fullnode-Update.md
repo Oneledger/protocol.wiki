@@ -163,4 +163,19 @@ sudo service olfullnode start
 sudo service olfullnode status
 ```
 
+5. Validate node status
+> If your Fullnode is running in GCP image or Docker, please add `sudo` before `olclient`
+
+Go to [kratos explorer](https://kratos.oneledger.network/), check out the current block height
+
+Use `olclient validatorset` command to see the block height showing on this node
+
+⚠️Make sure these two heights are same before you send Mainnet OLT token to any account on this node!
+
+6. Validate validator status
+find your node in the list of validators from the result of last step
+- if you don't know which one is your node:
+```
+olclient list
+```
 
