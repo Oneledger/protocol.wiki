@@ -160,7 +160,15 @@ Olfullnode version: v0.16.3-kratos+Fullnode
 ```
 cd $OLDATA
 sudo service olfullnode start
-sudo service olfullnode status
+sudo olfullnode status
+```
+the result will be similar to below(ip and ports may be different, we are looking for `Looks all good`)
+```
+2020/12/09 14:39:42 Profiling listen to: [::]:32883
+RPC Port: 26604 on 10.142.0.3  ✓
+P2P Port: 26605 on 10.142.0.3  ✓
+SDK Port: 26606 on 10.142.0.3  ✓
+✓ Looks all good ✓
 ```
 
 5. Validate node status
