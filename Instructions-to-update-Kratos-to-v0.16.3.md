@@ -24,7 +24,7 @@ and run
 ```
 ls
 ```
-the files `olclean.sh` and `olcheck.sh` will appear in the folder
+the files `olclean.sh`, `olcheck.sh` and `priv_validator_state.json` will appear in the folder
 
 ```
 config.toml  consensus  consensus.log  nodedata  olcheck.sh  olclean.sh  priv_validator_state.json
