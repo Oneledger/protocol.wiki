@@ -13,60 +13,33 @@ For instructions please follow this [link](https://github.com/Oneledger/protocol
 cd $OLDATA
 ```
 
-2. Clean the old data just following below commands one by one.
-
-> If your node is running in GCP image or Docker, please add `sudo` before `rm` and `cat`
-
+2. Clean the old data
+> If your node is running in GCP image or Docker, please add `sudo` before `chmod`, `mv` and `wget`
 ```
-rm -f genesis.json
-
-rm -rf nodedata/*.db
-
-rm -rf consensus/data/*.db
-
-rm -rf consensus/data/cs.wal
-
-rm -f *.log
+wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/olclean.sh
+wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/olcheck.sh
+wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/priv_validator_state.json
 ```
-let's check what current folder looks like:
+and run
 ```
 ls
 ```
-the result should be exact same as below:
+the files `olclean.sh` and `olcheck.sh` will appear in the folder
+
 ```
-config.toml  consensus  nodedata
-```
-then go to this folder
-```
-cd consensus/data/
+config.toml  consensus  consensus.log  nodedata  olcheck.sh  olclean.sh  priv_validator_state.json
 ```
 
 ```
-sudo chmod 777 priv_validator_state.json
+chmod +x ol*
 ```
 
-and run the command below(copy the whole thing from `cat` to the bottom `EOF`)
+```
+sudo ./olclean.sh
+```
 
 ```
-cat > priv_validator_state.json <<EOF
-{
-  "height": "0",
-  "round": "0",
-  "step": 0
-}
-EOF
-```
-and check if the change is made:
-```
-cat priv_validator_state.json
-```
-the result should be exact same as below:
-```
-{
-  "height": "0",
-  "round": "0",
-  "step": 0
-}
+mv priv_validator_state.json consensus/data
 ```
 
 3. Get the genesis file to your node folder.
@@ -74,7 +47,6 @@ the result should be exact same as below:
 > If your node is running in GCP image or Docker, please add `sudo` before `wget`
 
 ```
-cd $OLDATA
 wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json
 ```
 
@@ -157,7 +129,16 @@ Protocol version: v0.16.3-kratos+Protocol
 Olfullnode version: v0.16.3-kratos+Fullnode
 ```
 
-4. Now start the olfullnode and check the process.
+4. And do a final check before start the node
+```
+cd $OLDATA
+```
+
+```
+./olcheck.sh
+```
+
+5. Now start the olfullnode and check the process.
 
 ```
 cd $OLDATA
@@ -173,7 +154,7 @@ SDK Port: 26606 on 10.142.0.3  ✓
 ✓ Looks all good ✓
 ```
 
-5. Validate node status
+6. Validate node status
 > If your node is running in GCP image or Docker, please add `sudo` before `olclient`
 
 Go to [kratos explorer](https://kratos.oneledger.network/), check out the current block height
@@ -182,7 +163,7 @@ Use `olclient validatorset` command to see the block height showing on this node
 
 ⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!
 
-6. Validate validator status(if you are a validator, please follow this step)
+7. Validate validator status(if you are a validator, please follow this step)
 > If your node is running in GCP image or Docker, please add `sudo` before `olclient`
 
 find your node in the list of validators from the result of last step
