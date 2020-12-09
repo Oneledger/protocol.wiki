@@ -1,5 +1,5 @@
 ## Summary
-This document explains how to update and setup an existing OneLedger Fullnode to latest version for the Kratos Mainnet.
+This document explains how to update and setup an existing OneLedger node to latest version for the Kratos Mainnet.
 
 
 ## Kill olfullnode Process and take Backup
