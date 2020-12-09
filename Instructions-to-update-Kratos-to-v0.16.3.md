@@ -15,7 +15,7 @@ cd $OLDATA
 
 2. Clean the old data just following below commands one by one.
 
-> If your Fullnode is running in GCP image or Docker, please add `sudo` before `rm` and `cat`
+> If your node is running in GCP image or Docker, please add `sudo` before `rm` and `cat`
 
 ```
 rm -f genesis.json
@@ -71,7 +71,7 @@ the result should be exact same as below:
 
 3. Get the genesis file to your node folder.
 
-> If your Fullnode is running in GCP image or Docker, please add `sudo` before `wget`
+> If your node is running in GCP image or Docker, please add `sudo` before `wget`
 
 ```
 cd $OLDATA
@@ -94,7 +94,7 @@ cd /SOME_PATH
 
 Run below commands to remove old binary files.
 
-> If your Fullnode is running in GCP image or Docker, please add `sudo` before `rm`
+> If your node is running in GCP image or Docker, please add `sudo` before `rm`
 
 ```
 rm olfullnode
@@ -113,7 +113,9 @@ both commands should have no result like below:
 ## Get the latest version of binary files and start fullnode
 1. Get the latest version binary files.
 
-> If your Fullnode is running in GCP image or Docker, please add `sudo` before `wget` and `chmod`
+todo same folder
+
+> If your node is running in GCP image or Docker, please add `sudo` before `wget` and `chmod`
 ```
 wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olclient
 wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olfullnode
@@ -172,7 +174,7 @@ SDK Port: 26606 on 10.142.0.3  ✓
 ```
 
 5. Validate node status
-> If your Fullnode is running in GCP image or Docker, please add `sudo` before `olclient`
+> If your node is running in GCP image or Docker, please add `sudo` before `olclient`
 
 Go to [kratos explorer](https://kratos.oneledger.network/), check out the current block height
 
@@ -181,7 +183,7 @@ Use `olclient validatorset` command to see the block height showing on this node
 ⚠️Make sure these two heights are same before you send Mainnet OLT token to any account on this node!
 
 6. Validate validator status
-> If your Fullnode is running in GCP image or Docker, please add `sudo` before `olclient`
+> If your node is running in GCP image or Docker, please add `sudo` before `olclient`
 
 find your node in the list of validators from the result of last step
 
