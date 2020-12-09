@@ -44,10 +44,14 @@ mv priv_validator_state.json consensus/data
 
 3. Get the genesis file to your node folder.
 
-> If your node is running in GCP image or Docker, please add `sudo` before `wget`
+> If your node is running in GCP image or Docker, please add `sudo` before `wget` and `mv`
 
 ```
 wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json
+```
+
+```
+mv genesis.json consensus/config
 ```
 
 4. Now delete the old binary files
