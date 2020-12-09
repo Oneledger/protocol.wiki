@@ -82,8 +82,8 @@ both commands should have no result like below:
 
 ![](https://i.imgur.com/dM18979.png)
 
-## Get the latest version of binary files and start fullnode
-1. Get the latest version binary files.
+## Get the latest version of binary files
+1. Get binary files.
 
 todo same folder
 
@@ -138,7 +138,8 @@ cd $OLDATA
 ./olcheck.sh
 ```
 
-5. Now start the olfullnode and check the process.
+## Start the node
+1. Now start the olfullnode and check the process.
 
 ```
 cd $OLDATA
@@ -154,7 +155,7 @@ SDK Port: 26606 on 10.142.0.3  ✓
 ✓ Looks all good ✓
 ```
 
-6. Validate node status
+2. Validate node status
 > If your node is running in GCP image or Docker, please add `sudo` before `olclient`
 
 Go to [kratos explorer](https://kratos.oneledger.network/), check out the current block height
@@ -163,7 +164,7 @@ Use `olclient validatorset` command to see the block height showing on this node
 
 ⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!
 
-7. Validate validator status(if you are a validator, please follow this step)
+3. Validate validator status(if you are a validator, please follow this step)
 > If your node is running in GCP image or Docker, please add `sudo` before `olclient`
 
 find your node in the list of validators from the result of last step
