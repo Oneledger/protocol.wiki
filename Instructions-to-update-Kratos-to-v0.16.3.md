@@ -85,7 +85,7 @@ both commands should have no result like below:
 ## Get the latest version of binary files
 1. Get binary files.
 
-todo same folder
+we are still in the same folder as in last step
 
 > If your node is running in GCP image or Docker, please add `sudo` before `wget` and `chmod`
 ```
@@ -176,7 +176,7 @@ Frozen false
 Address 0ltxxx...
 StakeAddress 0lteyyy...
 Power YOUR_POWER
-Name YOUR_NAME
+Name YOUR_NODE_NAME
 Staking YOUR_STAKING
 ```
 make sure the `Active` is true, and `Frozen` is false
