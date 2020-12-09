@@ -4,7 +4,7 @@
 
 [Set Up Instructions](Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
 
-[Updating Kratos Fullnode to Latest Version v0.16.3](Kratos-Fullnode-Update-v0.16.3)
+[Instructions-to-update-Kratos-to-v0.16.3](Instructions-to-update-Kratos-to-v0.16.3)
 
 [Account & Transfer](Kratos-Account-&-Transfer-Tutorial-v0.16.3)
 
