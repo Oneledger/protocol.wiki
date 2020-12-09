@@ -98,7 +98,7 @@ let's check the result:
 ```
 ls -l
 ```
-the result will contain all files in this folder, we are looking for `olfullnode` and `olclient`, they should be among the files, and the marked field should be exact same:
+the result will contain all files in this folder, we are looking for `olfullnode` and `olclient`, they should be among the files, and the marked field should be exactly same:
 
 ![](https://i.imgur.com/W7jWhfk.png)
 
@@ -106,7 +106,7 @@ the result will contain all files in this folder, we are looking for `olfullnode
 ```
 md5sum olfullnode
 ```
-the result should be exact same as: 
+the result should be exactly same as: 
 ```
 9618d6b48d6e34406f7532bea2c80708  olfullnode
 ```
@@ -114,7 +114,7 @@ and check the other one
 ```
 md5sum olclient
 ```
-the result should be exact same as: 
+the result should be exactly same as: 
 ```
 deeba93c41194645f387eda3576e02e5  olclient
 ```
@@ -123,7 +123,7 @@ deeba93c41194645f387eda3576e02e5  olclient
 ```
 olfullnode version
 ```
-the result should be exact same as below:
+the result should be exactly same as below:
 ```
 Protocol version: v0.16.3-kratos+Protocol
 Olfullnode version: v0.16.3-kratos+Fullnode
@@ -137,6 +137,11 @@ cd $OLDATA
 ```
 ./olcheck.sh
 ```
+
+the result should be similar to below:
+
+note that the version(v0.16.3) and md5 should be exactly same
+![](https://i.imgur.com/UvK0qSU.png)
 
 ## Start the node
 1. Now start the olfullnode and check the process.
