@@ -13,8 +13,8 @@ There are 3 ways to setup OneLedger chronos Fullnode:
 This document is drafted based on Ubuntu 18.04,
 1. Download the binaries
 ```
-wget https://github.com/Oneledger/protocol/releases/download/v0.16.1/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.16.1/olfullnode
+wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
@@ -41,14 +41,14 @@ md5sum olfullnode
 ```
 should get
 ```
- 072783af45f2bde61e53dca92502449f  olfullnode
+ 9618d6b48d6e34406f7532bea2c80708  olfullnode
 ```
 ```
 md5sum olclient 
 ```
 should get 
 ```
- 145174e8595a4260de3b8a434cad7552  olclient
+ deeba93c41194645f387eda3576e02e5  olclient
 ```
 
 4. Initialize the node 
@@ -201,7 +201,7 @@ sudo apt-get install docker-ce
 2. Now pull chronos Fullnode docker image from dockerhub.
 
 ```
-docker pull oneledgertech/chronos:v0.16.1
+docker pull oneledgertech/chronos:v0.16.3
 ```
 
 3. List out docker images
@@ -212,7 +212,7 @@ docker images
 The result will be similar to the below
 ```
 REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
-oneledgertech/chronos   v0.16.1             e20d8d1abd0a        20 hours ago        971MB
+oneledgertech/chronos   v0.16.3             e20d8d1abd0a        20 hours ago        971MB
 ```
 
 4. Now run the docker image to start chronos Fullnode inside a docker container, "image-id" can be found in the above result
@@ -230,7 +230,7 @@ The result will be similar to the below
 
 ```
 CONTAINER ID        IMAGE                   COMMAND                  CREATED             STATUS              PORTS     NAMES
-524a3351778f        chronos:v0.16.1            "/bin/bash"   1 min ago         Up 1 min          0.0.0.0:80->8080/tcp  chronos
+524a3351778f        chronos:v0.16.3            "/bin/bash"   1 min ago         Up 1 min          0.0.0.0:80->8080/tcp  chronos
 ```
 
 6. Now connect to docker container, "Container-id" can be found in the above result
