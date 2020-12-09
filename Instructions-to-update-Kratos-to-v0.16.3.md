@@ -198,9 +198,3 @@ Name YOUR_NAME
 Staking YOUR_STAKING
 ```
 make sure the `Active` is true, and `Frozen` is false
-
-if `Frozen` is True:
-    run release command:
-    ```
-    
-    ```
