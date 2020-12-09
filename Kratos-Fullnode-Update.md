@@ -181,9 +181,18 @@ Use `olclient validatorset` command to see the block height showing on this node
 ⚠️Make sure these two heights are same before you send Mainnet OLT token to any account on this node!
 
 6. Validate validator status
-find your node in the list of validators from the result of last step
-- if you don't know which one is your node:
-```
-olclient list
-```
+> If your Fullnode is running in GCP image or Docker, please add `sudo` before `olclient`
 
+find your node in the list of validators from the result of last step
+
+for example, it should looks like this:
+```
+Active true
+Frozen false
+Address 0ltxxx...
+StakeAddress 0lteyyy...
+Power YOUR_POWER
+Name YOUR_NAME
+Staking YOUR_STAKING
+```
+make sure the `Active` is true, and `Frozen` is false
