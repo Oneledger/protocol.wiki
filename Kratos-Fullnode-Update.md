@@ -32,7 +32,7 @@ let's check what current folder looks like:
 ```
 ls
 ```
-the result should be exactly same as below:
+the result should be exact same as below:
 ```
 config.toml  consensus  nodedata
 ```
@@ -60,7 +60,7 @@ and check if the change is made:
 ```
 cat priv_validator_state.json
 ```
-the result should be exactly same as below:
+the result should be exact same as below:
 ```
 {
   "height": "0",
@@ -132,7 +132,7 @@ the result will contain all files in this folder, we are looking for `olfullnode
 ```
 md5sum olfullnode
 ```
-the result should be exactly same to: 
+the result should be exact same to: 
 ```
 9618d6b48d6e34406f7532bea2c80708  olfullnode
 ```
@@ -140,7 +140,7 @@ and check the other one
 ```
 md5sum olclient
 ```
-the result should be exactly same to: 
+the result should be exact same to: 
 ```
 deeba93c41194645f387eda3576e02e5  olclient
 ```
@@ -149,7 +149,7 @@ deeba93c41194645f387eda3576e02e5  olclient
 ```
 olfullnode version
 ```
-the result should be exactly same as below:
+the result should be exact same as below:
 ```
 Protocol version: v0.16.3-kratos+Protocol
 Olfullnode version: v0.16.3-kratos+Fullnode
