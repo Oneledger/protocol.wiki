@@ -5,6 +5,16 @@ This document explains how to update and setup an existing OneLedger node to lat
 ## Kill olfullnode Process and take Backup
 For instructions please follow this [link](https://github.com/Oneledger/protocol/wiki/How-to-Kill-the-Olfullnode-Process-and-Backup-Credentials-v0.16.3)
 
+## Check if olfullnode process is killed
+
+```
+ps aux | grep olfullnode
+```
+the correct result should be similar to the below with one result only:
+![](https://i.imgur.com/TzkjswT.png)
+
+if the result is similar to the below that has `...olfullnode node...` in the result, you need to follow link above to kill the olfullnode process:
+![](https://i.imgur.com/fgcTSEz.png)
 
 ## Clean the old data
 1. Go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
@@ -14,7 +24,22 @@ cd $OLDATA
 ```
 
 2. Clean the old data
-> If your node is running in GCP image or Docker, please add `sudo` before `chmod`, `mv` and `wget`
+> If your node is running in GCP image or Docker, please add `sudo` before `chmod`, `mv`, `wget`, `./olclean.sh`, `rm`
+
+```
+cd $OLDATA
+```
+
+```
+ls
+```
+
+if there is any file ends with `sh` listed here like `olclean.sh` or `olcheck.sh`
+
+  - run `rm *.sh`
+
+and get the scripts
+
 ```
 wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/olclean.sh
 wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/olcheck.sh
@@ -35,7 +60,11 @@ chmod +x ol*
 ```
 
 ```
-sudo ./olclean.sh
+./olclean.sh
+```
+
+```
+rm *.sh
 ```
 
 ```
@@ -148,12 +177,14 @@ note that the version(v0.16.3) and md5 should be exactly same
 ![](https://i.imgur.com/UvK0qSU.png)
 
 ## Start the node
+> If your node is running in GCP image or Docker, please add `sudo` before `service` and `olfullnode`
+
 1. Now start the olfullnode and check the process.
 
 ```
 cd $OLDATA
-sudo service olfullnode start
-sudo olfullnode status
+service olfullnode start
+olfullnode status
 ```
 the result will be similar to below(ip and ports may be different, we are looking for `Looks all good`)
 ```
