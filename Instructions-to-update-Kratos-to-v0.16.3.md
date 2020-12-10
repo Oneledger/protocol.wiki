@@ -38,7 +38,7 @@ if there is any file ends with `sh` listed here like `olclean.sh` or `olcheck.sh
 
   - run `rm *.sh`
 
-and get the scripts
+and get the files
 
 ```
 wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/olclean.sh
