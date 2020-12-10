@@ -11,10 +11,10 @@ For instructions please follow this [link](https://github.com/Oneledger/protocol
 ps aux | grep olfullnode
 ```
 the correct result should be similar to the below with one result only:
-![](https://i.imgur.com/TzkjswT.png)
+![](https://i.imgur.com/cAszU6U.png)
 
 if the result is similar to the below that has `...olfullnode node...` in the result, you need to follow link above to kill the olfullnode process:
-![](https://i.imgur.com/fgcTSEz.png)
+![](https://i.imgur.com/8G86khx.png)
 
 ## Clean the old data
 1. Go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
