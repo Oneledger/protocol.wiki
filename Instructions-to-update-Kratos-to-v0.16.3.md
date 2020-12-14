@@ -112,6 +112,12 @@ both commands should have no result like below:
 
 ![](https://i.imgur.com/dM18979.png)
 
+and try again to see if there is any remaining binary to be removed:
+```
+which olfullnode
+```
+if there is any result, follow this step 4 with the path in the result, until this `which olfullnode` shows no result.
+
 ## Get the latest version of binary files
 1. Get binary files.
 
