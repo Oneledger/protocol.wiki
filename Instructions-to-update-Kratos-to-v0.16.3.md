@@ -273,7 +273,7 @@ make sure `0ltxxx...` from last step is exactly same as `0ltaddress`
 2. Release yourself
 > If your node is running in GCP image or Docker, please add `sudo` before `olclient`
 
-here `address_without_0lt_prefix` is `xxx` if previous address we compared is `0ltxxx`
+here `address_without_0lt_prefix` is `xxx...` if previous address we compared is `0ltxxx...`
 ```
 olclient byzantine_fault release --address address_without_0lt_prefix
 ```
