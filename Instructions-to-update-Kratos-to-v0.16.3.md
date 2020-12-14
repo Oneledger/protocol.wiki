@@ -64,10 +64,6 @@ chmod +x ol*
 ```
 
 ```
-rm *.sh
-```
-
-```
 mv priv_validator_state.json consensus/data
 ```
 
@@ -175,6 +171,10 @@ the result should be similar to below:
 
 note that the version(v0.16.3) and md5 should be exactly same
 ![](https://i.imgur.com/UvK0qSU.png)
+
+```
+rm *.sh
+```
 
 ## Start the node
 > If your node is running in GCP image or Docker, please add `sudo` before `service` and `olfullnode`
