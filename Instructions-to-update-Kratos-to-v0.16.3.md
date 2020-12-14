@@ -247,7 +247,7 @@ and run the script
 ```
 ./olcreate.sh
 ```
-there will be a prompt asking for password, you choose one for this new account
+there will be a prompt asking for password, you can choose one for this new account
 
 once it'd done, you will see result similar as below:
 ```
