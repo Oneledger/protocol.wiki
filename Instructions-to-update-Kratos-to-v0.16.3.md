@@ -116,7 +116,7 @@ and try again to see if there is any remaining binary to be removed:
 ```
 which olfullnode
 ```
-if there is any result, follow this step 4 with the path in the result, until this `which olfullnode` shows no result.
+if there is any result, follow this step 4 again with the path in the result, until this `which olfullnode` shows no result.
 
 ## Get the latest version of binary files
 1. Get binary files.
