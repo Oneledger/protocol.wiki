@@ -211,7 +211,7 @@ SDK Port: 26606 on 10.168.0.5  ✓
 
 **⚠️Make sure these two heights are same before you send Mainnet OLT token to any account on this node!**
 
-6. Get your node name
+6. Check your node name
 The node name is setup automatically, to see your node name:
 ```
 cat config.toml | grep node_name
