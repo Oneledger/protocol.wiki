@@ -205,7 +205,7 @@ Go to [kratos explorer](https://kratos.oneledger.network/), check out the curren
 
 Use `olclient validatorset` command to see the block height showing on this node
 
-⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!
+⚠️**Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
 
 ## If you are a validator, please follow this step
