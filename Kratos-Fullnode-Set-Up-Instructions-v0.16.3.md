@@ -124,7 +124,7 @@ There are two ways to do this, either of them works
 - Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
 - Use `olclient validatorset` command to see the block height showing on this node
 
-**⚠️Make sure these two heights are same before you send Mainnet OLT token to any account on this node!**
+**⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
 
 ***
@@ -209,7 +209,7 @@ SDK Port: 26606 on 10.168.0.5  ✓
 - Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
 - Use `sudo olclient validatorset` command to see the block height showing on this node
 
-**⚠️Make sure these two heights are same before you send Mainnet OLT token to any account on this node!**
+**⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
 6. Check your node name
 The node name is setup automatically, to see your node name:
@@ -291,7 +291,7 @@ cd /home/node/go/data
 - Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
 - Use `sudo olclient validatorset` command to see the block height showing on this node
 
-**⚠️Make sure these two heights are same before you send Mainnet OLT token to any account on this node!**
+**⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
 
 
