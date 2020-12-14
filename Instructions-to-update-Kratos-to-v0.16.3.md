@@ -34,7 +34,7 @@ cd $OLDATA
 ls
 ```
 
-if there is any file ends with `sh` listed here like `olclean.sh` or `olcheck.sh`
+if there is any file ends with `sh` listed here like `olclean.sh` or `olcheck.sh` or `olcreate.sh`
 
   - run `rm *.sh`
 
