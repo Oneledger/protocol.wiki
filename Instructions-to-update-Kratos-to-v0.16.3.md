@@ -56,7 +56,8 @@ config.toml  consensus  consensus.log  nodedata  olcheck.sh  olclean.sh  priv_va
 ```
 
 ```
-chmod +x ol*
+chmod +x olclean.sh
+chmod +x olcheck.sh
 ```
 
 ```
