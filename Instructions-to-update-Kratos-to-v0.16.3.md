@@ -149,6 +149,7 @@ deeba93c41194645f387eda3576e02e5  olclient
 ```
 
 3. Check the binary version
+> If your node is running in GCP image or Docker, please add `sudo` before `olfullnode`
 ```
 olfullnode version
 ```
@@ -159,6 +160,7 @@ Olfullnode version: v0.16.3-kratos+Fullnode
 ```
 
 4. And do a final check before start the node
+> If your node is running in GCP image or Docker, please add `sudo` before `./olcheck.sh` and `rm`
 ```
 cd $OLDATA
 ```
