@@ -218,7 +218,82 @@ for example, it should looks like this:
 Active true
 Frozen false
 Address 0ltxxx...
-StakeAddress 0lteyyy...
+StakeAddress 0ltyyy...
+Power YOUR_POWER
+Name YOUR_NODE_NAME
+Staking YOUR_STAKING
+```
+make sure the `Active` is true, and `Frozen` is false
+
+**If** `Frozen` is **true**, please follow the instruction below:
+
+1. Recreate account to send release command
+> If your node is running in GCP image or Docker, please add `sudo` before `olclient`
+```
+cd $OLDATA
+```
+
+```
+cat consensus/config/priv_validator_key.json
+```
+you will see the similar result as below(**THIS STEP WILL REVEAL YOUR KEYS, DO NOT SHOW RESULT TO ANYONE**):
+```
+{
+  "address": "some address here",
+  "pub_key": {
+    "type": "tendermint/PubKeyEd25519",
+    "value": "value1"
+  },
+  "priv_key": {
+    "type": "tendermint/PrivKeyEd25519",
+    "value": "value2"
+  }
+}
+```
+here `value1` and `value2` are from last step, no quote is needed. `create_your_password` is the password you choose for this new account
+```
+olclient account add --pubkey value1 --privkey value2 --password create_your_password
+```
+once it'd done, you will see result similar as below:
+```
+Successfully added account to secure wallet.
+Address for the account is:  0ltaddress
+```
+check if the address is correct:
+```
+olclient validatorset
+```
+find your node in the list:
+```
+Active false
+Frozen true
+Address 0ltxxx...
+StakeAddress 0ltyyy...
+Power YOUR_POWER
+Name YOUR_NODE_NAME
+Staking YOUR_STAKING
+```
+make sure `0ltxxx...` from last step is exactly same as `0ltaddress`
+
+2. Release yourself
+> If your node is running in GCP image or Docker, please add `sudo` before `olclient`
+
+here `address_without_0lt_prefix` is `xxx` if previous address we compared is `0ltxxx`
+```
+olclient byzantine_fault release --address address_without_0lt_prefix
+```
+and input your password that just being created
+
+after the transaction being committed, try command below:
+```
+olclient validatorset
+```
+you should find your node as below:
+```
+Active true
+Frozen false
+Address 0ltxxx...
+StakeAddress 0ltyyy...
 Power YOUR_POWER
 Name YOUR_NODE_NAME
 Staking YOUR_STAKING
