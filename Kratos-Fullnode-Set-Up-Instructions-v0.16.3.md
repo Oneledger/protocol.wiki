@@ -189,6 +189,10 @@ After configuration is done, run the nodes as introduced in step 7 and 8 above.
 4. Check the Fullnode service and check the status
 
 ```
+cd $OLDATA
+```
+
+```
 sudo olfullnode status
 ```
 the result should be similar to below:
@@ -206,6 +210,17 @@ SDK Port: 26606 on 10.168.0.5  ✓
 - Use `sudo olclient validatorset` command to see the block height showing on this node
 
 **⚠️Make sure these two heights are same before you send Mainnet OLT token to any account on this node!**
+
+6. Get your node name
+The node name is setup automatically, to see your node name:
+```
+cat config.toml | grep node_name
+```
+
+you will see similar to below:
+```
+node_name = "xxx"
+```
 
 ***
 
