@@ -229,32 +229,26 @@ make sure the `Active` is true, and `Frozen` is false
 **If** `Frozen` is **true**, please follow the instruction below:
 
 1. Recreate account to send release command
-> If your node is running in GCP image or Docker, please add `sudo` before `olclient`
+> If your node is running in GCP image or Docker, please add `sudo` before `olclient`, `wget`, `chmod` and `./olcreate.sh`
 ```
 cd $OLDATA
 ```
 
 ```
-cat consensus/config/priv_validator_key.json
+wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/olcreate.sh
 ```
-you will see the similar result as below(**THIS STEP WILL REVEAL YOUR KEYS, DO NOT SHOW RESULT TO ANYONE**):
+
 ```
-{
-  "address": "some address here",
-  "pub_key": {
-    "type": "tendermint/PubKeyEd25519",
-    "value": "value1"
-  },
-  "priv_key": {
-    "type": "tendermint/PrivKeyEd25519",
-    "value": "value2"
-  }
-}
+chmod +x olcreate.sh
 ```
-here `value1` and `value2` are from last step, no quote is needed. `create_your_password` is the password you choose for this new account
+
+and run the script
+
 ```
-olclient account add --pubkey value1 --privkey value2 --password create_your_password
+./olcreate.sh
 ```
+there will be a prompt asking for password, you choose one for this new account
+
 once it'd done, you will see result similar as below:
 ```
 Successfully added account to secure wallet.
