@@ -8,9 +8,13 @@
 cd $OLDATA
 ```
 
-2. backup all credential files
+2. make sure your olfullnode process is killed, see the link below
 
-2.1 if your node is in a local machine
+https://github.com/Oneledger/protocol/wiki/How-to-Kill-the-Olfullnode-Process-and-Backup-Credentials-v0.16.3
+
+3. backup all credential files
+
+3.1 if your node is in a local machine
 
 ```
 cp -r consensus/config PATH_TO_DESTINATION_FOLDER
@@ -42,7 +46,7 @@ you will see a folder names `olbackup` in current folder, inside this `olbackup`
 ```
 
 
-2.2 if your node is in gcp
+3.2 if your node is in gcp
 
 ```
 mkdir ~/olbackup
@@ -118,4 +122,4 @@ this will show the current path as `current_path` for example
 then find the setting button at top right corner, and click "Download File", then input `current_path/backup.tar`
 
 
-3. keep your credential files in an offline secure place
+4. keep your credential files in an offline secure place
