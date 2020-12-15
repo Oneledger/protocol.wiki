@@ -14,6 +14,7 @@ cd $OLDATA
 
 ```
 cp -r consensus/config PATH_TO_DESTINATION_FOLDER
+cp -r nodedata/accounts.db PATH_TO_DESTINATION_FOLDER/accounts.db
 ```
 
 if there is `keystore` folder under `$OLDATA`:
@@ -21,6 +22,25 @@ if there is `keystore` folder under `$OLDATA`:
 ```
 cp -r keystore PATH_TO_DESTINATION_FOLDER
 ```
+after this step, see if the files are there:
+```
+cd PATH_TO_DESTINATION_FOLDER
+ls
+```
+you will see a folder names `olbackup` in current folder, inside this `olbackup`, the file struture will be similar to below:
+```
+├── accounts.db
+├── config
+│   ├── addrbook.json
+│   ├── genesis.json
+│   ├── node_key.json
+│   ├── priv_validator_key.json
+│   └── priv_validator_key_ecdsa.json
+└── keystore
+    ├── OL_2020-09-11T17:39:36.888996000EDT_0lt2dfd011ba5e3c8186c76bec7dc09ca04d3d2bd59
+    └── ...
+```
+
 
 2.2 if your node is in gcp
 
@@ -30,6 +50,7 @@ mkdir ~/olbackup
 
 ```
 sudo cp -r consensus/config ~/olbackup
+sudo cp -r nodedata/accounts.db ~/olbackup/accounts.db
 ```
 
 if there is `keystore` folder under `$OLDATA`:
@@ -73,6 +94,7 @@ ls
 ```
 you will see a folder names `olbackup` in current folder, inside this `olbackup`, the file struture will be similar to below:
 ```
+├── accounts.db
 ├── config
 │   ├── addrbook.json
 │   ├── genesis.json
@@ -80,7 +102,8 @@ you will see a folder names `olbackup` in current folder, inside this `olbackup`
 │   ├── priv_validator_key.json
 │   └── priv_validator_key_ecdsa.json
 └── keystore
-    └── OL_2020-09-11T17:39:36.888996000EDT_0lt2dfd011ba5e3c8186c76bec7dc09ca04d3d2bd59
+    ├── OL_2020-09-11T17:39:36.888996000EDT_0lt2dfd011ba5e3c8186c76bec7dc09ca04d3d2bd59
+    └── ...
 ```
 
 finally download the backup file
