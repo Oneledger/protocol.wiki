@@ -6,7 +6,7 @@ If you are running Mac OS or Windows then you need to set up a virtual machine b
 
 ## Install App
 1. Download Oneledger package
-(Add download link here)
+[olbolos.tar.gz](https://www.oneledger.io/hubfs/Website/BOLOs%20(Ledger%20App)/olbolos.tar.gz)
 2. Create a folder to extract the archive to <pre><code>$ mkdir ~/bolos</code></pre>
 3. Unzip package into the folder you created:<pre><code>$ gzip -d olbolos.tar.gz
 $ tar -xvf olbolos.tar -C ~/bolos</code></pre>
