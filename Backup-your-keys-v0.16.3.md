@@ -96,7 +96,29 @@ after this step, see if the files are there:
 ```
 ls
 ```
-you will see a folder names `olbackup` in current folder, inside this `olbackup`, the file struture will be similar to below:
+you will see a folder names `olbackup` in current folder
+```
+cd olbackup
+ls
+```
+you will see similar to below
+```
+accounts.db  config  keystore
+```
+
+finally download the backup file
+```
+cd ~
+```
+```
+pwd
+```
+this will show the current path as `CURRENT_PATH` for example
+
+then find the setting button at top right corner, and click "Download File", then input `CURRENT_PATH/backup.tar`
+
+on your computer, double click/uncompress the file to any location, and check if the structure is similar to below:
+
 ```
 ├── accounts.db
 ├── config
@@ -109,17 +131,5 @@ you will see a folder names `olbackup` in current folder, inside this `olbackup`
     ├── OL_2020-09-11T17:39:36.888996000EDT_0lt2dfd011ba5e3c8186c76bec7dc09ca04d3d2bd59
     └── ...
 ```
-
-finally download the backup file
-```
-cd ~
-```
-```
-pwd
-```
-this will show the current path as `current_path` for example
-
-then find the setting button at top right corner, and click "Download File", then input `current_path/backup.tar`
-
 
 4. keep your credential files in an offline secure place
