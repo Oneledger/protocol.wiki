@@ -105,30 +105,35 @@ The result should be similar to the below:
 
 ```
 Active true
+Frozen false
 Address 0lt0f41d1724c2bbafae10455e6dbdf1f89ab1621d2
 StakeAddress 0ltf675d27234bb8dca1ed99f15c296fd03977768eb
 Power 4000000
 Name 0
 Staking 4000000
 Active true
+Frozen false
 Address 0lt1e0d71c854ef2fda564f8fc03e23ed0d7b6c1a2a
 StakeAddress 0ltb593b6cf540f083e208b8db73f24f289eaeedd92
 Power 4000000
 Name 1
 Staking 4000000
 Active true
+Frozen false
 Address 0lt27af5488ef034cafd1072442eae7e5a61ccb5421
 StakeAddress 0lt0b2361445590347f888a4e14632ec5194ddebceb
 Power 4000000
 Name 2
 Staking 4000000
 Active true
+Frozen false
 Address 0ltcc8aef0465e5b4843dbd3fd4b5bc801762926b05
 StakeAddress 0lt3d2bf8d59ed5980226d8bc608f543b1b70b4dc36
 Power 4000000
 Name 3
 Staking 4000000
 Active true
+Frozen false
 Address YourNodeAddressWith0ltPrefix
 StakeAddress YourStakingAccountWithout0ltPrefix
 Power 3000000
@@ -174,24 +179,28 @@ olclient validatorset
 The result structure should be similar to the below
 ```
 Active true
+Frozen false
 Address 0lt0f41d1724c2bbafae10455e6dbdf1f89ab1621d2
 StakeAddress 0ltf675d27234bb8dca1ed99f15c296fd03977768eb
 Power 4000000
 Name 0
 Staking 4000000
 Active true
+Frozen false
 Address 0lt1e0d71c854ef2fda564f8fc03e23ed0d7b6c1a2a
 StakeAddress 0ltb593b6cf540f083e208b8db73f24f289eaeedd92
 Power 4000000
 Name 1
 Staking 4000000
 Active true
+Frozen false
 Address 0lt27af5488ef034cafd1072442eae7e5a61ccb5421
 StakeAddress 0lt0b2361445590347f888a4e14632ec5194ddebceb
 Power 4000000
 Name 2
 Staking 4000000
 Active true
+Frozen false
 Address 0ltcc8aef0465e5b4843dbd3fd4b5bc801762926b05
 StakeAddress 0lt3d2bf8d59ed5980226d8bc608f543b1b70b4dc36
 Power 4000000
@@ -247,24 +256,28 @@ olclient validatorset
 The result should be similar to the below:
 ```
 Active true
+Frozen false
 Address 0lt0f41d1724c2bbafae10455e6dbdf1f89ab1621d2
 StakeAddress 0ltf675d27234bb8dca1ed99f15c296fd03977768eb
 Power 4000000
 Name 0
 Staking 4000000
 Active true
+Frozen false
 Address 0lt1e0d71c854ef2fda564f8fc03e23ed0d7b6c1a2a
 StakeAddress 0ltb593b6cf540f083e208b8db73f24f289eaeedd92
 Power 4000000
 Name 1
 Staking 4000000
 Active true
+Frozen false
 Address 0lt27af5488ef034cafd1072442eae7e5a61ccb5421
 StakeAddress 0lt0b2361445590347f888a4e14632ec5194ddebceb
 Power 4000000
 Name 2
 Staking 4000000
 Active true
+Frozen false
 Address 0ltcc8aef0465e5b4843dbd3fd4b5bc801762926b05
 StakeAddress 0lt3d2bf8d59ed5980226d8bc608f543b1b70b4dc36
 Power 4000000
