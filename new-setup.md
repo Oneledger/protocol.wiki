@@ -268,6 +268,14 @@ Choose any folder u want to store node data: PATH_TO_MY_NODE_FOLDER
 sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE_ID
 ```
 
+Add PATH_TO_MY_NODE_FOLDER to environment variable as `$OLDATA`:
+
+add `export OLDATA=PATH_TO_MY_NODE_FOLDER` to the end of `~/.bashrc`
+```
+source ~/.bashrc
+```
+
+
 6. List out docker container where our kratos image is running
 
 ```
