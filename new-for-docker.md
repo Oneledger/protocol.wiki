@@ -1,5 +1,5 @@
 ## Summary
-This document explains how to update and setup an existing OneLedger node to latest version for the Kratos Mainnet **on DOCKER**.
+This document explains how to update and setup an existing OneLedger node to latest version for the Kratos Mainnet **If you are running node through DOCKER**.
 
 
 ## Shutdown the docker container
