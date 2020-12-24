@@ -262,10 +262,10 @@ oneledgertech/kratos   v0.16.3             e20d8d1abd0a        20 hours ago     
 
 5. Set the node folder, and run the docker image to start kratos Fullnode inside a docker container, IMAGE_ID can be found in the above result, use available port(in this case we are using 8000 port)
 
-Choose any folder u want to store node data: MY_NODE_FOLDER
+Choose any folder u want to store node data: PATH_TO_MY_NODE_FOLDER
  
 ```
-sudo docker run -d -p 8000:80 -v MY_NODE_FOLDER:/home/node/go/data IMAGE_ID
+sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE_ID
 ```
 
 6. List out docker container where our kratos image is running
