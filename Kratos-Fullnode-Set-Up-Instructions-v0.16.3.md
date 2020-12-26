@@ -260,11 +260,27 @@ REPOSITORY             TAG                 IMAGE ID            CREATED          
 oneledgertech/kratos   v0.16.3             e20d8d1abd0a        20 hours ago        971MB
 ```
 
-5. Now run the docker image to start kratos Fullnode inside a docker container, "image-id" can be found in the above result, use available port(in this case we are using 8000 port)
- 
+5. Choose a folder on host machine to store node data, and run the docker image to start kratos Fullnode inside a docker container, IMAGE_ID can be found in the above result, use available port(in this case we are using 8000 port)
+
+Choose any folder u want to store node data: PATH_TO_MY_NODE_FOLDER
+
+And give permission to that folder:
 ```
-sudo docker run -d -p 8000:80 "image-id"
+sudo chmod 666 PATH_TO_MY_NODE_FOLDER
 ```
+
+Add PATH_TO_MY_NODE_FOLDER to environment variable as `$OLDATA`:
+
+add `export OLDATA=PATH_TO_MY_NODE_FOLDER` to the end of `~/.bashrc`
+```
+source ~/.bashrc
+```
+
+Start fullnode:
+```
+sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE_ID
+```
+
 
 6. List out docker container where our kratos image is running
 
@@ -278,10 +294,10 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 774007e59835        e20d8d1abd0a        "/usr/local/bin/full…"   9 seconds ago       Up 7 seconds        0.0.0.0:8000->80/tcp adoring_mendel
 ```
 
-7. Now connect to docker container, "Container-id" can be found in the above result
+7. Now connect to docker container, CONTAINER_ID can be found in the above result
 
 ```
-sudo docker exec -it "Container-id" bash
+sudo docker exec -it CONTAINER_ID bash
 
 cd /home/node/go/data
 ```
@@ -289,7 +305,7 @@ cd /home/node/go/data
 8. Validate node status
 
 - Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
-- Use `sudo olclient validatorset` command to see the block height showing on this node
+- Use `olclient validatorset` command to see the block height showing on this node
 
 **⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
