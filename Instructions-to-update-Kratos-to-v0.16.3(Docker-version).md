@@ -20,7 +20,7 @@ sudo docker stop CONTAINER_ID
 ```
 sudo docker ps
 ```
-result showed in last step should gone
+result in last step should gone
 
 
 ## Remove old docker container and image
@@ -63,7 +63,7 @@ oneledgertech/kratos   v0.16.3             e20d8d1abd0a        20 hours ago     
 
 Choose any folder u want to store node data: PATH_TO_MY_NODE_FOLDER
 
-**Make sure there is no special character in the name of this folder**
+**Make sure there is no special character in name/path of this folder**
 
 And give permission to that folder:
 ```
