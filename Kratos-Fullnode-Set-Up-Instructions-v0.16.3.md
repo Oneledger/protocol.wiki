@@ -272,7 +272,7 @@ Choose any folder u want to store node data: PATH_TO_MY_NODE_FOLDER
 
 And give permission to that folder:
 ```
-sudo chmod 666 PATH_TO_MY_NODE_FOLDER
+sudo chmod 777 PATH_TO_MY_NODE_FOLDER
 ```
 
 Add PATH_TO_MY_NODE_FOLDER to environment variable as `$OLDATA`:
