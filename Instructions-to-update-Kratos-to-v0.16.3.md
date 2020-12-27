@@ -1,6 +1,7 @@
 ## Summary
 This document explains how to update and setup an existing OneLedger node to latest version for the Kratos Mainnet.
 
+> If you run your node through docker, follow [this](https://github.com/Oneledger/protocol/wiki/Instructions-to-update-Kratos-to-v0.16.3(Docker-version)).
 
 ## Kill olfullnode Process and take Backup
 For instructions please follow this [link](https://github.com/Oneledger/protocol/wiki/How-to-Kill-the-Olfullnode-Process-and-Backup-Credentials-v0.16.3)
