@@ -2,7 +2,7 @@
 This document explains how to update and setup an existing OneLedger node to latest version for the Kratos Mainnet **If you are running node through DOCKER**.
 
 ## Backup your credentials
-**This step is mandatory for anyone using docker to run node!**
+Follow [this](https://github.com/Oneledger/protocol/wiki/Backup-your-keys-v0.16.3(Docker-version))
 
 ## Shutdown the docker container
 Check the running docker containers:
