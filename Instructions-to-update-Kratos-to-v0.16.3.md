@@ -1,7 +1,7 @@
 ## Summary
 This document explains how to update and setup an existing OneLedger node to latest version for the Kratos Mainnet.
 
-> If you run your node through docker, follow [this](https://github.com/Oneledger/protocol/wiki/Instructions-to-update-Kratos-to-v0.16.3(Docker-version)).
+**If you run your node through docker**, follow [this](https://github.com/Oneledger/protocol/wiki/Instructions-to-update-Kratos-to-v0.16.3(Docker-version)).
 
 ## Kill olfullnode Process and take Backup
 For instructions please follow this [link](https://github.com/Oneledger/protocol/wiki/How-to-Kill-the-Olfullnode-Process-and-Backup-Credentials-v0.16.3)
@@ -25,7 +25,7 @@ cd $OLDATA
 ```
 
 2. Clean the old data
-> If your node is running in GCP image or Docker, please add `sudo` before `chmod`, `mv`, `wget`, `./olclean.sh`, `rm`
+> If your node is running in GCP image, please add `sudo` before `chmod`, `mv`, `wget`, `./olclean.sh`, `rm`
 
 ```
 cd $OLDATA
@@ -71,7 +71,7 @@ mv priv_validator_state.json consensus/data
 
 3. Get the genesis file to your node folder.
 
-> If your node is running in GCP image or Docker, please add `sudo` before `wget` and `mv`
+> If your node is running in GCP image, please add `sudo` before `wget` and `mv`
 
 ```
 wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json
@@ -97,7 +97,7 @@ cd /SOME_PATH
 
 Run below commands to remove old binary files.
 
-> If your node is running in GCP image or Docker, please add `sudo` before `rm`
+> If your node is running in GCP image, please add `sudo` before `rm`
 
 ```
 rm olfullnode
@@ -124,7 +124,7 @@ if there is any result, follow this step 4 again with the path in the result, un
 
 we are still in the same folder as in last step
 
-> If your node is running in GCP image or Docker, please add `sudo` before `wget` and `chmod`
+> If your node is running in GCP image, please add `sudo` before `wget` and `chmod`
 ```
 wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olclient
 wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olfullnode
@@ -157,7 +157,7 @@ deeba93c41194645f387eda3576e02e5  olclient
 ```
 
 3. Check the binary version
-> If your node is running in GCP image or Docker, please add `sudo` before `olfullnode`
+> If your node is running in GCP image, please add `sudo` before `olfullnode`
 ```
 olfullnode version
 ```
@@ -168,7 +168,7 @@ Olfullnode version: v0.16.3-kratos+Fullnode
 ```
 
 4. And do a final check before start the node
-> If your node is running in GCP image or Docker, please add `sudo` before `./olcheck.sh` and `rm`
+> If your node is running in GCP image, please add `sudo` before `./olcheck.sh` and `rm`
 ```
 cd $OLDATA
 ```
@@ -187,7 +187,7 @@ rm *.sh
 ```
 
 ## Start the node
-> If your node is running in GCP image or Docker, please add `sudo` before `service` and `olfullnode`
+> If your node is running in GCP image, please add `sudo` before `service` and `olfullnode`
 
 1. Now start the olfullnode and check the process.
 
@@ -206,7 +206,7 @@ SDK Port: 26606 on 10.142.0.3  ✓
 ```
 
 2. Validate node status
-> If your node is running in GCP image or Docker, please add `sudo` before `olclient`
+> If your node is running in GCP image, please add `sudo` before `olclient`
 
 Go to [kratos explorer](https://kratos.oneledger.network/), check out the current block height
 
@@ -217,7 +217,7 @@ Use `olclient validatorset` command to see the block height showing on this node
 
 ## If you are a validator, please follow this step
 ### Validate validator status
-> If your node is running in GCP image or Docker, please add `sudo` before `olclient`
+> If your node is running in GCP image, please add `sudo` before `olclient`
 
 find your node in the list of validators from the result of last step
 
@@ -236,7 +236,7 @@ make sure the `Active` is true, and `Frozen` is false
 **If** `Frozen` is **true**, please follow the instruction below:
 
 1. Recreate account to send release command
-> If your node is running in GCP image or Docker, please add `sudo` before `olclient`, `wget`, `chmod` and `./olcreate.sh`
+> If your node is running in GCP image, please add `sudo` before `olclient`, `wget`, `chmod` and `./olcreate.sh`
 ```
 cd $OLDATA
 ```
@@ -278,7 +278,7 @@ Staking YOUR_STAKING
 make sure `0ltxxx...` from last step is exactly same as `0ltaddress`
 
 2. Release yourself
-> If your node is running in GCP image or Docker, please add `sudo` before `olclient`
+> If your node is running in GCP image, please add `sudo` before `olclient`
 
 here `address_without_0lt_prefix` is `xxx...` if previous address we compared is `0ltxxx...`
 ```
