@@ -10,7 +10,10 @@ Check the running docker containers:
 sudo docker ps
 ```
 You will see similar to below:
-![](https://i.imgur.com/qIMTSjS.png)
+```
+CONTAINER ID        IMAGE                   COMMAND                  CREATED             STATUS              PORTS                                                              NAMES
+fba51ae2e889        e29e7560b874            "/usr/local/bin/full…"   20 minutes ago      Up 20 minutes       0.0.0.0:8000->80/tcp                                               happy_cray
+```
 
 Now shutdown the container, use the CONTAINER_ID from last step
 ```
