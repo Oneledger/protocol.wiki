@@ -124,6 +124,8 @@ There are two ways to do this, either of them works
 - Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
 - Use `olclient validatorset` command to see the block height showing on this node
 
+The node will take some time to catch up to kratos current height, wait until two heights are same or with only 1~2 block difference
+
 **⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
 
@@ -209,6 +211,8 @@ SDK Port: 26606 on 10.168.0.5  ✓
 - Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
 - Use `sudo olclient validatorset` command to see the block height showing on this node
 
+The node will take some time to catch up to kratos current height, wait until two heights are same or with only 1~2 block difference
+
 **⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
 6. Check your node name
@@ -264,6 +268,8 @@ oneledgertech/kratos   v0.16.3             e20d8d1abd0a        20 hours ago     
 
 Choose any folder u want to store node data: PATH_TO_MY_NODE_FOLDER
 
+**Make sure there is no special character in the name of this folder**
+
 And give permission to that folder:
 ```
 sudo chmod 666 PATH_TO_MY_NODE_FOLDER
@@ -306,6 +312,8 @@ cd /home/node/go/data
 
 - Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
 - Use `olclient validatorset` command to see the block height showing on this node
+
+The node will take some time to catch up to kratos current height, wait until two heights are same or with only 1~2 block difference
 
 **⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
