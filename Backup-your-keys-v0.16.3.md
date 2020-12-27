@@ -17,7 +17,7 @@ https://github.com/Oneledger/protocol/wiki/How-to-Kill-the-Olfullnode-Process-an
 3.1 if your node is in a local machine
 
 ```
-cp -r consensus/config PATH_TO_DESTINATION_FOLDER
+cp -r consensus/config PATH_TO_DESTINATION_FOLDER/config
 cp -r nodedata/accounts.db PATH_TO_DESTINATION_FOLDER/accounts.db
 ```
 
@@ -53,7 +53,7 @@ mkdir ~/olbackup
 ```
 
 ```
-sudo cp -r consensus/config ~/olbackup
+sudo cp -r consensus/config ~/olbackup/config
 sudo cp -r nodedata/accounts.db ~/olbackup/accounts.db
 ```
 
