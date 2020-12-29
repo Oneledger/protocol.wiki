@@ -6,7 +6,7 @@ Assume that [validator-1, validator-2, validator-3] voted block H and the amount
 Each validator will able to earn its share of 9 OLT proportional to its power in height H+1.
 
 ## Block rewards interval and maturity time
-Block rewards mature every 150000 blocks which is called reward interval. Matured block reward goes to above **"matureBalance"** field.
+Block rewards mature every 80000 blocks which is called reward interval. Matured block reward goes to above **"matureBalance"** field.
 Block rewards made in interval X will show in above "matureBalance" after interval X+1
 
 ## How to check validator active status and power
