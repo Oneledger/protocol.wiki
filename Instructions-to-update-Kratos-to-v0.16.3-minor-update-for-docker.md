@@ -51,7 +51,7 @@ ls
 the files `olclean.sh` and `priv_validator_state.json` will appear in the folder
 
 ```
-config.toml  consensus  consensus.log  nodedata olclean.sh  priv_validator_state.json
+config.toml  consensus  consensus.log  nodedata keystore  olclean.sh  priv_validator_state.json
 ```
 
 ```
