@@ -59,6 +59,10 @@ chmod +x olclean.sh
 ```
 
 ```
+./olclean.sh
+```
+
+```
 mv priv_validator_state.json consensus/data
 ```
 
