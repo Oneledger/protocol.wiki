@@ -84,7 +84,7 @@ Set permission
 sudo chmod -R 777 PATH_TO_MY_NODE_FOLDER
 ```
 
-Start the node use IMAGE_ID and PATH_TO_MY_NODE_FOLDER from previous steps, IMAGE_ID can be found in `Shutdown the docker container` step
+Start the node use PATH_TO_MY_NODE_FOLDER from last step, IMAGE_ID can be found in `Shutdown the docker container` step
 ```
 sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE_ID
 ```
