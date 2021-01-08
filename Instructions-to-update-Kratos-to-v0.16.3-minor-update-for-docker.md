@@ -37,7 +37,7 @@ ls
 ```
 And the result should be similar to below:
 ```
-config.toml  consensus  consensus.log  nodedata
+config.toml  consensus  consensus.log  nodedata  keystore
 ```
 2. Clean data
 ```
