@@ -3,7 +3,7 @@ If you are running Mac OS or Windows then you need to set up a virtual machine b
 
 ## Install with Virtualbox
 1. Download and install Virtualbox: https://www.virtualbox.org/wiki/Downloads
-2. Download Installer Image from here: <a href="https://drive.google.com/file/d/1FUqztE9ntqYHifLgb1NZdNLB4l2FWR1p/view?usp=sharing">BOLOs-Installer</a>
+2. Download Installer Image from here: <a href="https://drive.google.com/file/d/1FUqztE9ntqYHifLgb1NZdNLB4l2FWR1p/view?usp=sharing">BOLOs-Installer</a> _md5 hash - 6f2a211e9636bfa255babbbc29c4eae9_
 3. Import image through Virtualbox - File -> Import appliance
 4. Once imported, start the machine and login:
 <pre><code>user: bolos
