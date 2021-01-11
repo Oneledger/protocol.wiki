@@ -27,8 +27,10 @@ Bus 002 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub</code></pre>
 Note: If you are having issues connecting your USB from the host to guest, try installing the virtualbox extension pack: https://www.nakivo.com/blog/how-to-install-virtualbox-extension-pack/
 
 ## Install From Linux
-1. Download Oneledger package
-[olbolos.tar.gz](https://www.oneledger.io/hubfs/Website/BOLOs%20(Ledger%20App)/olbolos.tar.gz)
+1. Download Oneledger package and verify:
+[olbolos.tar.gz](https://www.oneledger.io/hubfs/Website/BOLOs%20(Ledger%20App)/olbolos.tar.gz) <pre><code>$ md5sum olbolos.tar.gz
+201c61076d83e6f94da8fa13ca67956f  olbolos.tar.gz
+</code></pre>
 2. Create a folder to extract the archive to <pre><code>$ mkdir ~/bolos</code></pre>
 3. Unzip package into the folder you created:<pre><code>$ gzip -d olbolos.tar.gz
 $ tar -xvf olbolos.tar -C ~/bolos</code></pre>
