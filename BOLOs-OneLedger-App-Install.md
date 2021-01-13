@@ -2,7 +2,7 @@
 If you are running Mac OS or Windows then you need to set up a virtual machine before installing the app. Please check the [Install with Virtualbox](#install-with-virtualbox) section for instructions. If you are running a Linux OS then you can proceed to [Install From Linux](#install-from-linux).
 
 ## Install with Virtualbox
-1. Download and install Virtualbox: https://www.virtualbox.org/wiki/Downloads
+1. Download and install Virtualbox along with the extension pack: https://www.virtualbox.org/wiki/Downloads
 2. Download Installer Image from here: <a href="https://drive.google.com/file/d/1FUqztE9ntqYHifLgb1NZdNLB4l2FWR1p/view?usp=sharing">BOLOs-Installer</a> _md5 hash - 6f2a211e9636bfa255babbbc29c4eae9_
  <pre><code>(Windows) CertUtil -hashfile [path to file] MD5
 (macOS) md5 [path to file]</code></pre>
