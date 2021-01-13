@@ -26,7 +26,6 @@ Bus 002 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub</code></pre>
 
 8. Follow instructions displayed on your device
 
-Note: If you are having issues connecting your USB from the host to guest, try installing the virtualbox extension pack: https://www.nakivo.com/blog/how-to-install-virtualbox-extension-pack/
 
 ## Install From Linux
 1. Download Oneledger package and verify:
