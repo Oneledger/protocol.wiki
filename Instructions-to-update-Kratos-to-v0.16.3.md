@@ -223,7 +223,7 @@ sudo vim fullnode.service
     WantedBy=multi-user.target
 ```
 
-6. Replace `/PATH/TO/olfullnode` with "/SOME_PATH/olfullnode" and Replace `/PATH/TO/OLDATA` with "/SOME_PATH/" in the above file.
+6. Replace `/PATH/TO/olfullnode` with "**/SOME_PATH/olfullnode**" and Replace `/PATH/TO/OLDATA` with "**/SOME_PATH/**" in the above file.
 
 7. press "Esc" , now press ":wq!" to save your file.
 
