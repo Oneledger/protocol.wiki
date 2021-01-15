@@ -189,8 +189,38 @@ rm *.sh
 ## Start the node
 > If your node is running in GCP image, please add `sudo` before `service` and `olfullnode`
 
-1. Now start the olfullnode and check the process.
+1. Now run the olfullnode in the background by creating systemd service file.
 
+    - Replace `/PATH/TO/olfullnode` with the actual absolute path of olfullnode binary, this path should be a literate one, without any environment variables.
+    - Replace `/PATH/TO/OLDATA` with the actual absolute path of OLDATA(where you want to run the fullnode, should already have been set up when initializing the node), this path should be a literate one, without any environment variables.
+    ```
+    cd /etc/systemd/system
+    sudo vim fullnode.service (Add below content)
+
+    [Unit]
+    Description=fullnode
+    Wants=network-online.target
+    After=network-online.target
+
+    [Service]
+    Type=simple
+    #User=alertmanager
+    #Group=alertmanager
+    ExecStart=/PATH/TO/olfullnode node --root /PATH/TO/OLDATA >> /PATH/TO/OLDATA/fullnode.log &
+
+    #Restart=on-failure
+
+    [Install]
+    WantedBy=multi-user.target
+
+    ```
+    Enable the service file
+
+    ```
+    sudo systemctl enable fullnode.service
+    ```
+
+2. start the service file and check the process.
 ```
 cd $OLDATA
 service olfullnode start
@@ -205,7 +235,7 @@ SDK Port: 26606 on 10.142.0.3  ✓
 ✓ Looks all good ✓
 ```
 
-2. Validate node status
+3. Validate node status
 > If your node is running in GCP image, please add `sudo` before `olclient`
 
 Go to [kratos explorer](https://kratos.oneledger.network/), check out the current block height
