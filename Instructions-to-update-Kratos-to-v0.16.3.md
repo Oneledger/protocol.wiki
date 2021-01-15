@@ -191,12 +191,21 @@ rm *.sh
 
 1. Now run the olfullnode in the background by creating systemd service file.
 
-    - First run "which olfullnode" result will be "/SOME_path/olfullnode", Replace `/PATH/TO/olfullnode` with "/SOME_PATH/olfullnode".
-    - Now run "which $OLDATA" you will get "/SOME_PATH/", Replace `/PATH/TO/OLDATA` with "/SOME_PATH/".
-    ```
-    cd /etc/systemd/system
-    sudo vim fullnode.service (Add below content)
+```
+cd /etc/systemd/system
+```
+2. First run "which olfullnode" result will be "**/SOME_PATH/olfullnode**", Keep the result copied over to a notepad.
 
+3. Now run "which $OLDATA" you will get "**/SOME_PATH/**", Keep the result copied over to a notepad.
+
+4. Now create the service file.
+
+```
+sudo vim fullnode.service
+```
+5. Now press "i" it will go to insert mode. (add below content)
+
+```
     [Unit]
     Description=fullnode
     Wants=network-online.target
@@ -212,15 +221,19 @@ rm *.sh
 
     [Install]
     WantedBy=multi-user.target
+```
 
-    ```
-    Enable the service file
+6. Replace `/PATH/TO/olfullnode` with "/SOME_PATH/olfullnode" and Replace `/PATH/TO/OLDATA` with "/SOME_PATH/" in the above file.
 
-    ```
-    sudo systemctl enable fullnode.service
-    ```
+7. press "Esc" , now press ":wq!" to save your file.
 
-2. start the service file and check the process.
+8. Enable the service file
+
+```
+sudo systemctl enable fullnode.service
+```
+
+9. start the service file and check the process.
 ```
 cd $OLDATA
 sudo service fullnode start
