@@ -223,7 +223,7 @@ rm *.sh
 2. start the service file and check the process.
 ```
 cd $OLDATA
-service olfullnode start
+sudo service olfullnode start
 olfullnode status
 ```
 the result will be similar to below(ip and ports may be different, we are looking for `Looks all good`)
