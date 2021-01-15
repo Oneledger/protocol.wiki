@@ -191,8 +191,8 @@ rm *.sh
 
 1. Now run the olfullnode in the background by creating systemd service file.
 
-    - Replace `/PATH/TO/olfullnode` with the actual absolute path of olfullnode binary, this path should be a literate one, without any environment variables.
-    - Replace `/PATH/TO/OLDATA` with the actual absolute path of OLDATA(where you want to run the fullnode, should already have been set up when initializing the node), this path should be a literate one, without any environment variables.
+    - First run "which olfullnode" result will be /SOME_path/olfullnode, Replace `/PATH/TO/olfullnode` with /SOME_PATH/olfullnode.
+    - Now run "which $OLDATA" you will get /SOME_PATH/, Replace `/PATH/TO/OLDATA` with /SOME_PATH/.
     ```
     cd /etc/systemd/system
     sudo vim fullnode.service (Add below content)
