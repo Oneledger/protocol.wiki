@@ -55,10 +55,9 @@ then input the password for verification
 
 ### Send 
 ```
-olclient send --party "your address without 0lt prefix" --counterparty "address you want to send token to without 0lt prefix" --amount "100" --fee 0.00000001 --currency OLT 
+olclient send --party "your address without 0lt prefix" --counterparty "address you want to send token to without 0lt prefix" --amount "100" --fee 0.00000001 --currency OLT --password "your password"
 
 ```
-then input the password for verification
 
 
 ### Check Balance 
