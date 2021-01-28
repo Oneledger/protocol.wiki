@@ -8,7 +8,7 @@ This tutorial will provide key information about becoming a Validator on the Kra
 
 > Whenever the staking amount of an active validator drops below top 16 of staking amount or below 3 Million OLT, this validator will become inactive and no longer be able to participate in voting. Also this Validator will not be eligible for rewards at this point.
 
-> Every validator can only have one stake address at one time, you need to unstake and withdraw all the OLT first in order to change the stake address. It takes 150000 blocks “maturity time” (roughly 30 days) to let one be able to withdraw OLT after unstaking. This will be elaborated later in this document.
+> Every validator can only have one stake address at one time, you need to unstake and withdraw all the OLT first in order to change the stake address. It takes 80000 blocks “maturity time” (roughly two weeks) to let one be able to withdraw OLT after unstaking. This will be elaborated later in this document.
 
 > Depending on the setup of fullnode, if there is any permission issue please add "sudo" to the command, otherwise it's not needed.
 
@@ -233,7 +233,7 @@ I[2020-07-16T14:16:13Z] olclient:        --- At height: 20885, pending amount: 1
 
 - It can be seen from the second line in result that our staking amount is dropped by 1 Million, which is exactly what we have unstaked.
 
-- When we unstake some amount of OLT, there is a period of time referred to as “maturity time”. One can only withdraw the unstaked amount after this maturity time, since the unstake transaction. This maturity time is 150000 blocks, roughly 30 days.
+- When we unstake some amount of OLT, there is a period of time referred to as “maturity time”. One can only withdraw the unstaked amount after this maturity time, since the unstake transaction. This maturity time is 80000 blocks, roughly two weeks.
 
 - So the withdrawable amount from the third line in result is still 0 at this time. Which means we cannot withdraw the unstaked OLT now.
 
