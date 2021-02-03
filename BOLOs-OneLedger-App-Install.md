@@ -4,6 +4,8 @@ If you are running Mac OS or Windows then you need to set up a virtual machine b
 ## Install with Virtualbox
 1. Download and install Virtualbox along with the extension pack: https://www.virtualbox.org/wiki/Downloads
 2. Download Installer Image from here: <a href="https://drive.google.com/file/d/1FUqztE9ntqYHifLgb1NZdNLB4l2FWR1p/view?usp=sharing">BOLOs-Installer</a> _md5 hash - 6f2a211e9636bfa255babbbc29c4eae9_
+
+IMPORTANT*** Please verify the md5 hash of the downloaded file. This will ensure you've downloaded the correct file.
  <pre><code>(Windows) CertUtil -hashfile [path to file] MD5
 (macOS) md5 [path to file]</code></pre>
 3. Import image through Virtualbox - File -> Import appliance
@@ -21,11 +23,16 @@ Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 Bus 002 Device 003: ID 2c97:1011 Ledger Nano S
 Bus 002 Device 002: ID 80ee:0021 VirtualBox USB Tablet
 Bus 002 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub</code></pre> 
-7. Run the command below
+7. Run the command below (You may need to re-enter the password from above: "bolos")
 <pre><code>$ ./load.sh</code></pre>
 
 8. Follow instructions displayed on your device
 
+9. Once you have completed the installation you will be able to connect to OneWallet. 
+ - Open OneWallet chrome extension
+ - Open the "Hardware Wallet" on the left pane under Administration
+ - Make sure your Ledger Nano S is connected and unlocked then click on the "connect" button
+ - You should be able to access Accounts from your device now
 
 ## Install From Linux
 1. Download Oneledger package and verify:
