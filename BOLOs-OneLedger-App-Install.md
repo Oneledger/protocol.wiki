@@ -28,6 +28,8 @@ Bus 002 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub</code></pre>
 
 8. Follow instructions displayed on your device
 
+**(WARNING: Your device will display a message indicating that the app is not genuine. This is because the manufacturer has not verified the app yet)**
+
 9. Once you have completed the installation you will be able to connect to OneWallet. 
  - Open OneWallet chrome extension
  - Open the "Hardware Wallet" on the left pane under Administration
