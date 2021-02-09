@@ -1,3 +1,5 @@
+The following contains instructions on how to install the OneLedger app onto a Ledger Nano S device. 
+
 ## Setup
 If you are running Mac OS or Windows then you need to set up a virtual machine before installing the app. Please check the [Install with Virtualbox](#install-with-virtualbox) section for instructions. If you are running a Linux OS then you can proceed to [Install From Linux](#install-from-linux).
 
