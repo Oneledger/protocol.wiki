@@ -34,7 +34,7 @@ Bus 002 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub</code></pre>
 
 8. Follow instructions displayed on your device
 
-**(WARNING: Your device will display a message indicating that the app is not genuine. This is because the app was sent to Ledger but they have not indicated whether it was verified. It is not officially released from them)**
+**(WARNING: Your device will display a message indicating that the app is not genuine. This is because the app was sent to Ledger but they have not advised whether it was verified. It is not officially released from them)**
 ![install1](https://f.hubspotusercontent40.net/hubfs/5671690/Ledger/IMG_20210212_110345136.jpg)
 ![install2](https://f.hubspotusercontent40.net/hubfs/5671690/Ledger/IMG_20210212_110439585.jpg)
 ![instal3](https://f.hubspotusercontent40.net/hubfs/5671690/Ledger/IMG_20210212_110519020.jpg)
