@@ -11,6 +11,8 @@ IMPORTANT*** Please verify the md5 hash of the downloaded file. This will ensure
  <pre><code>(Windows) CertUtil -hashfile [path to file] MD5
 (macOS) md5 [path to file]</code></pre>
 3. Import image through Virtualbox - File -> Import appliance
+![Import1](https://f.hubspotusercontent40.net/hubfs/5671690/Ledger/ledger1.png)
+![Import2](https://f.hubspotusercontent40.net/hubfs/5671690/Ledger/ledger3.png)
 4. Once imported, start the machine and login:
 <pre><code>user: bolos
 password: bolos
@@ -19,6 +21,8 @@ password: bolos
   - Plug in your Nano S device and unlock it
   - Open BOLOs-Installer Virtual machine settings. Go to the USB section and on the right side you will see an icon to add new filter. Click on that and you should be able to see your Ledger Nano s device listed. Select that device to add the new filter. 
   - (Windows) Check the "Devices" menu at the top of the virtualbox window. Scroll down to USB and select your Ledger Nano S in order to mount the device to your virtual machine.
+![login2](https://f.hubspotusercontent40.net/hubfs/5671690/Ledger/ledger4.png)
+![login1](https://f.hubspotusercontent40.net/hubfs/5671690/Ledger/ledger5.png)
 6. Run the lsusb command in a terminal to see if your device is visible:
 <pre><code>$ lsusb
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
@@ -31,6 +35,9 @@ Bus 002 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub</code></pre>
 8. Follow instructions displayed on your device
 
 **(WARNING: Your device will display a message indicating that the app is not genuine. This is because the manufacturer has not verified the app yet)**
+![install1](https://f.hubspotusercontent40.net/hubfs/5671690/Ledger/IMG_20210212_110345136.jpg)
+![install2](https://f.hubspotusercontent40.net/hubfs/5671690/Ledger/IMG_20210212_110439585.jpg)
+![instal3](https://f.hubspotusercontent40.net/hubfs/5671690/Ledger/IMG_20210212_110519020.jpg)
 
 9. Once you have completed the installation you will be able to connect to OneWallet. 
  - Open OneWallet chrome extension
