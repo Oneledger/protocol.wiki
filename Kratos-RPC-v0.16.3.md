@@ -1053,11 +1053,11 @@ Sample response
     "jsonrpc":"2.0",
     "params":{
         "privateKey":{
-            "type":"ed25519",
+            "keyType":"ed25519",
             "data":"LDaBO2Ddf3/8+KdTOPVUSHkKMA/EHeI1Q7+r1Q8LhpExvJbpebaGkWLK/i6Q7bnuJEP01kJMtcACeFH2H9T/IQ=="
         },
         "publicKey":{
-            "type":"ed25519",
+            "keyType":"ed25519",
             "data":"MbyW6Xm2hpFiyv4ukO257iRD9NZCTLXAAnhR9h/U/yE="
         },
         "type":0,
