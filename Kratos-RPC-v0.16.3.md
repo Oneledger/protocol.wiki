@@ -1252,6 +1252,7 @@ Sample Response
     }
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -1260,6 +1261,7 @@ Sample Response
     "method":"owner.GenerateNewAccount",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -1288,6 +1290,7 @@ Sample Response
     "deleted":[Status - true/false]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -1295,6 +1298,14 @@ Sample Response
     },
     "method":"owner.DeleteAccount",
     "id":123
+}
+Sample Response
+{
+    "jsonrpc": "2.0",
+    "id": 123,
+    "result": {
+        "deleted": true
+    }
 }
 </code></pre>
 #### `owner.ListAccounts`
@@ -1309,6 +1320,7 @@ Sample Response
     }
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -1317,6 +1329,7 @@ Sample Response
     "method":"owner.ListAccounts",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -1374,6 +1387,7 @@ Sample Response
     }
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -1382,6 +1396,7 @@ Sample Response
     "method":"owner.ListAccountAddresses",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -1416,6 +1431,7 @@ Sample Response
  
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -1425,6 +1441,7 @@ Sample Response
     "method":"owner.SignWithAddress",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -1456,6 +1473,7 @@ Sample Response
     }
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -1464,6 +1482,7 @@ Sample Response
     "method":"owner.NewAccount",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -1475,9 +1494,12 @@ Sample Response
                 "keyType":"ed25519",
                 "data":"5kXw4aaYZArqltewGJIBkXQj4QCY9Qbl8RnJTAbRhwI="
             },
-            "privateKey":null
+            "privateKey":{
+                "keyType": "ed25519",
+                "data": "null" (This will create new Private Key, For security reasons we are showing null.)
         }
-    }
+     }
+  }
 }
 </code></pre>
 
@@ -1495,6 +1517,7 @@ Sample Response
     "name":[Node Name]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -1503,6 +1526,7 @@ Sample Response
     "method":"node.NodeName",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -1521,6 +1545,7 @@ Sample Response
     "address":[Node Address]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -1529,6 +1554,7 @@ Sample Response
     "method":"node.Address",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -1551,6 +1577,7 @@ Sample Response
     "id":[Node ID]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -1559,6 +1586,7 @@ Sample Response
     "method":"node.ID",
     "id":123
 }
+Sample Response
 {
     "jsonrpc": "2.0",
     "id": 123,
