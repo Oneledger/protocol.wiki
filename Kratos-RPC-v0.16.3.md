@@ -26,13 +26,13 @@
     + [`query.ListTxTypes`](#querylisttxtypes)
     + [`query.Tx`](#querytx)
   * [Owner [`owner`]](#owner-owner)
+    + [`owner.NewAccount`](#ownernewaccount)
     + [`owner.AddAccount`](#owneraddaccount)
     + [`owner.GenerateNewAccount`](#ownergeneratenewaccount)
     + [`owner.DeleteAccount`](#ownerdeleteaccount)
     + [`owner.ListAccounts`](#ownerlistaccounts)
     + [`owner.ListAccountAddresses`](#ownerlistaccountaddresses)
     + [`owner.SignWithAddress`](#ownersignwithaddress)
-    + [`owner.NewAccount`](#ownernewaccount)
   * [Node [`node`]](#node-node)
     + [`node.NodeName`](#nodenodename)
     + [`node.Address`](#nodeaddress)
@@ -1196,6 +1196,52 @@ Sample Response
   * Provides service to sign transactions using specific accounts. 
 
 **Methods:**
+#### `owner.NewAccount`
+  * Creates new account by generating a new key pair and setting the name provided in the request. 
+<pre><code>
+//Parameter List
+{
+    "name":[Name of Account]
+}
+//Response
+{
+    "account":{
+        "type":[Chain Type]
+        "name":[Account Name]
+        "publicKey":[Public Key base64 encoded]
+        "privateKey":[Private Key base64 encoded]
+    }
+}
+//Example
+Sample Request
+{
+    "jsonrpc":"2.0",
+    "params":{
+        "name":"Alice"
+    },
+    "method":"owner.NewAccount",
+    "id":123
+}
+Sample Response
+{
+    "jsonrpc":"2.0",
+    "id":123,
+    "result":{
+        "account":{
+            "type":0,
+            "name":"Alice",
+            "publicKey":{
+                "keyType":"ed25519",
+                "data":"5kXw4aaYZArqltewGJIBkXQj4QCY9Qbl8RnJTAbRhwI="
+            },
+            "privateKey":{
+                "keyType": "ed25519",
+                "data": "null" (This will create new Private Key, For security reasons we are showing null.)
+        }
+     }
+  }
+}
+</code></pre>
 #### `owner.AddAccount`
   * Adds an account to the node wallet.
 <pre><code>
@@ -1454,52 +1500,6 @@ Sample Response
             "Signed":"dHXdEV0yb1zf9KxQOQ799/su51mJOhgUNQxqSjIrv/XaBx38alN32YDth/TJWzeFOVYafU+ANlnEP3H4KF2PBg=="
         }
     }
-}
-</code></pre>
-#### `owner.NewAccount`
-  * Creates new account by generating a new key pair and setting the name provided in the request. 
-<pre><code>
-//Parameter List
-{
-    "name":[Name of Account]
-}
-//Response
-{
-    "account":{
-        "type":[Chain Type]
-        "name":[Account Name]
-        "publicKey":[Public Key base64 encoded]
-        "privateKey":[Private Key base64 encoded]
-    }
-}
-//Example
-Sample Request
-{
-    "jsonrpc":"2.0",
-    "params":{
-        "name":"Alice"
-    },
-    "method":"owner.NewAccount",
-    "id":123
-}
-Sample Response
-{
-    "jsonrpc":"2.0",
-    "id":123,
-    "result":{
-        "account":{
-            "type":0,
-            "name":"Alice",
-            "publicKey":{
-                "keyType":"ed25519",
-                "data":"5kXw4aaYZArqltewGJIBkXQj4QCY9Qbl8RnJTAbRhwI="
-            },
-            "privateKey":{
-                "keyType": "ed25519",
-                "data": "null" (This will create new Private Key, For security reasons we are showing null.)
-        }
-     }
-  }
 }
 </code></pre>
 
