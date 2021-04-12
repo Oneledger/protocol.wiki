@@ -1243,7 +1243,7 @@ Sample Response
 }
 </code></pre>
 #### `owner.AddAccount`
-  * Adds an account to the node wallet.
+  * You need Public and Private keys which Adds an account with address to the node wallet.
 <pre><code>
 //Parameter List
 {
