@@ -1290,7 +1290,7 @@ Sample Response
             "name": "Alice",
             "publicKey": {
                 "keyType": "ed25519",
-                "data": "xw1xcsSIcziaEjDJNaPvIV5ghAY+3AdQGg/BsVm/Yok="
+                "data": "MbyW6Xm2hpFiyv4ukO257iRD9NZCTLXAAnhR9h/U/yE="
             },
             "privateKey": null
         }
