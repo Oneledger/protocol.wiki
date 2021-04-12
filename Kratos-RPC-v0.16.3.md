@@ -1262,6 +1262,7 @@ Sample Response
     }
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -1279,6 +1280,23 @@ Sample Response
     "method":"owner.AddAccount",
     "id":123
 }
+Sample Response
+{
+    "jsonrpc": "2.0",
+    "id": 123,
+    "result": {
+        "account": {
+            "type": 0,
+            "name": "Alice",
+            "publicKey": {
+                "keyType": "ed25519",
+                "data": "xw1xcsSIcziaEjDJNaPvIV5ghAY+3AdQGg/BsVm/Yok="
+            },
+            "privateKey": null
+        }
+    }
+}
+
 </code></pre>
 #### `owner.GenerateNewAccount`
   * Generates new account on the node wallet given a name. 
