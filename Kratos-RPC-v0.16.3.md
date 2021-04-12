@@ -610,7 +610,7 @@ ONS (Oneledger Name Service)
 #### `query.Balance`
   * Return the balance of the address provided
 <pre><code>
-Request
+//Parameter List
 
 {
 "Address": Oneledger address to query for balance
@@ -626,194 +626,240 @@ Response
 Example
 Sample Request
 {
-"address": "017548f8774f9602b4e25743050d3a8ab37f1341"
+    "jsonrpc":"2.0",
+    "params":{
+       "address": "017548f8774f9602b4e25743050d3a8ab37f1341" 
+    },
+    "method":"query.Balance",
+    "id":123
 }
 Sample response
 {
-"balance": "500000000 OLT, 1000 VT"
-"height" : 252
+    "jsonrpc": "2.0",
+    "id": 123,
+    "result": {
+        "balance": "500000000 OLT, 1000 VT",
+        "height": 252
+    }
 }
 </code></pre> 
 #### `query.ListCurrencies`
   * Returns a list of all the currencies supported by the network.
  <pre><code>
-Request
+//Parameter List
 
 {}
 
 Response
 
 {
-"Currencies : The list of all currencies supported by oneledger network
+"Currencies" : [The list of all currencies supported by oneledger network]
 }
 
 Example
 Sample Request
-{}
+{
+    "jsonrpc":"2.0",
+    "params":{
+        
+    },
+    "method":"query.ListCurrencies",
+    "id":123
+}
 Sample response
 {
-{
-"currencies": [
-                {
-                        "id": 2,
-                        "name": "BTC",
-                        "chain": 1,
-                        "decimal": 8,
-                        "unit": "satoshi"
-                },
-                {
-                        "id": 3,
-                        "name": "ETH",
-                        "chain": 2,
-                        "decimal": 18,
-                        "unit": "wei"
-                },
-                {
-                        "id": 4,
-                        "name": "TTC",
-                        "chain": 3,
-                        "decimal": 18,
-                        "unit": "testUnits"
-                },
-                {
-                        "id": 0,
-                        "name": "OLT",
-                        "chain": 0,
-                        "decimal": 18,
-                        "unit": "nue"
-                },
-                {
-                        "id": 1,
-                        "name": "VT",
-                        "chain": 0,
-                        "decimal": 0,
-                        "unit": "vt"
-                }
+    "jsonrpc": "2.0",
+    "id": 123,
+    "result": {
+        "currencies": [
+            {
+                "id": 3,
+                "name": "ETH",
+                "chain": 2,
+                "decimal": 18,
+                "unit": "wei"
+            },
+            {
+                "id": 4,
+                "name": "TTC",
+                "chain": 3,
+                "decimal": 18,
+                "unit": "testUnits"
+            },
+            {
+                "id": 0,
+                "name": "OLT",
+                "chain": 0,
+                "decimal": 18,
+                "unit": "nue"
+            },
+            {
+                "id": 1,
+                "name": "VT",
+                "chain": 0,
+                "decimal": 0,
+                "unit": "vt"
+            },
+            {
+                "id": 2,
+                "name": "BTC",
+                "chain": 1,
+                "decimal": 8,
+                "unit": "satoshi"
+            }
         ]
-}
-
+    }
 }
 </code></pre>
 #### `query.ListValidators`
   * Returns a list of all validators in the network
 <pre><code>
-Request
+//Parameter List
 
 {}
 
 Response
 
 {
-"Validators : The list of active validators
+"Validators" : [The list of active validators]
 "Height" : Height at which this validator set was active
 }
 
 Example
 Sample Request
-{}
+{
+    "jsonrpc":"2.0",
+    "params":{
+        
+    },
+    "method":"query.ListValidators",
+    "id":123
+}
 Sample response
 {
-"validators": [
-                {
-                        "address": "0lt5cd1cb92c8bb66f797fe497b8d13ca1f0d42b837",
-                        "stakeAddress": "0lt017548f8774f9602b4e25743050d3a8ab37f1341",
-                        "pubKey": {
-                                "keyType": "ed25519",
-                                "data": "nutsOXOFAwGyInFCkwDGFk6XuK4Z6OkZZozIxg0sO9I="
-                        },
-                        "ecdsaPubkey": {
-                                "keyType": "btcecsecp",
-                                "data": "Anhh01SKMFHM/rapk+CgtMyayehsYEgX2kIWsQ0bZjPX"
-                        },
-                        "power": 1,
-                        "name": "2",
-                        "staking": "1"
+    "jsonrpc": "2.0",
+    "id": 123,
+    "result": {
+        "validators": [
+            {
+                "address": "0lt14599f2e9b51c4c6d900259df8afd0a05fb6e5af",
+                "stakeAddress": "0lt3980044a3407f82f16f22322ca75b429981a203a",
+                "pubKey": {
+                    "keyType": "ed25519",
+                    "data": "jNDIUggQHzXLOVQKqNaVhpcUI66rTYvVK3Pb2VDxNis="
                 },
-                {
-                        "address": "0lt744c4b3ba633b52bb884901d927de8725aa6688b",
-                        "stakeAddress": "0ltd97c69531169bf142ef40279ff2a00a0802e5df2",
-                        "pubKey": {
-                                "keyType": "ed25519",
-                                "data": "oDbcG7aaylO0NueBGG7Y+ic8c0RwmJY4cIVdrpBVxG8="
-                        },
-                        "ecdsaPubkey": {
-                                "keyType": "btcecsecp",
-                                "data": "AwFv2czgpTvBWePkkX2sASwFlvS8yFIk8hLbzW0voR6y"
-                        },
-                        "power": 1,
-                        "name": "1",
-                        "staking": "1"
+                "ecdsaPubkey": {
+                    "keyType": "btcecsecp",
+                    "data": "AmIT/L/PMfuoSBPXe8DcziLkL1IU0o3DEP1RRkTgY6uL"
                 },
-                {
-                        "address": "0lt82212fa90f9e756157deb2a898cbcef0bdfb2894",
-                        "stakeAddress": "0ltd97c69531169bf142ef40279ff2a00a0802e5df2",
-                        "pubKey": {
-                                "keyType": "ed25519",
-                                "data": "IDbMxCzm/txrXg/oQw/R6UYEmmr3FIuXLM44z+8mQ7E="
-                        },
-                        "ecdsaPubkey": {
-                                "keyType": "btcecsecp",
-                                "data": "AwsE49/9XJMIKMoZXVg8ELsjPa7NRZ/l5we0QSwtLcFp"
-                        },
-                        "power": 1,
-                        "name": "3",
-                        "staking": "1"
+                "power": 1,
+                "name": "2",
+                "staking": "1"
+            },
+            {
+                "address": "0lt419fb9a47ac3933b549d385acfa3d398501b841c",
+                "stakeAddress": "0ltfbfd640f66edb60761ab0711f6be81064937d649",
+                "pubKey": {
+                    "keyType": "ed25519",
+                    "data": "RXPqcZFZJy30ddToMkxI9q5I1VvyRrseegH0KAdN9a0="
                 },
-                {
-                        "address": "0lt8836acba073396224db72d0226874a0a3fc6c2a6",
-                        "stakeAddress": "0lt017548f8774f9602b4e25743050d3a8ab37f1341",
-                        "pubKey": {
-                                "keyType": "ed25519",
-                                "data": "pZ1gZj638N/8n3Sl/V0eEd2MncMp17IJMTXhZjb1bqM="
-                        },
-                        "ecdsaPubkey": {
-                                "keyType": "btcecsecp",
-                                "data": "A0+wv3zy9jxY+E/8VYAgW2wAw42CqLnOZWcLeD5pZp/g"
-                        },
-                        "power": 1,
-                        "name": "0",
-                        "staking": "1"
-                }
+                "ecdsaPubkey": {
+                    "keyType": "btcecsecp",
+                    "data": "A2e1cRQpwddLURRlQVF1sDLCHUPZwIcyVi9Dw6J9egBg"
+                },
+                "power": 1,
+                "name": "1",
+                "staking": "1"
+            },
+            {
+                "address": "0ltdf5e8258889c3fff3de33434afdf596bf2a09127",
+                "stakeAddress": "0ltae4eaeb40289a90933fe90cda9e0695da828e9a5",
+                "pubKey": {
+                    "keyType": "ed25519",
+                    "data": "dROO6e33DIOrFG86WFo9Fm1KIY6npDjHjvRINLOSBpU="
+                },
+                "ecdsaPubkey": {
+                    "keyType": "btcecsecp",
+                    "data": "Ax0VmGAG3sqTcg7C7JS9WD3uZOHSdEhqyA3kOtcPiNIC"
+                },
+                "power": 1,
+                "name": "3",
+                "staking": "1"
+            },
+            {
+                "address": "0ltf5a2dd98d1145f3f7d350b627e8efe52da757281",
+                "stakeAddress": "0ltedaaa2a4cddebd0ca19a7e9bdece0478ee87fe0f",
+                "pubKey": {
+                    "keyType": "ed25519",
+                    "data": "hFU+QpII2WYVZEGWYiFhyCpcXqoxopTmpVwm0VwwL1Q="
+                },
+                "ecdsaPubkey": {
+                    "keyType": "btcecsecp",
+                    "data": "AnB1iTgyByTm6ksFhmf+mkWIl+o1a2ojyjauV1Xofa6R"
+                },
+                "power": 1,
+                "name": "0",
+                "staking": "1"
+            }
         ],
-"height": 448
+        "height": 448,
+        "vmap": {
+            "0lt14599f2e9b51c4c6d900259df8afd0a05fb6e5af": true,
+            "0lt419fb9a47ac3933b549d385acfa3d398501b841c": true,
+            "0ltdf5e8258889c3fff3de33434afdf596bf2a09127": true,
+            "0ltf5a2dd98d1145f3f7d350b627e8efe52da757281": true
+        },
+        "fmap": {}
+    }
 }
 
 </code></pre>
 #### `query.FeeOptions`
   * Returns the fee options ,which includes the currency and decimal points used to pay oneledger fees.
 <pre><code>
-Request
+//Parameter List
 
 {}
 
 Response
 
 {
-"FeeOption : The options used to create oneledger trasaction fees
+"FeeOption" : The options used to create oneledger trasaction fees
 }
 
 Example
 Sample Request
-{}
+{
+    "jsonrpc":"2.0",
+    "params":{
+        
+    },
+    "method":"query.FeeOptions",
+    "id":123
+}
 Sample response
 {
-"feeOption": {
-                "feeCurrency": {
-                        "id": 0,
-                        "name": "OLT",
-                        "chain": 0,
-                        "decimal": 18,
-                        "unit": "nue"
-                },
-                "minFeeDecimal": 9
+    "jsonrpc": "2.0",
+    "id": 123,
+    "result": {
+        "feeOption": {
+            "feeCurrency": {
+                "id": 0,
+                "name": "OLT",
+                "chain": 0,
+                "decimal": 18,
+                "unit": "nue"
+            },
+            "minFeeDecimal": 9
         }
+    }
 }
 </code></pre>
 #### `query.CurrencyBalance`
   * Takes an address and currency as input.
   * Returns the currency balance for that address
 <pre><code>
-Request
+//Parameter List
 
 {
 "Currency" : The currency whose balance is required 
@@ -831,125 +877,213 @@ Response
 Example
 Sample Request
 {
-"currency": "OLT",
-"address": "0lteee3de610ee134b18a39e52d4cc4420323809f28"
+    "jsonrpc":"2.0",
+    "params":{
+        "currency": "OLT",
+        "address": "0lteee3de610ee134b18a39e52d4cc4420323809f28"   
+    },
+    "method":"query.CurrencyBalance",
+    "id":123
 }
 
 Sample response
 {
-"currency": "OLT",
-"balance": "200000000",
-"height": 120
+    "jsonrpc": "2.0",
+    "id": 123,
+    "result": {
+        "currency": "OLT",
+        "balance": "200000000",
+        "height": 120
+    }
 }
 </code></pre>
 #### `query.ListTxTypes`
   * Returns a list of all the transaction types supported by the network.
  <pre><code>
-Request
+//Parameter List
 
 {}
 
 Response
 
 {
-"TxTypes : The list of all Transaction types supported by oneledger network
+"TxTypes" : [The list of all Transaction types supported by oneledger network]
 }
 
 Example
 Sample Request
-{}
+{
+    "jsonrpc":"2.0",
+    "params":{
+
+    },
+    "method":"query.ListTxTypes",
+    "id":123
+}
 Sample response
 {
-"txTypes": [
-                {
-                        "TxTypeNum": 1,
-                        "TxTypeString": "SEND"
-                },
-                {
-                        "TxTypeNum": 17,
-                        "TxTypeString": "APPLY_VALIDATOR"
-                },
-                {
-                        "TxTypeNum": 18,
-                        "TxTypeString": "WITHDRAW"
-                },
-                {
-                        "TxTypeNum": 33,
-                        "TxTypeString": "DOMAIN_CREATE"
-                },
-                {
-                        "TxTypeNum": 34,
-                        "TxTypeString": "DOMAIN_UPDATE"
-                },
-                {
-                        "TxTypeNum": 35,
-                        "TxTypeString": "DOMAIN_SELL"
-                },
-                {
-                        "TxTypeNum": 36,
-                        "TxTypeString": "DOMAIN_PURCHASE"
-                },
-                {
-                        "TxTypeNum": 37,
-                        "TxTypeString": "DOMAIN_SEND"
-                },
-                {
-                        "TxTypeNum": 38,
-                        "TxTypeString": "DOMAIN_DELETE_SUB"
-                },
-                {
-                        "TxTypeNum": 39,
-                        "TxTypeString": "DOMAIN_RENEW"
-                },
-                {
-                        "TxTypeNum": 129,
-                        "TxTypeString": "BTC_LOCK"
-                },
-                {
-                        "TxTypeNum": 130,
-                        "TxTypeString": "BTC_ADD_SIGNATURE"
-                },
-                {
-                        "TxTypeNum": 131,
-                        "TxTypeString": "BTC_BROADCAST_SUCCESS"
-                },
-                {
-                        "TxTypeNum": 132,
-                        "TxTypeString": "BTC_REPORT_FINALITY_MINT"
-                },
-                {
-                        "TxTypeNum": 133,
-                        "TxTypeString": "BTC_EXT_MINT"
-                },
-                {
-                        "TxTypeNum": 134,
-                        "TxTypeString": "BTC_REDEEM"
-                },
-                {
-                        "TxTypeNum": 135,
-                        "TxTypeString": "BTC_FAILED_BROADCAST_RESET"
-                },
-                {
-                        "TxTypeNum": 145,
-                        "TxTypeString": "ETH_LOCK"
-                },
-                {
-                        "TxTypeNum": 146,
-                        "TxTypeString": "ETH_REPORT_FINALITY_MINT"
-                },
-                {
-                        "TxTypeNum": 147,
-                        "TxTypeString": "ETH_REDEEM"
-                },
-                {
-                        "TxTypeNum": 148,
-                        "TxTypeString": "ERC20_LOCK"
-                },
-                {
-                        "TxTypeNum": 149,
-                        "TxTypeString": "ERC20_REDEEM"
-                }
+    "jsonrpc": "2.0",
+    "id": 123,
+    "result": {
+        "txTypes": [
+            {
+                "TxTypeNum": 1,
+                "TxTypeString": "SEND"
+            },
+            {
+                "TxTypeNum": 2,
+                "TxTypeString": "SENDPOOL"
+            },
+            {
+                "TxTypeNum": 17,
+                "TxTypeString": "STAKE"
+            },
+            {
+                "TxTypeNum": 18,
+                "TxTypeString": "UNSTAKE"
+            },
+            {
+                "TxTypeNum": 19,
+                "TxTypeString": "WITHDRAW"
+            },
+            {
+                "TxTypeNum": 33,
+                "TxTypeString": "DOMAIN_CREATE"
+            },
+            {
+                "TxTypeNum": 34,
+                "TxTypeString": "DOMAIN_UPDATE"
+            },
+            {
+                "TxTypeNum": 35,
+                "TxTypeString": "DOMAIN_SELL"
+            },
+            {
+                "TxTypeNum": 36,
+                "TxTypeString": "DOMAIN_PURCHASE"
+            },
+            {
+                "TxTypeNum": 37,
+                "TxTypeString": "DOMAIN_SEND"
+            },
+            {
+                "TxTypeNum": 38,
+                "TxTypeString": "DOMAIN_DELETE_SUB"
+            },
+            {
+                "TxTypeNum": 39,
+                "TxTypeString": "DOMAIN_RENEW"
+            },
+            {
+                "TxTypeNum": 48,
+                "TxTypeString": "PROPOSAL_CREATE"
+            },
+            {
+                "TxTypeNum": 49,
+                "TxTypeString": "PROPOSAL_CANCEL"
+            },
+            {
+                "TxTypeNum": 50,
+                "TxTypeString": "PROPOSAL_FUND"
+            },
+            {
+                "TxTypeNum": 51,
+                "TxTypeString": "PROPOSAL_VOTE"
+            },
+            {
+                "TxTypeNum": 52,
+                "TxTypeString": "PROPOSAL_FINALIZE"
+            },
+            {
+                "TxTypeNum": 53,
+                "TxTypeString": "EXPIRE_VOTES"
+            },
+            {
+                "TxTypeNum": 54,
+                "TxTypeString": "PROPOSAL_WITHDRAW_FUNDS"
+            },
+            {
+                "TxTypeNum": 65,
+                "TxTypeString": "WITHDRAW_REWARD"
+            },
+            {
+                "TxTypeNum": 81,
+                "TxTypeString": "ADD_NETWORK_DELEGATION"
+            },
+            {
+                "TxTypeNum": 82,
+                "TxTypeString": "NETWORK_UNDELEGATE"
+            },
+            {
+                "TxTypeNum": 83,
+                "TxTypeString": "REWARDS_WITHDRAW_NETWORK_DELEGATE"
+            },
+            {
+                "TxTypeNum": 84,
+                "TxTypeString": "REWARDS_REINVEST_NETWORK_DELEGATE"
+            },
+            {
+                "TxTypeNum": 97,
+                "TxTypeString": "ALLEGATION"
+            },
+            {
+                "TxTypeNum": 98,
+                "TxTypeString": "ALLEGATION_VOTE"
+            },
+            {
+                "TxTypeNum": 99,
+                "TxTypeString": "RELEASE"
+            },
+            {
+                "TxTypeNum": 129,
+                "TxTypeString": "BTC_LOCK"
+            },
+            {
+                "TxTypeNum": 130,
+                "TxTypeString": "BTC_ADD_SIGNATURE"
+            },
+            {
+                "TxTypeNum": 131,
+                "TxTypeString": "BTC_BROADCAST_SUCCESS"
+            },
+            {
+                "TxTypeNum": 132,
+                "TxTypeString": "BTC_REPORT_FINALITY_MINT"
+            },
+            {
+                "TxTypeNum": 133,
+                "TxTypeString": "BTC_EXT_MINT"
+            },
+            {
+                "TxTypeNum": 134,
+                "TxTypeString": "BTC_REDEEM"
+            },
+            {
+                "TxTypeNum": 135,
+                "TxTypeString": "BTC_FAILED_BROADCAST_RESET"
+            },
+            {
+                "TxTypeNum": 145,
+                "TxTypeString": "ETH_LOCK"
+            },
+            {
+                "TxTypeNum": 146,
+                "TxTypeString": "ETH_REPORT_FINALITY_MINT"
+            },
+            {
+                "TxTypeNum": 147,
+                "TxTypeString": "ETH_REDEEM"
+            },
+            {
+                "TxTypeNum": 148,
+                "TxTypeString": "ERC20_LOCK"
+            },
+            {
+                "TxTypeNum": 149,
+                "TxTypeString": "ERC20_REDEEM"
+            }
         ]
+    }
 }
 
 </code></pre>
@@ -957,7 +1091,7 @@ Sample response
   * Takes a oneledger transaction as input.
   * Return the details for the transaction 
 <pre><code>
-Request
+//Parameter List
 
 {
 "Hash": Transaction hash of any oneledger transaction
@@ -973,11 +1107,19 @@ Response
 Example
 Sample Request
 {
-"hash": "8E39280173F7820E6FCD34B7AAD249B0DD4FC2786671D69D7F247F672C644DA5",
-"prove": true
+    "jsonrpc":"2.0",
+    "params":{
+        "hash": "8E39280173F7820E6FCD34B7AAD249B0DD4FC2786671D69D7F247F672C644DA5",
+        "prove": true
+    },
+    "method":"query.Tx",
+    "id":123
 }
-
 Sample response
+{
+    "jsonrpc": "2.0",
+    "id": 123,
+    "result":   
 {
 "hash": "8E39280173F7820E6FCD34B7AAD249B0DD4FC2786671D69D7F247F672C644DA5",
 "height": 87,
@@ -1021,6 +1163,7 @@ Sample response
 			"aunts": null
 		}
 	}
+   }
 }
 </code></pre> 
 
@@ -1351,7 +1494,7 @@ Sample response
 {}
 //Response
 {
-    "name":[Node Address]
+    "address":[Node Address]
 }
 //Example
 {
@@ -1380,6 +1523,7 @@ Sample response
 }
 //Response
 {
+    "publicKey": [Public Key]
     "id":[Node ID]
 }
 //Example
