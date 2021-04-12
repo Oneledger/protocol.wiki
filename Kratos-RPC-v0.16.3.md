@@ -252,8 +252,8 @@ Sample Request
     "jsonrpc":"2.0",
     "params":{
         "gas":400000,
-        "to":"0ltea0bf7a235ae8776879bd66ca80f98e2695eb84b",
         "from":"0lt7065363c3a4cb58ddfb7f5d12d501a8b6758ed44",
+        "to":"0ltea0bf7a235ae8776879bd66ca80f98e2695eb84b",
         "gasprice":{
             "currency":"OLT",
             "value":"1000000000"
