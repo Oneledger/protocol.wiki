@@ -107,6 +107,7 @@
     "log": [Log message]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -120,6 +121,7 @@
     "method":"broadcast.TxCommit",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -153,6 +155,7 @@
     "rawTx":[Raw Send Transaction (Base64 encoded)]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -171,6 +174,7 @@
     "method":"tx.CreateRawSend",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -200,6 +204,7 @@
     "rawTx":[Raw Transaction (Base64 encoded)]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -217,6 +222,7 @@
     "method":"tx.ApplyValidator",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -241,6 +247,7 @@
     "rawTx":[Raw Transaction (Base64 encoded)]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -255,6 +262,7 @@
     "method":"tx.WithdrawReward",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -279,6 +287,7 @@
     "rawTx":[Raw Transaction (Base64 encoded)]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -293,6 +302,7 @@
     "method":"tx.PurgeValidator",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -321,6 +331,7 @@ ONS (Oneledger Name Service)
     "rawTx":[Raw Transaction base64 encoded]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -340,6 +351,7 @@ ONS (Oneledger Name Service)
     "method":"tx.ONS_CreateRawCreate",
     "id":123
 }
+Sample Reponse
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -365,6 +377,7 @@ ONS (Oneledger Name Service)
     "rawTx":[Raw Transaction base64 encoded]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -381,6 +394,7 @@ ONS (Oneledger Name Service)
     "method":"tx.ONS_CreateRawUpdate",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -407,6 +421,7 @@ ONS (Oneledger Name Service)
     "rawTx":[Raw Transaction base64 encoded]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -426,6 +441,7 @@ ONS (Oneledger Name Service)
     "method":"tx.ONS_CreateRawRenew",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -452,6 +468,7 @@ ONS (Oneledger Name Service)
     "rawTx":[Raw Transaction base64 encoded]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -471,6 +488,7 @@ ONS (Oneledger Name Service)
     "method":"tx.ONS_CreateRawSale",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -496,6 +514,7 @@ ONS (Oneledger Name Service)
     "rawTx":[Raw Transaction base64 encoded]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -515,6 +534,7 @@ ONS (Oneledger Name Service)
     "method":"tx.ONS_CreateRawBuy",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -539,6 +559,7 @@ ONS (Oneledger Name Service)
     "rawTx":[Raw Transaction base64 encoded]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -557,6 +578,7 @@ ONS (Oneledger Name Service)
     "method":"tx.ONS_CreateRawSend",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -580,6 +602,7 @@ ONS (Oneledger Name Service)
     "rawTx":[Raw Transaction base64 encoded]
 }
 //Example
+Sample Request
 {
     "jsonrpc":"2.0",
     "params":{
@@ -594,6 +617,7 @@ ONS (Oneledger Name Service)
     "method":"tx.ONS_CreateRawDeleteSub",
     "id":123
 }
+Sample Response
 {
     "jsonrpc":"2.0",
     "id":123,
@@ -633,7 +657,7 @@ Sample Request
     "method":"query.Balance",
     "id":123
 }
-Sample response
+Sample Response
 {
     "jsonrpc": "2.0",
     "id": 123,
@@ -666,7 +690,7 @@ Sample Request
     "method":"query.ListCurrencies",
     "id":123
 }
-Sample response
+Sample Response
 {
     "jsonrpc": "2.0",
     "id": 123,
@@ -735,7 +759,7 @@ Sample Request
     "method":"query.ListValidators",
     "id":123
 }
-Sample response
+Sample Response
 {
     "jsonrpc": "2.0",
     "id": 123,
@@ -837,7 +861,7 @@ Sample Request
     "method":"query.FeeOptions",
     "id":123
 }
-Sample response
+Sample Response
 {
     "jsonrpc": "2.0",
     "id": 123,
@@ -886,7 +910,7 @@ Sample Request
     "id":123
 }
 
-Sample response
+Sample Response
 {
     "jsonrpc": "2.0",
     "id": 123,
@@ -920,7 +944,7 @@ Sample Request
     "method":"query.ListTxTypes",
     "id":123
 }
-Sample response
+Sample Response
 {
     "jsonrpc": "2.0",
     "id": 123,
@@ -1115,7 +1139,7 @@ Sample Request
     "method":"query.Tx",
     "id":123
 }
-Sample response
+Sample Response
 {
     "jsonrpc": "2.0",
     "id": 123,
