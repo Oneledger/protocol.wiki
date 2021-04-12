@@ -1366,7 +1366,7 @@ Sample response
     "jsonrpc":"2.0",
     "id":123,
     "result":{
-        "address":"0lt9e7f268ca1ca26373b4d7eee3a6166642901e478"
+        "address":"0lt9b5b132418aea63df78c3d52fac83a4a9db924e4"
     }
 }
 </code></pre>
@@ -1388,14 +1388,15 @@ Sample response
     "params":{
 
     },
-    "method":"node.Address",
+    "method":"node.ID",
     "id":123
 }
 {
-    "jsonrpc":"2.0",
-    "id":123,
-    "result":{
-        "id":"9e7f268ca1ca26373b4d7eee3a6166642901e478"
+    "jsonrpc": "2.0",
+    "id": 123,
+    "result": {
+        "publicKey": "NJ5wnqGwp47lNyyns6lx8DLVVVOvgEaA4wb8VZgly5k=",
+        "id": "9b5b132418aea63df78c3d52fac83a4a9db924e4"
     }
 }
 </code></pre>
