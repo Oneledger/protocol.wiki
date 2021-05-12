@@ -13,8 +13,8 @@ There are 3 ways to setup OneLedger chronos Fullnode:
 This document is drafted based on Ubuntu 18.04,
 1. Download the binaries
 ```
-wget https://github.com/Oneledger/protocol/releases/download/v0.17.0/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.17.0/olfullnode
+wget https://github.com/Oneledger/protocol/releases/download/v0.17.2/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.17.2/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
@@ -41,14 +41,14 @@ md5sum olfullnode
 ```
 should get
 ```
- 9618d6b48d6e34406f7532bea2c80708  olfullnode
+ 8b1777d0ce66303ae1ae420a9dfa2953  olfullnode
 ```
 ```
 md5sum olclient 
 ```
 should get 
 ```
- deeba93c41194645f387eda3576e02e5  olclient
+ 15432371f5466d3e5a0746ddfeb9e95c  olclient
 ```
 
 4. Initialize the node 
@@ -201,7 +201,7 @@ sudo apt-get install docker-ce
 2. Now pull chronos Fullnode docker image from dockerhub.
 
 ```
-docker pull oneledgertech/chronos:v0.17.0
+docker pull oneledgertech/chronos:v0.17.2
 ```
 
 3. List out docker images
@@ -212,7 +212,7 @@ docker images
 The result will be similar to the below
 ```
 REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
-oneledgertech/chronos  v0.17.0             e20d8d1abd0a        20 hours ago        971MB
+oneledgertech/chronos  v0.17.2             e20d8d1abd0a        20 hours ago        971MB
 ```
 
 4. Now run the docker image to start chronos Fullnode inside a docker container, "image-id" can be found in the above result
@@ -230,7 +230,7 @@ The result will be similar to the below
 
 ```
 CONTAINER ID        IMAGE                   COMMAND                  CREATED             STATUS            PORTS                 NAMES
-524a3351778f        chronos:v0.17.0         "/bin/bash"              1 min ago           Up 1 min          0.0.0.0:80->8080/tcp  chronos
+524a3351778f        chronos:v0.17.2         "/bin/bash"              1 min ago           Up 1 min          0.0.0.0:80->8080/tcp  chronos
 ```
 
 6. Now connect to docker container, "Container-id" can be found in the above result
