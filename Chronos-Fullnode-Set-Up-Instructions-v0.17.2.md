@@ -241,5 +241,11 @@ docker exec -it "Container-id" bash
 cd /home/node/go/data
 ```
 
+7. Validate node status
+
+- Go to [chronos explorer](https://chronos.oneledger.network), check out the current block height
+- Use `olclient validatorset` command to see the block height showing on this node
+
+The node will take some time to catch up to chronos current height, wait until two heights are same or with only 1~2 block difference
 
 
