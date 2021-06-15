@@ -8,6 +8,7 @@ There are 3 ways to setup OneLedger chronos Fullnode:
 1. [Setup using binaries](#setup-using-binaries)
 2. [GCP Marketplace Image](#gcp-marketplace-image)
 3. [Docker Image](#docker-image)
+4. [Kubernetes](#kubernetes)
 
 ### Setup using binaries
 This document is drafted based on Ubuntu 18.04,
@@ -247,5 +248,268 @@ cd /home/node/go/data
 - Use `olclient validatorset` command to see the block height showing on this node
 
 The node will take some time to catch up to chronos current height, wait until two heights are same or with only 1~2 block difference
+
+***
+
+
+### Kubernetes
+1. Set timezone to UTC.
+```
+sudo timedatectl set-timezone UTC
+```
+
+
+2. Install Kubernetes cluster with one master node. First, login as ‘sudo’ user because the following set of commands need to be executed with ‘sudo’ permissions. Then, update your ‘apt-get’ repository.
+```
+$ sudo su
+# apt-get update
+```
+
+
+3. Turn off swap space, otherwise kubernetes will start throwing random errors.
+```
+swapoff -a; sed -i '/swap/d' /etc/fstab
+```
+
+
+4. Now update sysctl settings for Kubernetes networking.
+```
+cat >>/etc/sysctl.d/kubernetes.conf<<EOF
+net.bridge.bridge-nf-call-ip6tables = 1
+net.bridge.bridge-nf-call-iptables = 1
+EOF
+```
+
+
+5. To set your Virtual Machine with static IP modify the network interfaces file. Run following command to open the file:
+```
+# nano /etc/network/interfaces
+```
+
+Now enter the following lines in the file:
+
+```
+auto enp0s8
+iface enp0s8 inet static
+address <IP-Address-Of-VM>
+```
+
+Then press ‘Ctrl+X’, then press ‘Y’ and then press ‘Enter’ to Save the file.
+
+After this, restart your machine.
+
+
+6. Install openssh-server
+```
+# sudo apt-get install openssh-server
+```
+
+
+7. Now we have to install docker because docker images will be used for managing containers in the cluster. Run the following commands:
+```
+# sudo su
+# apt-get update 
+# apt-get install -y docker.io
+```
+
+
+8. Next we have to install three essential components(kubeadm, Kubelet and Kubectl) for setting up Kubernetes environment. 'Kubelet' is responsible for what's running on the machine. 'Kubeadm' is used for administrating the kubernetes cluster. 'Kubectl' is used for controlling configurations on nodes inside the cluster. Run the following commands to setup Kubernetes environment.
+```
+# apt-get update && apt-get install -y apt-transport-https curl
+# curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | apt-key add -
+# cat <<EOF >/etc/apt/sources.list.d/kubernetes.list
+deb http://apt.kubernetes.io/ kubernetes-xenial main
+EOF
+# apt-get update
+# apt-get install -y kubelet kubeadm kubectl
+```
+
+
+9. Update kubernetes configuration file, Run the below command:
+```
+# nano /etc/systemd/system/kubelet.service.d/10-kubeadm.conf
+```
+This will open a text editor, enter the following line after the last “Environment Variable”:
+```
+Environment=”cgroup-driver=systemd/cgroup-driver=cgroupfs”
+```
+Now press Ctrl+X, then press Y, and then press Enter to Save.
+
+
+10. Now Initialize Kubernetes Cluster, Update the below command with the ip address of your machine.
+```
+kubeadm init --apiserver-advertise-address=<IP-Address-Of-VM> --pod-network-cidr=192.168.0.0/16  --ignore-preflight-errors=all
+```
+
+
+11. After you initialize kubernetes cluster you will get the below output:
+```
+Your Kubernetes control-plane has initialized successfully!
+
+To start using your cluster, you need to run the following as a regular user:
+
+  mkdir -p $HOME/.kube
+  sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+  sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+Alternatively, if you are the root user, you can run:
+
+  export KUBECONFIG=/etc/kubernetes/admin.conf
+
+You should now deploy a pod network to the cluster.
+Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
+  https://kubernetes.io/docs/concepts/cluster-administration/addons/
+
+Then you can join any number of worker nodes by running the following on each as root:
+
+kubeadm join <IP-Address-Of-VM>:6443 --token 4v1bct.fcgl0wao43bg0vcu \
+	--discovery-token-ca-cert-hash sha256:a28cdb5bd3e2727b05c3286c96ca2d341eca055fc0b29a6246fdb322218d1ce5 
+```
+
+
+12. Now Deploy Calico network.
+```
+kubectl --kubeconfig=/etc/kubernetes/admin.conf create -f https://docs.projectcalico.org/v3.14/manifests/calico.yaml
+```
+
+
+13. If you want to be able to run kubectl commands as non-root user, then as a non-root user perform these:
+```
+mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
+```
+
+
+14. Our Kubernetes control-plane has initialized successfully, Now run the following command to make our master node ready:
+```
+kubectl taint nodes --all node-role.kubernetes.io/master-
+```
+
+
+15. 'kubectl get nodes' result will be similar to below:
+```
+NAME                  STATUS   ROLES                  AGE   VERSION
+<Your-machine-name>   Ready    control-plane,master   22h   v1.21.1
+```
+
+
+16. Now we connect to Oneledger chronos fullnode, First create a 'PersistentVolume' which is a storage resource in the cluster that has been provisioned by an administrator or dynamically provisioned using Storage Classes and 'PersistentVolumeClaim' is a request for storage by a user to consume PV resources. This PVC volume store your node data.
+```
+cd $HOME (You can use your preferred path)
+```
+
+Run the below command:
+```
+nano fullnode-pv.yaml
+```
+
+This will open a text editor, enter the following lines:
+```
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: fullnode-pv
+spec:
+  capacity:
+    storage: 60Gi
+  accessModes:
+    - ReadWriteMany
+  hostpath:
+    path: "/"
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: fullnode-pvc
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  resources:
+    requests:
+      storage: 60Gi
+```
+
+
+17. Now run 'kubectl apply -f fullnode-pv.yaml' it will create volumes.
+
+'kubectl get pv' result will be similar to below:
+```
+NAME          CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                  STORAGECLASS   REASON   AGE
+fullnode-pv   60Gi       RWX            Retain           Bound    default/fullnode-pvc                           22h
+```
+
+'kubectl get pvc' result will be similar to below:
+```
+NAME           STATUS   VOLUME        CAPACITY   ACCESS MODES   STORAGECLASS   AGE
+fullnode-pvc   Bound    fullnode-pv   60Gi       RWX                           22h
+```
+
+
+18. Now we create pod yaml to start our fullnode. Run the following commmand:
+```
+nano chronos-fullnode.yaml
+```
+
+This will open a text editor, enter the following lines:
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: chronos-fullnode
+  labels:
+    app: chronos-fullnode
+spec:
+  containers:
+  - name: chronos-fullnode
+    image: oneledgertech/chronos:v0.17.2
+    imagePullPolicy: "Always"
+    volumeMounts:
+    - mountPath: /home
+      name: fullnode-pv
+      #readOnly: true
+  volumes:
+  - name: fullnode-pv
+    persistentVolumeClaim:
+      claimName: fullnode-pvc
+      #readOnly: true
+```
+
+
+19. Now run 'kubectl apply -f chronos-fullnode.yaml' it will start fullnode.
+
+'kubectl get pods' result will be similar to below:
+```
+NAME              READY   STATUS    RESTARTS   AGE
+chronos-fullnode   1/1     Running   0          3s
+```
+
+
+20. Now connect to the container, container_name can be found in the above result
+```
+kubectl exec -it chronos-fullnode /bin/bash
+```
+cd /home/node/go/data
+
+
+
+21. Validate node status
+
+- Go to [chronos explorer](https://chronos.oneledger.network), check out the current block height
+- Use `olclient validatorset` command to see the block height showing on this node
+
+The node will take some time to catch up to chronos current height, wait until two heights are same or with only 1~2 block difference
+
+
+
+
+
+
+
+
+
+
+
 
 
