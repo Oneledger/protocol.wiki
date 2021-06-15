@@ -328,16 +328,19 @@ The node will take some time to catch up to kratos current height, wait until tw
 sudo timedatectl set-timezone UTC
 ```
 
+
 2. Install Kubernetes cluster with one master node. First, login as ‘sudo’ user because the following set of commands need to be executed with ‘sudo’ permissions. Then, update your ‘apt-get’ repository.
 ```
 $ sudo su
 # apt-get update
 ```
 
+
 3. Turn off swap space, otherwise kubernetes will start throwing random errors.
 ```
 swapoff -a; sed -i '/swap/d' /etc/fstab
 ```
+
 
 4. Now update sysctl settings for Kubernetes networking.
 ```
@@ -371,12 +374,14 @@ After this, restart your machine.
 # sudo apt-get install openssh-server
 ```
 
+
 7. Now we have to install docker because docker images will be used for managing containers in the cluster. Run the following commands:
 ```
 # sudo su
 # apt-get update 
 # apt-get install -y docker.io
 ```
+
 
 8. Next we have to install three essential components(kubeadm, Kubelet and Kubectl) for setting up Kubernetes environment. 'Kubelet' is responsible for what's running on the machine. 'Kubeadm' is used for administrating the kubernetes cluster. 'Kubectl' is used for controlling configurations on nodes inside the cluster. Run the following commands to setup Kubernetes environment.
 ```
@@ -388,6 +393,7 @@ EOF
 # apt-get update
 # apt-get install -y kubelet kubeadm kubectl
 ```
+
 
 9. Update kubernetes configuration file, Run the below command:
 ```
@@ -404,6 +410,7 @@ Now press Ctrl+X, then press Y, and then press Enter to Save.
 ```
 kubeadm init --apiserver-advertise-address=<IP-Address-Of-VM> --pod-network-cidr=192.168.0.0/16  --ignore-preflight-errors=all
 ```
+
 
 11. After you initialize kubernetes cluster you will get the below output:
 ```
@@ -429,10 +436,12 @@ kubeadm join <IP-Address-Of-VM>:6443 --token 4v1bct.fcgl0wao43bg0vcu \
 	--discovery-token-ca-cert-hash sha256:a28cdb5bd3e2727b05c3286c96ca2d341eca055fc0b29a6246fdb322218d1ce5 
 ```
 
+
 12. Now Deploy Calico network.
 ```
 kubectl --kubeconfig=/etc/kubernetes/admin.conf create -f https://docs.projectcalico.org/v3.14/manifests/calico.yaml
 ```
+
 
 13. If you want to be able to run kubectl commands as non-root user, then as a non-root user perform these:
 ```
@@ -441,16 +450,19 @@ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
+
 14. Our Kubernetes control-plane has initialized successfully, Now run the following command to make our master node ready:
 ```
 kubectl taint nodes --all node-role.kubernetes.io/master-
 ```
+
 
 15. 'kubectl get nodes' result will be similar to below:
 ```
 NAME                  STATUS   ROLES                  AGE   VERSION
 <Your-machine-name>   Ready    control-plane,master   22h   v1.21.1
 ```
+
 
 16. Now we connect to Oneledger Kratos fullnode, First create a 'PersistentVolume' which is a storage resource in the cluster that has been provisioned by an administrator or dynamically provisioned using Storage Classes and 'PersistentVolumeClaim' is a request for storage by a user to consume PV resources. This PVC volume store your node data.
 ```
@@ -489,6 +501,7 @@ spec:
       storage: 60Gi
 ```
 
+
 17. Now run 'kubectl apply -f fullnode-pv.yaml' it will create volumes.
 
 'kubectl get pv' result will be similar to below:
@@ -502,6 +515,7 @@ fullnode-pv   60Gi       RWX            Retain           Bound    default/fullno
 NAME           STATUS   VOLUME        CAPACITY   ACCESS MODES   STORAGECLASS   AGE
 fullnode-pvc   Bound    fullnode-pv   60Gi       RWX                           22h
 ```
+
 
 18. Now we create pod yaml to start our fullnode. Run the following commmand:
 ```
@@ -532,6 +546,7 @@ spec:
       #readOnly: true
 ```
 
+
 19. Now run 'kubectl apply -f kratos-fullnode.yaml' it will start fullnode.
 
 'kubectl get pods' result will be similar to below:
@@ -540,11 +555,14 @@ NAME              READY   STATUS    RESTARTS   AGE
 kratos-fullnode   1/1     Running   0          3s
 ```
 
+
 20. Now connect to the container, container_name can be found in the above result
 ```
 kubectl exec -it kratos-fullnode /bin/bash
 ```
 cd /home/node/go/data
+
+
 
 21. Validate node status
 
