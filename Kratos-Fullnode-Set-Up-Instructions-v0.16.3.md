@@ -347,6 +347,7 @@ net.bridge.bridge-nf-call-iptables = 1
 EOF
 ```
 
+
 5. To set your Virtual Machine with static IP modify the network interfaces file. Run following command to open the file:
 ```
 # nano /etc/network/interfaces
