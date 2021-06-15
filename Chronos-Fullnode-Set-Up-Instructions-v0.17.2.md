@@ -394,7 +394,7 @@ NAME                  STATUS   ROLES                  AGE   VERSION
 ```
 
 
-16. Now we connect to Oneledger chronos fullnode, First create a 'PersistentVolume' which is a storage resource in the cluster that has been provisioned by an administrator or dynamically provisioned using Storage Classes and 'PersistentVolumeClaim' is a request for storage by a user to consume PV resources. This PVC volume store your node data.
+16. Now to setup Oneledger chronos fullnode, First we create a 'PersistentVolume' which is a storage resource in the cluster that has been provisioned by an administrator or dynamically provisioned using Storage Classes and 'PersistentVolumeClaim' is a request for storage by a user to consume PV resources. This PVC volume store your node data.
 ```
 cd $HOME (You can use your preferred path)
 ```
