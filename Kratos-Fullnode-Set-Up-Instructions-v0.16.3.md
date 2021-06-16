@@ -362,7 +362,7 @@ Now enter the following lines in the file:
 ```
 auto enp0s8
 iface enp0s8 inet static
-address **<IP-Address-Of-VM>**
+address **IP-Address-Of-VM**
 ```
 
 Then press ‘Ctrl+X’, then press ‘Y’ and then press ‘Enter’ to Save the file.
