@@ -362,7 +362,7 @@ Now enter the following lines in the file:
 ```
 auto enp0s8
 iface enp0s8 inet static
-address **IP-Address-Of-VM**
+address <IP-Address-Of-VM>
 ```
 
 Then press ‘Ctrl+X’, then press ‘Y’ and then press ‘Enter’ to Save the file.
@@ -409,7 +409,7 @@ Now press Ctrl+X, then press Y, and then press Enter to Save.
 
 10. Now Initialize Kubernetes Cluster, Update the below command with the ip address of your machine.
 ```
-kubeadm init --apiserver-advertise-address=**<IP-Address-Of-VM>** --pod-network-cidr=192.168.0.0/16  --ignore-preflight-errors=all
+kubeadm init --apiserver-advertise-address=<IP-Address-Of-VM> --pod-network-cidr=192.168.0.0/16  --ignore-preflight-errors=all
 ```
 
 
@@ -433,7 +433,7 @@ Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
 
 Then you can join any number of worker nodes by running the following on each as root:
 
-kubeadm join **<IP-Address-Of-VM>**:6443 --token 4v1bct.fcgl0wao43bg0vcu \
+kubeadm join <IP-Address-Of-VM>:6443 --token 4v1bct.fcgl0wao43bg0vcu \
 	--discovery-token-ca-cert-hash sha256:a28cdb5bd3e2727b05c3286c96ca2d341eca055fc0b29a6246fdb322218d1ce5 
 ```
 
