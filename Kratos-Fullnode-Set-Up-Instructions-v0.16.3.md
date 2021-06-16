@@ -372,13 +372,12 @@ After this, restart your machine.
 
 6. Install openssh-server
 ```
-# sudo apt-get install openssh-server
+# apt-get install openssh-server
 ```
 
 
 7. Now we have to install docker because docker images will be used for managing containers in the cluster. Run the following commands:
 ```
-# sudo su
 # apt-get update 
 # apt-get install -y docker.io
 ```
@@ -486,7 +485,7 @@ spec:
     storage: 60Gi
   accessModes:
     - ReadWriteMany
-  hostpath:
+  hostPath:
     path: "/"
 ---
 apiVersion: v1
