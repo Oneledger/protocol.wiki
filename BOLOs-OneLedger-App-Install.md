@@ -47,7 +47,7 @@ Bus 002 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub</code></pre>
 
 ## Install From Linux
 1. Download Oneledger package and verify:
-[olbolos.tar.gz](https://www.oneledger.io/hubfs/Website/BOLOs%20(Ledger%20App)/olbolos.tar.gz) <pre><code>$ md5sum olbolos.tar.gz
+[olbolos.tar.gz](https://github.com/Oneledger/ledger-app-olt/blob/master/olbolos.tar.gz) <pre><code>$ md5sum olbolos.tar.gz
 201c61076d83e6f94da8fa13ca67956f  olbolos.tar.gz
 </code></pre>
 2. Create a folder to extract the archive to <pre><code>$ mkdir ~/bolos</code></pre>
