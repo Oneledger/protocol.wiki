@@ -1,5 +1,5 @@
 # JSONRPC Backend
-### https://frankenstein-rpc.oneledger.network
+### https://fullnode-sdk.chronos.oneledger.network
 
 - [Services](#services)
   * [Broadcast [`broadcast`]](#broadcast-broadcast)
