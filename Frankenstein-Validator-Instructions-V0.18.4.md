@@ -1,14 +1,14 @@
 ## Summary
-This document explains how to become a validator for the Chronos testnet.
+This document explains how to become a validator for the Frankenstein testnet.
 
 NOTE that being a validator, means having to ensure the node is running 24/7 as well as responding to any testnet issues in a timely manner. Anyone can apply for this role by sending email to chronos@oneledger.io, but we reserve the right to only let nodes with reasonable operational environments become validators.
 
-Validators will earn a portion of the test OLT tokens as fees are processed by Chronos. 
+Validators will earn a portion of the test OLT tokens as fees are processed by Frankenstein. 
 
 ## Installation
 
 Validators should follow the fullnode installation instructions located at: 
-[Set Up Instructions](https://github.com/Oneledger/protocol/wiki/Chronos-Fullnode-Set-Up-Instructions-v0.17.0)
+[Set Up Instructions](https://github.com/Oneledger/protocol/wiki/Frankenstein-Fullnode-Set-Up-Instructions-v0.18.4)
 
 ## Application
 
@@ -16,7 +16,7 @@ Validators should send email to chronos@oneledger.io with:
 * Node and account information
 * Information about who they are, why they want to be a validator and what their current operations environment is. 
 
-If their application is accepted, they will receive a VT token through the Chronos chain.
+If their application is accepted, they will receive a VT token through the Frankenstein chain.
 
 ## Identity
 
