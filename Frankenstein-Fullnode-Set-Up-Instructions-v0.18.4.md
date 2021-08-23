@@ -1,9 +1,9 @@
 ## Summary
-This document explains how to download and setup a OneLedger Fullnode for the chronos Testnet.
+This document explains how to download and setup a OneLedger Fullnode for the Frankenstein Testnet.
 
 
 ## Download and Installation Instructions
-There are 3 ways to setup OneLedger chronos Fullnode: 
+There are 3 ways to setup OneLedger Frankenstein Fullnode: 
 
 1. [Setup using binaries](#setup-using-binaries)
 2. [GCP Marketplace Image](#gcp-marketplace-image)
@@ -14,8 +14,8 @@ There are 3 ways to setup OneLedger chronos Fullnode:
 This document is drafted based on Ubuntu 18.04,
 1. Download the binaries
 ```
-wget https://github.com/Oneledger/protocol/releases/download/v0.17.2/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.17.2/olfullnode
+wget https://github.com/Oneledger/protocol/releases/download/v0.18.4/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.18.4/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
@@ -42,22 +42,22 @@ md5sum olfullnode
 ```
 should get
 ```
- 8b1777d0ce66303ae1ae420a9dfa2953  olfullnode
+ 0f9a0f12cbf77fe15ebb79c637d897b2  olfullnode
 ```
 ```
 md5sum olclient 
 ```
 should get 
 ```
- 15432371f5466d3e5a0746ddfeb9e95c  olclient
+ b399e9ebdeb207ec732e20145fedcec2  olclient
 ```
 
 4. Initialize the node 
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/genesis.json
-wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/config.toml
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/v0.18/genesis.json
+wget https://raw.githubusercontent.com/Oneledger/chronos-genesis/master/v0.18/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 
@@ -159,7 +159,7 @@ After configuration is done, run the nodes as introduced in step 6 above.
 
 1. Run a node on Google Cloud Marketplace now by clicking [here](https://console.cloud.google.com/marketplace/details/chronos-225820/olfullnode?q=blockchain%20chronos&id=9a005cb4-ca77-4e72-93d2-71eff0e29d53&project=chronos-225820)
 
-2. Deploy OneLedger chronos Testnet Fullnode
+2. Deploy OneLedger Frankenstein Testnet Fullnode
 
 ```
 * Choose the name from your OneLedger instance 
@@ -199,10 +199,10 @@ sudo apt-get update
 sudo apt-get install docker-ce
 ```
 
-2. Now pull chronos Fullnode docker image from dockerhub.
+2. Now pull Frankenstein Fullnode docker image from dockerhub.
 
 ```
-docker pull oneledgertech/chronos:v0.17.2
+docker pull oneledgertech/frankenstein:v0.18.4
 ```
 
 3. List out docker images
@@ -212,17 +212,17 @@ docker images
 ```
 The result will be similar to the below
 ```
-REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
-oneledgertech/chronos  v0.17.2             e20d8d1abd0a        20 hours ago        971MB
+REPOSITORY                  TAG                 IMAGE ID            CREATED             SIZE
+oneledgertech/frankenstein  v0.18.4             e20d8d1abd0a        20 hours ago        971MB
 ```
 
-4. Now run the docker image to start chronos Fullnode inside a docker container, "image-id" can be found in the above result
+4. Now run the docker image to start Frankenstein Fullnode inside a docker container, "image-id" can be found in the above result
  
 ```
 docker run -d -p 8000:80 "image-id" (Use available port)
 ```
 
-5. List out docker container where our chronos image is running
+5. List out docker container where our frankenstein image is running
 
 ```
 docker ps 
@@ -230,8 +230,8 @@ docker ps
 The result will be similar to the below
 
 ```
-CONTAINER ID        IMAGE                   COMMAND                  CREATED             STATUS            PORTS                 NAMES
-524a3351778f        chronos:v0.17.2         "/bin/bash"              1 min ago           Up 1 min          0.0.0.0:80->8080/tcp  chronos
+CONTAINER ID       IMAGE                       COMMAND              CREATED             STATUS          PORTS                  NAMES
+524a3351778f       frankenstein:v0.18.4        "/bin/bash"          1 min ago           Up 1 min        0.0.0.0:80->8080/tcp   frankenstein
 ```
 
 6. Now connect to docker container, "Container-id" can be found in the above result
@@ -244,10 +244,10 @@ cd /home/node/go/data
 
 7. Validate node status
 
-- Go to [chronos explorer](https://chronos.oneledger.network), check out the current block height
+- Go to [frankenstein explorer](https://frankenstein-explorer.oneledger.network), check out the current block height
 - Use `olclient validatorset` command to see the block height showing on this node
 
-The node will take some time to catch up to chronos current height, wait until two heights are same or with only 1~2 block difference
+The node will take some time to catch up to frankenstein current height, wait until two heights are same or with only 1~2 block difference
 
 ***
 
@@ -448,7 +448,7 @@ fullnode-pvc   Bound    fullnode-pv   60Gi       RWX                           2
 
 18. Now we create pod yaml to start our fullnode. Run the following commmand:
 ```
-nano chronos-fullnode.yaml
+nano frankenstein-fullnode.yaml
 ```
 
 This will open a text editor, enter the following lines:
@@ -456,13 +456,13 @@ This will open a text editor, enter the following lines:
 apiVersion: v1
 kind: Pod
 metadata:
-  name: chronos-fullnode
+  name: frankenstein-fullnode
   labels:
-    app: chronos-fullnode
+    app: frankenstein-fullnode
 spec:
   containers:
-  - name: chronos-fullnode
-    image: oneledgertech/chronos:v0.17.2
+  - name: frankenstein-fullnode
+    image: oneledgertech/frankenstein:v0.18.4
     imagePullPolicy: "Always"
     volumeMounts:
     - mountPath: /home
@@ -476,18 +476,18 @@ spec:
 ```
 
 
-19. Now run 'kubectl apply -f chronos-fullnode.yaml' it will start fullnode.
+19. Now run 'kubectl apply -f frankenstein-fullnode.yaml' it will start fullnode.
 
 'kubectl get pods' result will be similar to below:
 ```
-NAME              READY   STATUS    RESTARTS   AGE
-chronos-fullnode   1/1     Running   0          3s
+NAME                    READY   STATUS    RESTARTS   AGE
+frankenstein-fullnode   1/1     Running   0          3s
 ```
 
 
 20. Now connect to the container, container_name can be found in the above result
 ```
-kubectl exec -it chronos-fullnode /bin/bash
+kubectl exec -it frankenstein-fullnode /bin/bash
 ```
 cd /home/node/go/data
 
@@ -495,7 +495,7 @@ cd /home/node/go/data
 
 21. Validate node status
 
-- Go to [chronos explorer](https://chronos.oneledger.network), check out the current block height
+- Go to [frankenstein explorer](https://frankenstein-explorer.oneledger.network), check out the current block height
 - Use `olclient validatorset` command to see the block height showing on this node
 
 The node will take some time to catch up to chronos current height, wait until two heights are same or with only 1~2 block difference
