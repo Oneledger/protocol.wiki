@@ -1,4 +1,4 @@
-Before go through the tutorial, make sure you have olfullnode and olclient binary available, otherwise refer to [HERE](https://github.com/Oneledger/protocol/wiki/Chronos-Fullnode-Set-Up-Instructions-v0.17.0) to setup the environment.
+Before go through the tutorial, make sure you have olfullnode and olclient binary available, otherwise refer to [HERE](https://github.com/Oneledger/protocol/wiki/Frankenstein-Fullnode-Set-Up-Instructions-v0.18.4) to setup the environment.
 
 - [Account management](#account-management)
   * [Create an account](#create-an-account)
