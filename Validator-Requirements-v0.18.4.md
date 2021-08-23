@@ -1,9 +1,9 @@
 ## Summary
-This document outlines the requirements and expectations for the hosting of OneLedger validator full nodes that can access the OneLedger v0.8.1 Chronos release.
+This document outlines the requirements and expectations for the hosting of OneLedger validator full nodes that can access the OneLedger v0.18.4 Frankenstein release.
 
 This document includes instructions for the base setup, integrating the testnet back to larger enterprise environments, and a full explanation for the staking and fees as they relate to this environment.
 
-## Chronos Expectations
+## Frankenstein Expectations
 For stability, most validator nodes will require 24/7 uptime to ensure that the testnet can reach consensus reliably. 
 
 Validators will:
@@ -15,7 +15,7 @@ Validators will:
 * Upgrade the full node at times when scheduled.
 * Reset the testnet blockchain if required.
 
-Instructions for all of these operations are provided in the OneLedger Setup Instructions document and the OneLedger Chronos tutorial document.
+Instructions for all of these operations are provided in the OneLedger Setup Instructions document and the OneLedger Frankenstein tutorial document.
 
 ## Validator Node Hosting Requirements
 The OneLedger protocol will be hosted on the cloud since it requires access via P2P to a large number of dynamically changing nodes. 
@@ -28,8 +28,8 @@ The OneLedger protocol will be hosted on the cloud since it requires access via 
 * Must harden the server
 * May have to configure whitelist (if there are DDOS problems)
 
-## Chronos Tokens and Fees
-**NOTE:** Staking has been turned off for the validators for Chronos. For the initial setup, the validators have been vetted, and since the token is only for testing, slashing has no effect. To become a validator, a full node needs to be explicitly issued a validator token. Later versions of Chronos will have staking fully turned on.
+## Frankenstein Tokens and Fees
+**NOTE:** Staking has been turned off for the validators for Frankenstein. For the initial setup, the validators have been vetted, and since the token is only for testing, slashing has no effect. To become a validator, a full node needs to be explicitly issued a validator token. Later versions of Frankenstein will have staking fully turned on.
 
 OneLedger will issue test OLT tokens to the validator on request. 
 
