@@ -14,8 +14,8 @@ There are 3 ways to setup OneLedger Frankenstein Fullnode:
 This document is drafted based on Ubuntu 18.04,
 1. Download the binaries
 ```
-wget https://github.com/Oneledger/protocol/releases/download/v0.18.4/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.18.4/olfullnode
+wget https://github.com/Oneledger/protocol/releases/download/v0.18.5/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.18.5/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
