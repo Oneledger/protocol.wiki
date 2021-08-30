@@ -42,14 +42,14 @@ md5sum olfullnode
 ```
 should get
 ```
- 0f9a0f12cbf77fe15ebb79c637d897b2  olfullnode
+ 73001ef02f00002dc70a089730a29f71  olfullnode
 ```
 ```
 md5sum olclient 
 ```
 should get 
 ```
- b399e9ebdeb207ec732e20145fedcec2  olclient
+ 3d7101292273e5c313affe9e86ee10c7  olclient
 ```
 
 4. Initialize the node 
@@ -202,7 +202,7 @@ sudo apt-get install docker-ce
 2. Now pull Frankenstein Fullnode docker image from dockerhub.
 
 ```
-docker pull oneledgertech/frankenstein:v0.18.4
+docker pull oneledgertech/frankenstein:v0.18.5
 ```
 
 3. List out docker images
@@ -213,7 +213,7 @@ docker images
 The result will be similar to the below
 ```
 REPOSITORY                  TAG                 IMAGE ID            CREATED             SIZE
-oneledgertech/frankenstein  v0.18.4             e20d8d1abd0a        20 hours ago        971MB
+oneledgertech/frankenstein  v0.18.5             e20d8d1abd0a        20 hours ago        971MB
 ```
 
 4. Now run the docker image to start Frankenstein Fullnode inside a docker container, "image-id" can be found in the above result
@@ -231,7 +231,7 @@ The result will be similar to the below
 
 ```
 CONTAINER ID       IMAGE                       COMMAND              CREATED             STATUS          PORTS                  NAMES
-524a3351778f       frankenstein:v0.18.4        "/bin/bash"          1 min ago           Up 1 min        0.0.0.0:80->8080/tcp   frankenstein
+524a3351778f       frankenstein:v0.18.5        "/bin/bash"          1 min ago           Up 1 min        0.0.0.0:80->8080/tcp   frankenstein
 ```
 
 6. Now connect to docker container, "Container-id" can be found in the above result
@@ -462,7 +462,7 @@ metadata:
 spec:
   containers:
   - name: frankenstein-fullnode
-    image: oneledgertech/frankenstein:v0.18.4
+    image: oneledgertech/frankenstein:v0.18.5
     imagePullPolicy: "Always"
     volumeMounts:
     - mountPath: /home
