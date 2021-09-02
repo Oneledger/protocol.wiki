@@ -64,6 +64,6 @@ olclient balance --address "the address you want to check"
 
 ### Get token from faucet (only for frankenstein testnet)
 ```
-olclient call 'faucet.RequestOLT' '{"address":"deadbeefdeadbeefdeadbeefdeadbeefdeadbeef", "amount":50}' --rpc_addr https://faucet.chronos.oneledger.network/jsonrpc
+curl -X POST -H "Accept: application/json" -H "Content-Type: application/json" https://fullnode-faucet.oneledger.network/jsonrpc -d '{"id": "test", "jsonrpc": "2.0", "method": "faucet.RequestOLT", "params": {"address":"deadbeefdeadbeefdeadbeefdeadbeefdeadbeef", "amount":50}}'
 ```
 
