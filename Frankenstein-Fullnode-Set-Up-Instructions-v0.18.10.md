@@ -14,8 +14,8 @@ There are 3 ways to setup OneLedger Frankenstein Fullnode:
 This document is drafted based on Ubuntu 18.04,
 1. Download the binaries
 ```
-wget https://github.com/Oneledger/protocol/releases/download/v0.18.6/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.18.6/olfullnode
+wget https://github.com/Oneledger/protocol/releases/download/v0.18.10/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.18.10/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
@@ -42,14 +42,14 @@ md5sum olfullnode
 ```
 should get
 ```
- 6c3e967afc7bd8068d22004939a5e4f4  olfullnode
+ 6b8d6e58384edd3473500e2462875b9c  olfullnode
 ```
 ```
 md5sum olclient 
 ```
 should get 
 ```
- add37ceab0ecca80169f5002bb208367  olclient
+ 33c69d7e123bc5f31de88787877ba785  olclient
 ```
 
 4. Initialize the node 
@@ -202,7 +202,7 @@ sudo apt-get install docker-ce
 2. Now pull Frankenstein Fullnode docker image from dockerhub.
 
 ```
-docker pull oneledgertech/frankenstein:v0.18.8
+docker pull oneledgertech/frankenstein:v0.18.10
 ```
 
 3. List out docker images
@@ -212,8 +212,8 @@ docker images
 ```
 The result will be similar to the below
 ```
-REPOSITORY                  TAG                 IMAGE ID            CREATED             SIZE
-oneledgertech/frankenstein  v0.18.8             e20d8d1abd0a        20 hours ago        971MB
+REPOSITORY                  TAG                  IMAGE ID            CREATED             SIZE
+oneledgertech/frankenstein  v0.18.10             e20d8d1abd0a        20 hours ago        971MB
 ```
 
 4. Now run the docker image to start Frankenstein Fullnode inside a docker container, "image-id" can be found in the above result
@@ -231,7 +231,7 @@ The result will be similar to the below
 
 ```
 CONTAINER ID       IMAGE                       COMMAND              CREATED             STATUS          PORTS                  NAMES
-524a3351778f       frankenstein:v0.18.8        "/bin/bash"          1 min ago           Up 1 min        0.0.0.0:80->8080/tcp   frankenstein
+524a3351778f       frankenstein:v0.18.10       "/bin/bash"          1 min ago           Up 1 min        0.0.0.0:80->8080/tcp   frankenstein
 ```
 
 6. Now connect to docker container, "Container-id" can be found in the above result
@@ -462,7 +462,7 @@ metadata:
 spec:
   containers:
   - name: frankenstein-fullnode
-    image: oneledgertech/frankenstein:v0.18.8
+    image: oneledgertech/frankenstein:v0.18.10
     imagePullPolicy: "Always"
     volumeMounts:
     - mountPath: /home
