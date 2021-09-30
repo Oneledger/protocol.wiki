@@ -48,4 +48,4 @@ below command, replacing address with actual validator stake address.
 ## Check the increased balance in validator stake address
 Run below command, replacing address with actual stake address.
 
-```olclient balance --address REPLACE_YOUR_ADDRESS_HERE```
+```olclient balance --address REPLACE_YOUR_STAKEADDRESS_HERE```
