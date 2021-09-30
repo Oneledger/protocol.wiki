@@ -26,7 +26,7 @@ Staking 3000000
 ## Check reward information for a specific validator
 Run below command to see reward information, replacing address with actual address in the command.
 
-```olclient call query.GetTotalRewardsForValidator {\"validator\":\"REPLACE_YOUR_ADDRESS_HERE\"}```
+```olclient call query.GetTotalRewardsForValidator {\"validator\":\"REPLACE_YOUR_ADDRESS_HERE_WITHOUT_0lt_PREFIX\"}```
 
 Result looks similar to this:
 ```
@@ -43,7 +43,7 @@ Result looks similar to this:
 Once you see no-zero "matureBalance" in above reward information. For example, you'll be able to withdraw 10 OLT from the reward pool using
 below command, replacing address with actual validator stake address.
 
-```olclient rewards withdraw --amount 10 --address REPLACE_YOUR_ADDRESS_HERE --password yourPassword```
+```olclient rewards withdraw --amount 10 --address REPLACE_YOUR_STAKEADDRESS_HERE_WITHOUT_0ltPREFIX --password yourPassword```
 
 ## Check the increased balance in validator stake address
 Run below command, replacing address with actual stake address.
