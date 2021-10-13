@@ -48,7 +48,7 @@ sudo docker image rm IMAGE_ID
 ## Get the latest version of docker image
 
 ```
-sudo docker pull oneledgertech/kratos:v0.18.11
+sudo docker pull oneledgertech/frankenstein-mainnet:v0.18.11
 ```
 List out docker images
 ```
@@ -56,8 +56,8 @@ sudo docker images
 ```
 The result will be similar to the below
 ```
-REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
-oneledgertech/kratos   v0.18.11             e20d8d1abd0a        20 hours ago        971MB
+REPOSITORY                           TAG                  IMAGE ID            CREATED             SIZE
+oneledgertech/frankenstein-mainnet   v0.18.11             e20d8d1abd0a        20 hours ago        971MB
 ```
 
 
@@ -80,7 +80,7 @@ add `export OLDATA=PATH_TO_MY_NODE_FOLDER` to the end of `~/.bashrc`
 source ~/.bashrc
 ```
 
-2. Run the docker image to start kratos Fullnode inside a docker container, IMAGE_ID can be found in the above result, use available port(in this case we are using 8000 port)
+2. Run the docker image to start Mainnet Fullnode inside a docker container, IMAGE_ID can be found in the above result, use available port(in this case we are using 8000 port)
 ```
 sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE_ID
 ```
