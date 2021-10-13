@@ -113,7 +113,7 @@ Olfullnode version: v0.18.11-frankenstein+Fullnode
 > If your node is running in GCP image, please add `sudo` before `service` and `olfullnode`
 
 ```
-If "fullnode.service" already exist in /etc/systemd/system then directly go to step 9
+If "fullnode.service" already exist in /etc/systemd/system then skip the below steps and directly go to step 9
 ```
 
 1. Now run the olfullnode in the background by creating systemd service file.
