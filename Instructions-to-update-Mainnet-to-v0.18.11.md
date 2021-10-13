@@ -109,25 +109,6 @@ Protocol version: v0.18.11-frankenstein+Protocol
 Olfullnode version: v0.18.11-frankenstein+Fullnode
 ```
 
-4. And do a final check before start the node
-> If your node is running in GCP image, please add `sudo` before `./olcheck.sh` and `rm`
-```
-cd $OLDATA
-```
-
-```
-./olcheck.sh
-```
-
-the result should be similar to below:
-
-note that the version(v0.16.3) and md5 should be exactly same
-![](https://i.imgur.com/UvK0qSU.png)
-
-```
-rm *.sh
-```
-
 ## Start the node
 > If your node is running in GCP image, please add `sudo` before `service` and `olfullnode`
 
