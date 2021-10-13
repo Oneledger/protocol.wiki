@@ -40,8 +40,6 @@ The previous result that contains `/some_path/olfullnode node ...` should be gon
 
 **This is recommended if you are a validator**
 
-> This tutorial applies to the below scenario you may find yourself in:
-
 > You want to backup your keys to a secure place, to avoid potential loss
 
 **If you are using docker to run the node, follow [this](https://github.com/Oneledger/protocol/wiki/Backup-your-keys-v0.16.3(Docker-version))
