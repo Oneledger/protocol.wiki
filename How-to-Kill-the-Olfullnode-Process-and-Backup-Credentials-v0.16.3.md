@@ -56,7 +56,7 @@ cd $OLDATA
 
 3. Backup all credential files
 
-# 3.1 If your node is in a local machine
+### 3.1 If your node is in a local machine
 
 ```
 cp -r consensus/config PATH_TO_DESTINATION_FOLDER/config
@@ -88,7 +88,7 @@ you will see a folder names `olbackup` in current folder, inside this `olbackup`
 ```
 
 
-# 3.2 If your node is in gcp
+### 3.2 If your node is in gcp
 
 ```
 mkdir ~/olbackup
