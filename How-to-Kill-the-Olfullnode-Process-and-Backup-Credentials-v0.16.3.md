@@ -44,25 +44,25 @@ The previous result that contains `/some_path/olfullnode node ...` should be gon
 
 **If you are using docker to run the node, follow [this](https://github.com/Oneledger/protocol/wiki/Backup-your-keys-v0.16.3(Docker-version))
 
-1. go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
+1. Go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
 
 ```
 cd $OLDATA
 ```
 
-2. make sure your olfullnode process is killed, as discussed above. 
+2. Make sure your olfullnode process is killed, as discussed above. 
 
 
-3. backup all credential files
+3. Backup all credential files
 
-3.1 if your node is in a local machine
+3.1 If your node is in a local machine
 
 ```
 cp -r consensus/config PATH_TO_DESTINATION_FOLDER/config
 cp -r nodedata/accounts.db PATH_TO_DESTINATION_FOLDER/accounts.db
 ```
 
-if there is `keystore` folder under `$OLDATA`:
+If there is `keystore` folder under `$OLDATA`:
 
 ```
 cp -r keystore PATH_TO_DESTINATION_FOLDER
@@ -87,7 +87,7 @@ you will see a folder names `olbackup` in current folder, inside this `olbackup`
 ```
 
 
-3.2 if your node is in gcp
+3.2 If your node is in gcp
 
 ```
 mkdir ~/olbackup
