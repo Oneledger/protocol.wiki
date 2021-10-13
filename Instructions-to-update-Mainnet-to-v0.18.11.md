@@ -105,8 +105,8 @@ olfullnode version
 ```
 the result should be exactly same as below:
 ```
-Protocol version: v0.18.11-kratos+Protocol
-Olfullnode version: v0.18.11-kratos+Fullnode
+Protocol version: v0.18.11-frankenstein+Protocol
+Olfullnode version: v0.18.11-frankenstein+Fullnode
 ```
 
 4. And do a final check before start the node
