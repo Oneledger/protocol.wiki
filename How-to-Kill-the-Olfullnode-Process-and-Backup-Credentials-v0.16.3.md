@@ -53,6 +53,7 @@ cd $OLDATA
 2. Make sure your olfullnode process is killed, as discussed above. 
 
 
+
 3. Backup all credential files
 
 3.1 If your node is in a local machine
