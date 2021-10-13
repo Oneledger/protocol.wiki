@@ -3,16 +3,7 @@ This document explains how to update and setup an existing OneLedger node to lat
 
 **If you run your node through docker**, follow [this](https://github.com/Oneledger/protocol/wiki/Instructions-to-update-Mainnet-to-v0.18.11(Docker-version)).
 
-## Check if olfullnode process is killed
-
-```
-ps aux | grep olfullnode
-```
-the correct result should be similar to the below with one result only:
-![](https://i.imgur.com/cAszU6U.png)
-
-if the result is similar to the below that has `...olfullnode node...` in the result, you need to follow link above to kill the olfullnode process:
-![](https://i.imgur.com/8G86khx.png)
+## Before update please kill olfullnode and take backup, follow [this] (https://github.com/Oneledger/protocol/wiki/How-to-Kill-the-Olfullnode-Process-and-Backup-Credentials-v0.16.3)
 
 ## Get the new genesis
 1. Go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
