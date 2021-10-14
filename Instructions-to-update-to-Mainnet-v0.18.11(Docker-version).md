@@ -125,12 +125,11 @@ Get the script and files
 ```
 wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/olclean-all.sh
 wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/priv_validator_state.json
-wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json
 ls
 ```
 You will have similar result as below:
 ```
-config.toml  consensus  consensus.log  genesis.json  nodedata  olclean-all.sh  priv_validator_state.json
+config.toml  consensus  consensus.log  nodedata  olclean-all.sh  priv_validator_state.json
 ```
 Set the permission
 ```
@@ -143,7 +142,6 @@ sudo ./olclean-all.sh
 
 ```
 mv priv_validator_state.json consensus/data
-mv genesis.json consensus/config
 ```
 
 ```
