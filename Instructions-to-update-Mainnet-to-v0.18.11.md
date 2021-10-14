@@ -10,7 +10,7 @@ Please follow [this](https://github.com/Oneledger/protocol/wiki/How-to-Kill-the-
 
 1. Get the genesis file.
 
-> If your node is running in GCP image, please add `sudo`
+> If your node is running in GCP image, please add `sudo` before `rm`
 
 ```
 rm $OLDATA/consensus/config/genesis.json && wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json -O $OLDATA/consensus/config/genesis.json
@@ -81,7 +81,7 @@ Olfullnode version: v0.18.11-frankenstein+Fullnode
 ```
 
 ## Start the node
-> If your node is running in GCP image, please add `sudo`
+> If your node is running in GCP image, please add `sudo` before `olfullnode`
 
 ```
 olfullnode node --root $OLDATA >> $OLDATA/fullnode.log &
