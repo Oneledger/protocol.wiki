@@ -2,7 +2,7 @@
 
 ## Mainnet v0.18.11
 
-[Set Up Instructions](Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
+[Set Up Instructions](Mainnet-Fullnode-Set-Up-Instructions-v0.18.11)
 
 [Instructions-to-update-Kratos-to-v0.16.3](Instructions-to-update-Kratos-to-v0.16.3)
 
