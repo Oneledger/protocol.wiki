@@ -19,7 +19,7 @@ rm genesis.json
 > If your node is running in GCP image, please add `sudo` before `wget`
 
 ```
-wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json
+wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/genesis.json
 ```
 
 3. Now delete the old binary files
