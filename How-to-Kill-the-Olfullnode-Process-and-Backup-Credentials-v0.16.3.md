@@ -26,16 +26,6 @@ Use the process number from last step that has a description of `/some_path/olfu
 kill 10870
 ```
 
-3. re-check if your fullnode is running
-
-after 1 to 2 seconds, run command below:
-
-```
-ps aux | grep olfullnode
-```
-
-The previous result that contains `/some_path/olfullnode node ...` should be gone
-
 ## Backup Your Credential
 
 **This is recommended if you are a validator**
