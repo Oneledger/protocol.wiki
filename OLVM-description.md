@@ -1,5 +1,5 @@
 ## Brief diagram
-![Diagram](https://ipfs.io/ipfs/QmUzgFrMy2yz2ojsXjV7e6evJ68U9PLtHKEufyrrhDZQaU?filename=EVM%20Design%20(1).png)
+![Diagram](https://gateway.pinata.cloud/ipfs/QmUzgFrMy2yz2ojsXjV7e6evJ68U9PLtHKEufyrrhDZQaU)
 
 ## Intro
 The main idea behind the OLVM (OneLedger Virtual Machine) is to execute the same bytecode as in the ethereum blockchain network but on the OneLedger protocol side. This will give an opportunity to develop and deploy smart contracts on the OneLedger network the same way they exist on the ethereum network. The protocol will support smart contracts such as NFTs (ERC-721, ERC-1155), ERC-20, DEFI, OpenSea exchange contract or fully customized smart contracts.
