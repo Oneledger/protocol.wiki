@@ -7,7 +7,6 @@ This document explains how to update and setup an existing OneLedger node to lat
 Please follow [this](https://github.com/Oneledger/protocol/wiki/How-to-Kill-the-Olfullnode-Process-and-Backup-Credentials-v0.16.3)
 
 ## Get the new genesis
-1. Go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
 
 ```
 cd $OLDATA/consensus/config
@@ -178,96 +177,8 @@ SDK Port: 26606 on 10.142.0.3  ✓
 3. Validate node status
 > If your node is running in GCP image, please add `sudo` before `olclient`
 
-Go to [kratos explorer](https://kratos.oneledger.network/), check out the current block height
+Go to [Mainnet explorer](https://mainnet-explorer.oneledger.network/), check out the current block height
 
 Use `olclient validatorset` command to see the block height showing on this node
 
 ⚠️**Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
-
-
-## If you are a validator, please follow this step
-### Validate validator status
-> If your node is running in GCP image, please add `sudo` before `olclient`
-
-find your node in the list of validators from the result of last step
-
-for example, it should looks like this:
-```
-Active true
-Frozen false
-Address 0ltxxx...
-StakeAddress 0ltyyy...
-Power YOUR_POWER
-Name YOUR_NODE_NAME
-Staking YOUR_STAKING
-```
-make sure the `Active` is true, and `Frozen` is false
-
-**If** `Frozen` is **true**, please follow the instruction below:
-
-1. Recreate account to send release command
-> If your node is running in GCP image, please add `sudo` before `olclient`, `wget`, `chmod` and `./olcreate.sh`
-```
-cd $OLDATA
-```
-
-```
-wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/olcreate.sh
-```
-
-```
-chmod +x olcreate.sh
-```
-
-and run the script
-
-```
-./olcreate.sh
-```
-there will be a prompt asking for password, you can choose one for this new account
-
-once it'd done, you will see result similar as below:
-```
-Successfully added account to secure wallet.
-Address for the account is:  0ltaddress
-```
-check if the address is correct:
-```
-olclient validatorset
-```
-find your node in the list:
-```
-Active false
-Frozen true
-Address 0ltxxx...
-StakeAddress 0ltyyy...
-Power YOUR_POWER
-Name YOUR_NODE_NAME
-Staking YOUR_STAKING
-```
-make sure `0ltxxx...` from last step is exactly same as `0ltaddress`
-
-2. Release yourself
-> If your node is running in GCP image, please add `sudo` before `olclient`
-
-here `address_without_0lt_prefix` is `xxx...` if previous address we compared is `0ltxxx...`
-```
-olclient byzantine_fault release --address address_without_0lt_prefix
-```
-and input your password that just being created
-
-after the transaction being committed, try command below:
-```
-olclient validatorset
-```
-you should find your node as below:
-```
-Active true
-Frozen false
-Address 0ltxxx...
-StakeAddress 0ltyyy...
-Power YOUR_POWER
-Name YOUR_NODE_NAME
-Staking YOUR_STAKING
-```
-make sure the `Active` is true, and `Frozen` is false
