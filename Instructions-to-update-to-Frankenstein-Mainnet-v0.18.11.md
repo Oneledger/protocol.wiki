@@ -1,5 +1,5 @@
 ## Summary
-This document explains how to update and setup an existing OneLedger node to latest version of the Mainnet.
+This document explains how to update and setup an existing OneLedger node to latest version for the Mainnet.
 
 **If you run your node through docker**, follow [this](https://github.com/Oneledger/protocol/wiki/Instructions-to-update-to-Frankenstein-Mainnet-v0.18.11(Docker-version)).
 
