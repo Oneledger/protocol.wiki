@@ -1,9 +1,9 @@
 ## Summary
-This document explains how to download and setup a OneLedger Fullnode for the Kratos Mainnet.
+This document explains how to download and setup a OneLedger Fullnode for the Mainnet.
 
 
 ## Download and Installation Instructions
-There are 4 ways to setup OneLedger kratos Fullnode: 
+There are 4 ways to setup OneLedger Mainnet Fullnode: 
 
 1. [Setup using binaries](#setup-using-binaries)
 2. [GCP Marketplace Image](#gcp-marketplace-image)
@@ -18,8 +18,8 @@ sudo timedatectl set-timezone UTC
 ```
 2. Download the binaries
 ```
-wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.16.3/olfullnode
+wget https://github.com/Oneledger/protocol/releases/download/v0.18.11/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.18.11/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
@@ -46,14 +46,14 @@ md5sum olfullnode
 ```
 should get
 ```
- 9618d6b48d6e34406f7532bea2c80708  olfullnode
+ 41a3a8210a2938c95bf91cf9489be1f7  olfullnode
 ```
 ```
 md5sum olclient 
 ```
 should get 
 ```
- deeba93c41194645f387eda3576e02e5  olclient
+ e2acde2b1e776a2e09bbc13dd68c0cc9  olclient
 ```
 
 5. Initialize the node 
@@ -83,49 +83,15 @@ external_p2p_address = "tcp://<your-external-ip>:26601"
 There are two ways to do this, either of them works
   - Directly run the node
     ```
-    olfullnode node --root ./ 
+    olfullnode node --root $OLDATA >> $OLDATA/fullnode.log & 
     ```
-  - Or you can run the node in background by creating systemd service file
-    - Replace `/PATH/TO/olfullnode` with the actual absolute path of olfullnode binary, this path should be a literate one, without any environment variables.
-    - Replace `/PATH/TO/OLDATA` with the actual absolute path of OLDATA(where you want to run the fullnode, should already have been set up when initializing the node), this path should be a literate one, without any environment variables.
-    ```
-    cd /etc/systemd/system
-    sudo vim olfullnode.service (Add below content)
 
-    [Unit]
-    Description=olfullnode
-    Wants=network-online.target
-    After=network-online.target
-
-    [Service]
-    Type=simple
-    #User=alertmanager
-    #Group=alertmanager
-    ExecStart=/PATH/TO/olfullnode node --root /PATH/TO/OLDATA >> /PATH/TO/OLDATA/fullnode.log &
-
-    #Restart=on-failure
-
-    [Install]
-    WantedBy=multi-user.target
-
-    ```
-    Enable the service file
-
-    ```
-    sudo systemctl enable olfullnode.service
-    ```
-    start the service file and check the status
-
-    ```
-    sudo service olfullnode start
-    sudo service olfullnode status
-    ```
 8. Validate node status
 
-- Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
+- Go to [Mainnet explorer](https://mainnet-explorer.oneledger.network/), check out the current block height
 - Use `olclient validatorset` command to see the block height showing on this node
 
-The node will take some time to catch up to kratos current height, wait until two heights are same or with only 1~2 block difference
+The node will take some time to catch up to Mainnet current height, wait until two heights are same or with only 1~2 block difference
 
 **⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
@@ -178,7 +144,7 @@ After configuration is done, run the nodes as introduced in step 7 and 8 above.
 
 1. Run a node on Google Cloud Marketplace now by clicking [here](https://console.cloud.google.com/marketplace/details/chronos-225820/oneledger-mainnet-kratos-node?q=oneledger&id=089656f4-5edb-4c56-8628-9b1839f5b1ba)
 
-2. Deploy OneLedger Kratos Mainnet Fullnode
+2. Deploy OneLedger Mainnet Fullnode
 
 ```
 * Choose the name from your OneLedger instance 
@@ -209,10 +175,10 @@ SDK Port: 26606 on 10.168.0.5  ✓
 
 5. Validate node status
 
-- Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
+- Go to [Mainnet explorer](https://mainnet-explorer.oneledger.network/), check out the current block height
 - Use `sudo olclient validatorset` command to see the block height showing on this node
 
-The node will take some time to catch up to kratos current height, wait until two heights are same or with only 1~2 block difference
+The node will take some time to catch up to Mainnet current height, wait until two heights are same or with only 1~2 block difference
 
 **⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
@@ -251,7 +217,7 @@ sudo apt-get install docker-ce
 3. Now pull Kratos Fullnode docker image from dockerhub.
 
 ```
-sudo docker pull oneledgertech/kratos:v0.16.3
+sudo docker pull oneledgertech/mainnet:v0.18.11
 ```
 
 4. List out docker images
@@ -261,11 +227,11 @@ sudo docker images
 ```
 The result will be similar to the below
 ```
-REPOSITORY             TAG                 IMAGE ID            CREATED             SIZE
-oneledgertech/kratos   v0.16.3             e20d8d1abd0a        20 hours ago        971MB
+REPOSITORY              TAG                  IMAGE ID            CREATED             SIZE
+oneledgertech/mainnet   v0.18.11             e20d8d1abd0a        20 hours ago        971MB
 ```
 
-5. Choose a folder on host machine to store node data, and run the docker image to start kratos Fullnode inside a docker container, IMAGE_ID can be found in the above result, use available port(in this case we are using 8000 port)
+5. Choose a folder on host machine to store node data, and run the docker image to start Mainnet Fullnode inside a docker container, IMAGE_ID can be found in the above result, use available port(in this case we are using 8000 port)
 
 Choose any folder u want to store node data: PATH_TO_MY_NODE_FOLDER
 
@@ -289,7 +255,7 @@ sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE
 ```
 
 
-6. List out docker container where our kratos image is running
+6. List out docker container where our Mainnet image is running
 
 ```
 sudo docker ps 
@@ -311,10 +277,10 @@ cd /home/node/go/data
 
 8. Validate node status
 
-- Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
+- Go to [Mainnet explorer](https://mainnet-explorer.oneledger.network/), check out the current block height
 - Use `olclient validatorset` command to see the block height showing on this node
 
-The node will take some time to catch up to kratos current height, wait until two heights are same or with only 1~2 block difference
+The node will take some time to catch up to Mainnet current height, wait until two heights are same or with only 1~2 block difference
 
 **⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
@@ -464,7 +430,7 @@ NAME                  STATUS   ROLES                  AGE   VERSION
 ```
 
 
-16. Now to setup Oneledger Kratos fullnode, First we create a 'PersistentVolume' which is a storage resource in the cluster that has been provisioned by an administrator or dynamically provisioned using Storage Classes and 'PersistentVolumeClaim' is a request for storage by a user to consume PV resources. This PVC volume store your node data.
+16. Now to setup Oneledger Mainnet fullnode, First we create a 'PersistentVolume' which is a storage resource in the cluster that has been provisioned by an administrator or dynamically provisioned using Storage Classes and 'PersistentVolumeClaim' is a request for storage by a user to consume PV resources. This PVC volume store your node data.
 ```
 cd $HOME (You can use your preferred path)
 ```
@@ -519,7 +485,7 @@ fullnode-pvc   Bound    fullnode-pv   60Gi       RWX                           2
 
 18. Now we create pod yaml to start our fullnode. Run the following commmand:
 ```
-nano kratos-fullnode.yaml
+nano Mainnet-fullnode.yaml
 ```
 
 This will open a text editor, enter the following lines:
@@ -527,13 +493,13 @@ This will open a text editor, enter the following lines:
 apiVersion: v1
 kind: Pod
 metadata:
-  name: kratos-fullnode
+  name: Mainnet-fullnode
   labels:
-    app: kratos-fullnode
+    app: Mainnet-fullnode
 spec:
   containers:
   - name: kratos-fullnode
-    image: oneledgertech/kratos:v0.16.3
+    image: oneledgertech/mainnet:v0.18.11
     imagePullPolicy: "Always"
     volumeMounts:
     - mountPath: /home
@@ -547,18 +513,18 @@ spec:
 ```
 
 
-19. Now run 'kubectl apply -f kratos-fullnode.yaml' it will start fullnode.
+19. Now run 'kubectl apply -f Mainnet-fullnode.yaml' it will start fullnode.
 
 'kubectl get pods' result will be similar to below:
 ```
-NAME              READY   STATUS    RESTARTS   AGE
-kratos-fullnode   1/1     Running   0          3s
+NAME               READY   STATUS    RESTARTS   AGE
+Mainnet-fullnode   1/1     Running   0          3s
 ```
 
 
 20. Now connect to the container, container_name can be found in the above result
 ```
-kubectl exec -it kratos-fullnode /bin/bash
+kubectl exec -it Mainnet-fullnode /bin/bash
 ```
 cd /home/node/go/data
 
@@ -566,10 +532,10 @@ cd /home/node/go/data
 
 21. Validate node status
 
-- Go to [kratos explorer](https://kratos.oneledger.network), check out the current block height
+- Go to [Mainnet explorer](https://mainnet-explorer.oneledger.network/), check out the current block height
 - Use `olclient validatorset` command to see the block height showing on this node
 
-The node will take some time to catch up to kratos current height, wait until two heights are same or with only 1~2 block difference
+The node will take some time to catch up to Mainnet current height, wait until two heights are same or with only 1~2 block difference
 
 **⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
