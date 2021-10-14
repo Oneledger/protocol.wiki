@@ -4,7 +4,7 @@
 
 > You want to backup your keys to a secure place, to avoid potential loss
 
-1. Go to your node folder, `$OLDATA` should already exist as your environment variable, see [Kratos-Fullnode-Set-Up-Instructions](https://github.com/Oneledger/protocol/wiki/Kratos-Fullnode-Set-Up-Instructions-v0.16.3)
+1. Go to your node folder
 ```
 cd $OLDATA
 ls
