@@ -243,7 +243,7 @@ SDK Port: 26606 on 10.142.0.3  ✓
 
 Validate node status
 
-Go to [kratos explorer](https://kratos.oneledger.network/), check out the current block height
+Go to [Mainnet explorer](https://mainnet-explorer.oneledger.network/), check out the current block height
 
 Use `olclient validatorset` command to see the block height showing on this node
 
