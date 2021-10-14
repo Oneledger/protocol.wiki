@@ -16,7 +16,7 @@ rm genesis.json
 
 2. Get the genesis file.
 
-> If your node is running in GCP image, please add `sudo` before `wget` and `mv`
+> If your node is running in GCP image, please add `sudo` before `wget`
 
 ```
 wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json
