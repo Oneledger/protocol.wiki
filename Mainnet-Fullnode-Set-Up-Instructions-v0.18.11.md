@@ -60,8 +60,8 @@ should get
 ```
 export OLDATA="any place that you want to run the node"
 cd $OLDATA 
-wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json
-wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/config.toml
+wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/genesis.json
+wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/config.toml
 olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
 ```
 
