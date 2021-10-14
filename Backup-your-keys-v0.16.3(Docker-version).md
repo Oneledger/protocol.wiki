@@ -4,7 +4,7 @@
 
 > You want to backup your keys to a secure place, to avoid potential loss
 
-1. Go to your node folder
+1. Go to your node folder in your local host
 ```
 cd $OLDATA
 ls
