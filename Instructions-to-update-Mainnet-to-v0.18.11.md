@@ -1,7 +1,7 @@
 ## Summary
 This document explains how to update and setup an existing OneLedger node to latest version for the Mainnet.
 
-**If you run your node through docker**, follow [this](https://github.com/Oneledger/protocol/wiki/Instructions-to-update-to-Frankenstein-Mainnet-v0.18.11(Docker-version)).
+**If you run your node through docker**, follow [this](https://github.com/Oneledger/protocol/wiki/Instructions-to-update-to-Mainnet-v0.18.11(Docker-version)).
 
 ## Before update please kill olfullnode(v0.16.3) and take backup
 Please follow [this](https://github.com/Oneledger/protocol/wiki/How-to-Kill-the-Olfullnode-Process-and-Backup-Credentials-v0.16.3)
