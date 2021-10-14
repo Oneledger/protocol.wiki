@@ -48,7 +48,7 @@ sudo docker image rm IMAGE_ID
 ## Get the latest version of docker image
 
 ```
-sudo docker pull oneledgertech/frankenstein-mainnet:v0.18.11
+sudo docker pull oneledgertech/mainnet:v0.18.11
 ```
 List out docker images
 ```
@@ -56,8 +56,8 @@ sudo docker images
 ```
 The result will be similar to the below
 ```
-REPOSITORY                           TAG                  IMAGE ID            CREATED             SIZE
-oneledgertech/frankenstein-mainnet   v0.18.11             e20d8d1abd0a        20 hours ago        971MB
+REPOSITORY              TAG                  IMAGE ID            CREATED             SIZE
+oneledgertech/mainnet   v0.18.11             e20d8d1abd0a        20 hours ago        971MB
 ```
 
 
