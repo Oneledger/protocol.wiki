@@ -4,14 +4,14 @@
 
 [Set Up Instructions](Mainnet-Fullnode-Set-Up-Instructions-v0.18.11)
 
-[Instructions-to-update-Kratos-to-v0.16.3](Instructions-to-update-Kratos-to-v0.16.3)
+[Instructions-to-update-Mainnet-to-v0.18.11](Instructions-to-update-to-Mainnet-v0.18.11)
 
-[Account & Transfer](Kratos-Account-&-Transfer-Tutorial-v0.16.3)
+[Account & Transfer](Mainnet-Account-&-Transfer-Tutorial-v0.18.11)
 
-[Validator & Staking](Kratos-Validator-&-Staking-Tutorial-v0.16.3)
+[Validator & Staking](Mainnet-Validator-&-Staking-Tutorial-v0.18.11)
 
-[Validator & Block Rewards](Kratos-Validator-&-Block-Rewards-Tutorial-v0.16.3)
+[Validator & Block Rewards](Mainnet-Validator-&-Block-Rewards-Tutorial-v0.18.11)
 
-[RPC](Kratos-RPC-v0.16.3)
+[RPC](Mainnet-RPC-v0.18.11)
 
 [Contact Information](Contact-Information)
