@@ -123,8 +123,8 @@ cd $OLDATA
 ```
 Get the script and files
 ```
-wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/olclean-all.sh
-wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/priv_validator_state.json
+wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/olclean-all.sh
+wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/priv_validator_state.json
 ls
 ```
 You will have similar result as below:
