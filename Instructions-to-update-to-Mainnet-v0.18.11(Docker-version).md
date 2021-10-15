@@ -94,6 +94,9 @@ You should see similar as below:
 ```
 config.toml  consensus  consensus.log  nodedata
 ```
+```
+cp -r consensus/config/genesis.json .
+```
 
 3. Shutdown the node container
 ```
@@ -135,6 +138,7 @@ Restore the credentials
 cd $OLDATA
 rm olbackup/config/genesis.json
 mv olbackup/consensus .
+mv genesis.json consensus/config
 mv olbackup/nodedata .
 mv olbackup/keystore .
 rm -r olbackup
