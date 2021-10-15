@@ -80,12 +80,7 @@ add `export OLDATA=PATH_TO_MY_NODE_FOLDER` to the end of `~/.bashrc`
 source ~/.bashrc
 ```
 
-2. Run the docker image to start Mainnet Fullnode inside a docker container, IMAGE_ID can be found in the above result, use available port(in this case we are using 8000 port)
-```
-sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE_ID
-```
-
-Go into `$OLDATA` in host machine
+2. Go into `$OLDATA` in host machine
 ```
 cd $OLDATA
 ls
@@ -95,75 +90,10 @@ You should see similar as below:
 config.toml  consensus  consensus.log  nodedata
 ```
 ```
-cp -r consensus/config/genesis.json .
+rm $OLDATA/consensus/config/genesis.json && wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json -O $OLDATA/consensus/config/genesis.json
 ```
 
-3. Shutdown the node container
-```
-sudo docker ps
-```
-You will see similar to below:
-```
-CONTAINER ID        IMAGE                   COMMAND                  CREATED             STATUS              PORTS                                                              NAMES
-6e998b0454e9        e29e7560b874            "/usr/local/bin/full…"   10 seconds ago      Up 9 seconds        0.0.0.0:8000->80/tcp                                               strange_jackson
-```
-
-Shutdown the container, CONTAINER_ID is from result above
-```
-sudo docker stop CONTAINER_ID
-```
-
-And see the result again
-```
-sudo docker ps
-```
-The previous result should gone
-
-## Restore the credentials to the node
-
-1. Restore the credentials
-
-Go to $OLDATA
-```
-cd $OLDATA
-```
-Extract the backuped credentials to this folder:
-```
-tar -xvf PATH_TO_YOUR_BACKUP_FILE olbackup
-cd olbackup
-```
-
-Restore the credentials
-```
-cd $OLDATA
-rm olbackup/config/genesis.json
-mv olbackup/consensus .
-mv genesis.json consensus/config
-mv olbackup/nodedata .
-mv olbackup/keystore .
-rm -r olbackup
-ls
-```
-Result should be similar to below:
-```
-config.toml  consensus  keystore  nodedata
-```
-
-## Start node with restored credentials
-
-Get the node folder path as PATH_TO_MY_NODE_FOLDER
-```
-cd $OLDATA
-pwd
-```
-The result is PATH_TO_MY_NODE_FOLDER
-
-Set permission
-```
-sudo chmod -R 777 PATH_TO_MY_NODE_FOLDER
-```
-
-Start the node use IMAGE_ID and PATH_TO_MY_NODE_FOLDER from previous steps
+3. Start the node use IMAGE_ID and PATH_TO_MY_NODE_FOLDER from previous steps
 ```
 sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE_ID
 ```
