@@ -63,7 +63,7 @@ after this step, see if the files are there:
 cd PATH_TO_DESTINATION_FOLDER
 ls
 ```
-
+it will show the result similar to below: 
 ```
 consensus nodedata keystore
 ```
