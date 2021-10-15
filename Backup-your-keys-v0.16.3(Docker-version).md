@@ -41,8 +41,8 @@ cd $OLDATA
 ```
 
 ```
-sudo cp -r consensus/ ~/olbackup/consensus
-sudo cp -r nodedata/ ~/olbackup/nodedata
+sudo cp -r consensus/ ~/olbackup
+sudo cp -r nodedata/ ~/olbackup
 ```
 
 if there is `keystore` folder under `$OLDATA`:
