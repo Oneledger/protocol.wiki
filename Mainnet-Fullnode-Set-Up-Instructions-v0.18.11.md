@@ -76,7 +76,6 @@ p2p_address = "tcp://<your-internal-ip>:26601"
 # Address to advertise for incoming peers to connect to
 external_p2p_address = "tcp://<your-external-ip>:26601"
 ```
-
  
 7. Run the node
 
@@ -86,6 +85,7 @@ There are two ways to do this, either of them works
     olfullnode node --root $OLDATA >> $OLDATA/fullnode.log & 
     ```
 or
+  
   - Run the node in background
 
 1. Now run the olfullnode in the background by creating systemd service file.
