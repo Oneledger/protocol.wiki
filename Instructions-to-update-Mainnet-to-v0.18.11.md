@@ -81,13 +81,15 @@ Olfullnode version: v0.18.11-frankenstein+Fullnode
 ```
 
 ## Start the node
-> If your node is running in GCP image, please add `sudo` before `olfullnode`
+> If your node is running in your local machine
 
 1. You can start the node directly
 ```
-olfullnode node --root $OLDATA >> $OLDATA/fullnode.log &
+sudo olfullnode node --root $OLDATA >> $OLDATA/fullnode.log &
 ```
 or
+
+> If your node is running in GCP image, please add `sudo` before `olfullnode` and run the node in background
 
 1. Now run the olfullnode in the background by creating systemd service file.
 
