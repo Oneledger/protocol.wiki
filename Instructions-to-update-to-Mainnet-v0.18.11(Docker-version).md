@@ -73,15 +73,17 @@ You should see similar as below:
 ```
 config.toml  consensus  consensus.log  nodedata
 ```
+3. Now get the new genesis by running below command
+
 ```
 rm $OLDATA/consensus/config/genesis.json && wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json -O $OLDATA/consensus/config/genesis.json
 ```
 
-3. Start the node use IMAGE_ID and PATH_TO_MY_NODE_FOLDER (Ex: $OLDATA) from previous steps
+4. Start the node use IMAGE_ID and PATH_TO_MY_NODE_FOLDER (Ex: $OLDATA) from previous steps
 ```
 sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE_ID (Image id should be the Latest docker image oneledgertech/mainnet:v0.18.11 )
 ```
-List out docker container where our mainnet image is running
+5. List out docker container where our mainnet image is running
 ```
 sudo docker ps 
 ```
@@ -90,11 +92,11 @@ The result will be similar to the below
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                NAMES
 774007e59835        e20d8d1abd0a        "/usr/local/bin/full…"   9 seconds ago       Up 7 seconds        0.0.0.0:8000->80/tcp adoring_mendel
 ```
-Now connect to docker container, CONTAINER_ID can be found in the result above
+6. Now connect to docker container, CONTAINER_ID can be found in the result above
 ```
 sudo docker exec -it CONTAINER_ID bash
 ```
-Go to node folder inside container and check fullnode status
+7. Go to node folder inside container and check fullnode status
 ```
 cd $OLDATA
 olfullnode status
