@@ -49,34 +49,24 @@ cd $OLDATA
 ### 3.1 If your node is in a local machine
 
 ```
-cp -r consensus/config PATH_TO_DESTINATION_FOLDER/config
-cp -r nodedata/accounts.db PATH_TO_DESTINATION_FOLDER/accounts.db
+cp -r consensus/ PATH_TO_DESTINATION_FOLDER/
+cp -r nodedata/ PATH_TO_DESTINATION_FOLDER/
 ```
 
 If there is `keystore` folder under `$OLDATA`:
 
 ```
-cp -r keystore PATH_TO_DESTINATION_FOLDER
+cp -r keystore PATH_TO_DESTINATION_FOLDER/
 ```
 after this step, see if the files are there:
 ```
 cd PATH_TO_DESTINATION_FOLDER
 ls
 ```
-you will see a folder names `olbackup` in current folder, inside this `olbackup`, the file struture will be similar to below:
-```
-├── accounts.db
-├── config
-│   ├── addrbook.json
-│   ├── genesis.json
-│   ├── node_key.json
-│   ├── priv_validator_key.json
-│   └── priv_validator_key_ecdsa.json
-└── keystore
-    ├── OL_2020-09-11T17:39:36.888996000EDT_0lt2dfd011ba5e3c8186c76bec7dc09ca04d3d2bd59
-    └── ...
-```
 
+```
+consensus nodedata keystore
+```
 
 ### 3.2 If your node is in gcp
 
@@ -85,8 +75,8 @@ mkdir ~/olbackup
 ```
 
 ```
-sudo cp -r consensus/config ~/olbackup/config
-sudo cp -r nodedata/accounts.db ~/olbackup/accounts.db
+sudo cp -r consensus/ ~/olbackup/
+sudo cp -r nodedata/ ~/olbackup/
 ```
 
 if there is `keystore` folder under `$OLDATA`:
@@ -135,7 +125,7 @@ ls
 ```
 you will see similar to below
 ```
-accounts.db  config  keystore
+consensus nodedata  keystore
 ```
 
 finally download the backup file
@@ -148,20 +138,5 @@ pwd
 this will show the current path as `CURRENT_PATH` for example
 
 then find the setting button at top right corner, and click "Download File", then input `CURRENT_PATH/backup.tar`
-
-on your computer, double click/uncompress the file to any location, and check if the structure is similar to below:
-
-```
-├── accounts.db
-├── config
-│   ├── addrbook.json
-│   ├── genesis.json
-│   ├── node_key.json
-│   ├── priv_validator_key.json
-│   └── priv_validator_key_ecdsa.json
-└── keystore
-    ├── OL_2020-09-11T17:39:36.888996000EDT_0lt2dfd011ba5e3c8186c76bec7dc09ca04d3d2bd59
-    └── ...
-```
 
 4. keep your credential files in an offline secure place
