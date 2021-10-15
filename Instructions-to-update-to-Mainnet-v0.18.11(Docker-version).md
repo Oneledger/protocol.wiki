@@ -117,43 +117,8 @@ sudo docker ps
 The previous result should gone
 
 ## Restore the credentials to the node
-1. Clean the data
-```
-cd $OLDATA
-```
-Get the script and files
-```
-wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/olclean-all.sh
-wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/priv_validator_state.json
-ls
-```
-You will have similar result as below:
-```
-config.toml  consensus  consensus.log  nodedata  olclean-all.sh  priv_validator_state.json
-```
-Set the permission
-```
-sudo chmod +x olclean-all.sh
-```
-Run the script
-```
-sudo ./olclean-all.sh
-```
 
-```
-mv priv_validator_state.json consensus/data
-```
-
-```
-rm olclean-all.sh
-ls
-```
-You should see result similar to below:
-```
-config.toml  consensus  nodedata
-```
-
-2. Restore the credentials
+1. Restore the credentials
 
 Go to $OLDATA
 ```
@@ -165,24 +130,12 @@ tar -xvf PATH_TO_YOUR_BACKUP_FILE olbackup
 cd olbackup
 ```
 
-The file structure should be like this:
-```
-├── config
-│   ├── addrbook.json
-│   ├── genesis.json
-│   ├── node_key.json
-│   ├── priv_validator_key.json
-│   └── priv_validator_key_ecdsa.json
-└── keystore
-    ├── OL_2020-09-11T17:39:36.888996000EDT_0lt2dfd011ba5e3c8186c76bec7dc09ca04d3d2bd59
-    └── ...
-```
-
 Restore the credentials
 ```
 cd $OLDATA
 rm olbackup/config/genesis.json
-mv olbackup/config/* consensus/config
+mv olbackup/consensus .
+mv olbackup/nodedata .
 mv olbackup/keystore .
 rm -r olbackup
 ls
