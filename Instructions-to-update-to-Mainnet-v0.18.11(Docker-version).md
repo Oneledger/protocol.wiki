@@ -62,23 +62,7 @@ oneledgertech/mainnet   v0.18.11             e20d8d1abd0a        20 hours ago   
 
 
 ## Prepare the node
-1. Choose a folder on host machine to store node data
-
-Choose any folder u want to store node data: PATH_TO_MY_NODE_FOLDER
-
-**Make sure there is no special character in name/path of this folder**
-
-And give permission to that folder:
-```
-sudo chmod 777 PATH_TO_MY_NODE_FOLDER
-```
-
-Add PATH_TO_MY_NODE_FOLDER to environment variable as `$OLDATA`:
-
-add `export OLDATA=PATH_TO_MY_NODE_FOLDER` to the end of `~/.bashrc`
-```
-source ~/.bashrc
-```
+1. You have already backed up $OLDATA directory, keep it in a secure place
 
 2. Go into `$OLDATA` in host machine
 ```
@@ -93,12 +77,11 @@ config.toml  consensus  consensus.log  nodedata
 rm $OLDATA/consensus/config/genesis.json && wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json -O $OLDATA/consensus/config/genesis.json
 ```
 
-3. Start the node use IMAGE_ID and PATH_TO_MY_NODE_FOLDER from previous steps
+3. Start the node use IMAGE_ID and PATH_TO_MY_NODE_FOLDER (Ex: $OLDATA) from previous steps
 ```
-sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE_ID
+sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE_ID (Image id should be the Latest docker image oneledgertech/mainnet:v0.18.11 )
 ```
-
-List out docker container where our kratos image is running
+List out docker container where our mainnet image is running
 ```
 sudo docker ps 
 ```
