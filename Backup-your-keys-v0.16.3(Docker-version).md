@@ -41,8 +41,8 @@ cd $OLDATA
 ```
 
 ```
-sudo cp -r consensus/config ~/olbackup/config
-sudo cp -r nodedata/accounts.db ~/olbackup/accounts.db
+sudo cp -r consensus/ ~/olbackup/consensus
+sudo cp -r nodedata/ ~/olbackup/nodedata
 ```
 
 if there is `keystore` folder under `$OLDATA`:
@@ -91,20 +91,7 @@ ls
 ```
 you will see similar to below
 ```
-accounts.db  config  keystore
-```
-and check if the structure is similar to below:
-```
-├── accounts.db
-├── config
-│   ├── addrbook.json
-│   ├── genesis.json
-│   ├── node_key.json
-│   ├── priv_validator_key.json
-│   └── priv_validator_key_ecdsa.json
-└── keystore
-    ├── OL_2020-09-11T17:39:36.888996000EDT_0lt2dfd011ba5e3c8186c76bec7dc09ca04d3d2bd59
-    └── ...
+consensus  config  keystore
 ```
 
 4. keep your credential files in an offline secure place
