@@ -91,7 +91,7 @@ ls
 ```
 you will see similar to below
 ```
-consensus  config  keystore
+consensus  nodedata  keystore
 ```
 
 4. keep your credential files in an offline secure place
