@@ -83,10 +83,70 @@ Olfullnode version: v0.18.11-frankenstein+Fullnode
 ## Start the node
 > If your node is running in GCP image, please add `sudo` before `olfullnode`
 
+1. You can start the node directly
 ```
 olfullnode node --root $OLDATA >> $OLDATA/fullnode.log &
 ```
+or
 
+1. Now run the olfullnode in the background by creating systemd service file.
+
+```
+cd /etc/systemd/system
+```
+2. First run "which olfullnode" result will be "**/SOME_PATH/olfullnode**", Keep the result copied over to a notepad.
+
+3. Now run "which $OLDATA" you will get "**/SOME_PATH/**", Keep the result copied over to a notepad.
+
+4. Now create the service file.
+
+```
+sudo vi fullnode.service
+```
+5. Now press "i" it will go to insert mode. (add below content)
+
+```
+    [Unit]
+    Description=fullnode
+    Wants=network-online.target
+    After=network-online.target
+
+    [Service]
+    Type=simple
+    #User=alertmanager
+    #Group=alertmanager
+    ExecStart=/PATH/TO/olfullnode node --root /PATH/TO/OLDATA >> /PATH/TO/OLDATA/fullnode.log &
+
+    #Restart=on-failure
+
+    [Install]
+    WantedBy=multi-user.target
+```
+
+6. Replace `/PATH/TO/olfullnode` with "**/SOME_PATH/olfullnode**" and Replace `/PATH/TO/OLDATA` with "**/SOME_PATH/**" in the above file.
+
+7. press "Esc" , now press ":wq!" to save your file.
+
+8. Enable the service file
+
+```
+sudo systemctl enable fullnode.service
+```
+
+9. start the service file and check the process.
+```
+cd $OLDATA
+sudo service fullnode start
+olfullnode status
+```
+the result will be similar to below(ip and ports may be different, we are looking for `Looks all good`)
+```
+2020/12/09 14:39:42 Profiling listen to: [::]:32883
+RPC Port: 26604 on 10.142.0.3  ✓
+P2P Port: 26605 on 10.142.0.3  ✓
+SDK Port: 26606 on 10.142.0.3  ✓
+✓ Looks all good ✓
+```
 ## Validate node status
 > If your node is running in GCP image, please add `sudo` before `olclient`
 
