@@ -84,8 +84,7 @@ There are two ways to do this, either of them works
     ```
     olfullnode node --root $OLDATA >> $OLDATA/fullnode.log & 
     ```
-or
-  
+or 
   - Run the node in background
 
 1. Now run the olfullnode in the background by creating systemd service file.
