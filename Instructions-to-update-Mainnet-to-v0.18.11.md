@@ -13,7 +13,7 @@ Please follow [this](https://github.com/Oneledger/protocol/wiki/How-to-Kill-the-
 > If your node is running in GCP image, please add `sudo` before `rm`
 
 ```
-rm $OLDATA/consensus/config/genesis.json && cd $OLDATA/consensus/config && wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/genesis.json
+rm $OLDATA/consensus/config/genesis.json && cd $OLDATA/consensus/config && sudo wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/genesis.json
 ```
 
 2. Now delete the old binary files
