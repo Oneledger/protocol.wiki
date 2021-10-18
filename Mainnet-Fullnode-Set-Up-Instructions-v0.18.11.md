@@ -62,7 +62,8 @@ export OLDATA="any place that you want to run the node"
 cd $OLDATA 
 wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/genesis.json
 wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/config.toml
-olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./ 
+olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./
+rm $OLDATA/consensus/config/genesis.json && sudo wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/genesis.json -O $OLDATA/consensus/config/genesis.json
 ```
 
 6. P2P configuration
