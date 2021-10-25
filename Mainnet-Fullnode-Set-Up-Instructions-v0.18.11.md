@@ -259,7 +259,7 @@ node_name = "xxx"
 
 ### Docker Image
 
-Setup fullnode through docker please follow this [docker-setup](https://github.com/Oneledger/fullnode)
+Setup fullnode through docker please follow this [docker-setup](https://github.com/Oneledger/validator-deployment)
 
 ***
 
