@@ -156,6 +156,7 @@ The node will take some time to catch up to Mainnet current height, wait until t
 
 **⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
+9. After fullnode setup, Now to become validator please follow this [validator setup](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Staking-Tutorial-v0.18.11)
 
 ***
 
@@ -253,6 +254,8 @@ you will see similar to below:
 ```
 node_name = "xxx"
 ```
+7. After fullnode setup, Now to become validator please follow this [validator setup](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Staking-Tutorial-v0.18.11)
+
 
 ***
 
@@ -515,6 +518,7 @@ The node will take some time to catch up to Mainnet current height, wait until t
 
 **⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
+22. After fullnode setup, Now to become validator please follow this [validator setup](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Staking-Tutorial-v0.18.11)
 
 
 
