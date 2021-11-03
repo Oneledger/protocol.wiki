@@ -19,23 +19,19 @@ There are two ways to do this, either of them works
 ```
 cd $OLDATA
 olclient account add --name <your preferred name for memorisation>
-
 ```
 then input the password to protect the account.
-
 
 ### List your account on the node
 ```
 olclient list 
 ```
 
-
 ### Delete an account 
 ```
 olclient account delete --address <account address that you want to delete>
 ```
 then input the password for verification
-
 
 
 ### Get account private key(this command with reveal your private key)
