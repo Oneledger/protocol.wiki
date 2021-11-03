@@ -41,8 +41,9 @@ sudo cat $OLDATA/consensus/config/priv_validator_key.json
 
 You can choose a name for this account (Optional).
 ```
-olclient account add --password NEWPASSWORD --privkey "XXXXXX" --pubkey "XXXXXX" --name YOURACCOUNTNAME
+olclient account add --privkey "XXXXXX" --pubkey "XXXXXX" --name YOURACCOUNTNAME
 ```
+then input the password to protect your account
 
 ### 6. You should see under `keystore` folder a new file was created. Should look something like this:
 > OL_2020-10-15T10:19:43.607177297EDT_0lt1234536976ea8b19cff97ddbe286511a690dbcbf
