@@ -18,15 +18,10 @@ If your Fullnode is running in GCP image or Docker, please add `sudo` before `ol
 There are two ways to do this, either of them works
 ```
 cd $OLDATA
-olclient account add --name "your preferred name for memorisation"  
+olclient account add --name <your preferred name for memorisation>
 
 ```
 then input the password to protect the account.
-
-or 
-```
-olclient account add --name "your preferred name for memorisation" --password "your password"
-```
 
 
 ### List your account on the node
@@ -37,7 +32,7 @@ olclient list
 
 ### Delete an account 
 ```
-olclient account delete --address "account address that you want to delete"
+olclient account delete --address <account address that you want to delete>
 ```
 then input the password for verification
 
@@ -46,7 +41,7 @@ then input the password for verification
 ### Get account private key(this command with reveal your private key)
 ⚠️ Make a backup for your public key and private key is always recommended
 ```
-olclient account get --address "account address that you want to get private/public key"
+olclient account get --address <account address that you want to get private/public key>
 ```
 then input the password for verification
 
@@ -55,13 +50,13 @@ then input the password for verification
 
 ### Send 
 ```
-olclient send --party "your address without 0lt prefix" --counterparty "address you want to send token to without 0lt prefix" --amount "100" --fee 0.00000001 --currency OLT --password "your password"
-
+olclient send --party "your address without 0lt prefix" --counterparty "address you want to send token to without 0lt prefix" --amount "100" --fee 0.00000001 --currency OLT
 ```
+then input the password for verification
 
 
 ### Check Balance 
 ```
-olclient balance --address "the address you want to check without 0lt prefix"
+olclient balance --address <address you want to check without 0lt prefix>
 ```
 
