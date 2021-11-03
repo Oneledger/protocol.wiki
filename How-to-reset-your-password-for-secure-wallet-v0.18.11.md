@@ -33,9 +33,15 @@ Global Flags:<br />
 >      --root string   Set root directory (default "./")
 
 ### 5. Example of Creating a new Key file:
-You can choose a name for this account. (Optional)
+
+To get private and public keys
 ```
-olclient account add --password NEWPASSWORD --privkey XXXXXX --pubkey XXXXXX --name YOURACCOUNTNAME
+sudo cat $OLDATA/consensus/config/priv_validator_key.json
+```
+
+You can choose a name for this account (Optional).
+```
+olclient account add --password NEWPASSWORD --privkey "XXXXXX" --pubkey "XXXXXX" --name YOURACCOUNTNAME
 ```
 
 ### 6. You should see under `keystore` folder a new file was created. Should look something like this:
