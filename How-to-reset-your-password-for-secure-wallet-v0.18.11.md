@@ -41,7 +41,7 @@ sudo cat $OLDATA/consensus/config/priv_validator_key.json
 
 You can choose a name for this account (Optional).
 ```
-olclient account add --privkey "XXXXXX" --pubkey "XXXXXX" --name YOURACCOUNTNAME
+olclient account add --privkey "XXXXXX" --pubkey "XXXXXX" --name "YOURACCOUNTNAME"
 ```
 then input the password to protect your account
 
