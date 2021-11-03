@@ -32,7 +32,7 @@ Flags:<br />
 Global Flags:<br />
 >      --root string   Set root directory (default "./")
 
-### 5. Example of Creating a new Key file:
+### Example of Creating a new Key file:
 
 To get private and public keys
 ```
