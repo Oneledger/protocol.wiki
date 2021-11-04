@@ -15,7 +15,6 @@ If your Fullnode is running in GCP image or Docker, please add `sudo` before `ol
 ## Account management
 
 ### Create an account in secure wallet
-There are two ways to do this, either of them works
 ```
 cd $OLDATA
 olclient account add --name "your preferred name for memorisation"
