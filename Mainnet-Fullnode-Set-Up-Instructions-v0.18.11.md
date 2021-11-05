@@ -254,7 +254,16 @@ you will see similar to below:
 ```
 node_name = "xxx"
 ```
-7. After fullnode setup, Now to become validator please follow this [validator setup](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Staking-Tutorial-v0.18.11)
+
+7. After node is completely sync up with Mainnet current height, please run below commands to setup logrotation. This logrotation prevent your log file growing size and free up your disk space
+```
+cd $OLDATA && sudo wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/logrotate-setup/logrotate.sh && sudo chmod +x $OLDATA/logrotate.sh && sudo $OLDATA/logrotate.sh && sudo rm $OLDATA/logrotate.sh
+```
+```
+cd $OLDATA && sudo wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/logrotate-setup/clean_log_files.sh && sudo chmod +x $OLDATA/clean_log_files.sh && sudo $OLDATA/clean_log_files.sh
+```
+
+8. After fullnode setup, Now to become validator please follow this [validator setup](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Staking-Tutorial-v0.18.11)
 
 
 ***
