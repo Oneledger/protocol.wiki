@@ -91,8 +91,10 @@ Command to stake:
 
 ⚠️ The staking address in command does not include 0lt prefix
 ```
-olclient delegation stake --amount 500000 --address YourStakingAccountWithout0ltPrefix --password YourPassword
+olclient delegation stake --amount 500000 --address YourStakingAccountWithout0ltPrefix
 ```
+Please enter your password
+
 After the transaction is passed, we wait for 30 seconds to let the network update info.
 
 And we can check the result in validator set:
@@ -149,6 +151,8 @@ Command:
 ```
 olclient delegation status --address YourStakingAccountWithout0ltPrefix
 ```
+Please enter your password
+
 The result should be similar to the below
 ```
 I[2020-07-16T13:16:13Z] olclient:        Balance: 0.99996874 OLT
@@ -168,7 +172,7 @@ Let’s first unstake 0.1 Million OLT, after this we will no longer be an active
 
 Command:
 ```
-olclient delegation unstake --amount 100000 --address YourStakingAccountWithout0ltPrefix --password YourPassword
+olclient delegation unstake --amount 100000 --address YourStakingAccountWithout0ltPrefix
 ```
 After the transaction is passed, we wait for 30 seconds to let the network update info.
 
@@ -243,8 +247,10 @@ Let’s unstake again, this time we unstake all the rest of OLT that we have sta
 
 Command:
 ```
-olclient delegation unstake --amount 400000 --address YourStakingAccountWithout0ltPrefix --password YourPassword
+olclient delegation unstake --amount 400000 --address YourStakingAccountWithout0ltPrefix
 ```
+Please enter your password
+
 After the transaction is passed, we wait for 30 seconds to let the network update info.
 
 And we can check the result in validator set:
@@ -322,8 +328,10 @@ I[2020-07-17T13:16:13Z] olclient:        Pending matured amount: empty
 
 And we can run withdraw command:
 ```
-olclient delegation withdraw --amount 500000 --address YourStakingAccountWithout0ltPrefix --password YourPassword
+olclient delegation withdraw --amount 500000 --address YourStakingAccountWithout0ltPrefix
 ```
+Please enter your password
+
 After the transaction is passed, we wait for 30 seconds to let the network update info.
 
 And we can check the status
