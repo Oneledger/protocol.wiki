@@ -76,7 +76,7 @@ config.toml  consensus  consensus.log  nodedata
 3. Now get the new genesis by running below command
 
 ```
-sudo rm $OLDATA/consensus/config/genesis.json && wget https://raw.githubusercontent.com/Oneledger/kratos-genesis/master/genesis.json -O $OLDATA/consensus/config/genesis.json
+sudo rm $OLDATA/consensus/config/genesis.json && wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/genesis.json -O $OLDATA/consensus/config/genesis.json
 ```
 
 4. Start the node use IMAGE_ID and PATH_TO_MY_NODE_FOLDER (Ex: $OLDATA) from previous steps
