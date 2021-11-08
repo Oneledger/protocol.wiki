@@ -358,4 +358,4 @@ Address: YourStakingAccountWithout0ltPrefix    Balance: 500000.9998929 OLT
 The amount is back to the address.
 
 
-- After you become validator, please follow this for [Rewards](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Block-Rewards-Tutorial-v0.18.11) info
+> After you become validator, please follow this for [Rewards](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Block-Rewards-Tutorial-v0.18.11) info
