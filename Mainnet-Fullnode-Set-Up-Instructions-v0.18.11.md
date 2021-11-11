@@ -211,7 +211,7 @@ After configuration is done, run the nodes as introduced in step 7 and 8 above.
 ```
 * Choose the name from your OneLedger instance 
 * Choose a machine type with suggested configurations
-* You can choose a region which costs you less money and keep all other fields set to the default values
+* You can choose a zone which costs you less money and keep all other fields set to default values
 * Click Deploy
 ```
 
