@@ -40,9 +40,6 @@ Address hash is fully compatible as the generated address from the ed25519 has t
 
 * OLVM out of gas calculation;
 
-
-Not performed
-
 * load testing;
  
 
@@ -52,9 +49,11 @@ Not performed
 
 * speed of the transactions with the help of tendermint and it’s validators;
 
-* we could extended with own opcodes and functionality to create for example the bridge codes to the ether chain (like an idea);
+* we could extended with own opcodes and functionality to create for example the bridge codes to the ether chain;
 
 * to write an own logics without redeploying nodes;
 
-* always to be in sync with go-ethereum OLVM and apply a new features (or restrict);
+* always to be in sync with go-ethereum OLVM and apply a new features;
+
+* no nonce queue, it completely neglected, all management done by tendermint mempool by itself;
 
