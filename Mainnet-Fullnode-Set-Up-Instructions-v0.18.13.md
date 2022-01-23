@@ -18,8 +18,8 @@ sudo timedatectl set-timezone UTC
 ```
 2. Download the binaries
 ```
-wget https://github.com/Oneledger/protocol/releases/download/v0.18.11/olclient
-wget https://github.com/Oneledger/protocol/releases/download/v0.18.11/olfullnode
+wget https://github.com/Oneledger/protocol/releases/download/v0.18.13/olclient
+wget https://github.com/Oneledger/protocol/releases/download/v0.18.13/olfullnode
 chmod +x olclient
 chmod +x olfullnode
 ```
@@ -42,14 +42,14 @@ put these binaries under any place of your executable $PATH
 
 4. Verify the binary md5 
 ```
-md5sum olfullnode 
+md5sum olfullnode gives some similar output like this
 ```
 should get
 ```
  41a3a8210a2938c95bf91cf9489be1f7  olfullnode
 ```
 ```
-md5sum olclient 
+md5sum olclient gives some similar output like this
 ```
 should get 
 ```
@@ -156,7 +156,7 @@ The node will take some time to catch up to Mainnet current height, wait until t
 
 **⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
-9. After fullnode setup, Now to become validator please follow this [validator setup](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Staking-Tutorial-v0.18.11)
+9. After fullnode setup, Now to become validator please follow this [validator setup](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Staking-Tutorial-v0.18.13)
 
 ***
 
@@ -263,7 +263,7 @@ cd $OLDATA && sudo wget https://raw.githubusercontent.com/Oneledger/mainnet-gene
 cd $OLDATA && sudo wget https://raw.githubusercontent.com/Oneledger/mainnet-genesis/master/logrotate-setup/clean_log_files.sh && sudo chmod +x $OLDATA/clean_log_files.sh && sudo $OLDATA/clean_log_files.sh
 ```
 
-8. After fullnode setup, Now to become validator please follow this [validator setup](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Staking-Tutorial-v0.18.11)
+8. After fullnode setup, Now to become validator please follow this [validator setup](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Staking-Tutorial-v0.18.13)
 
 
 ***
@@ -487,7 +487,7 @@ metadata:
 spec:
   containers:
   - name: kratos-fullnode
-    image: oneledgertech/mainnet:v0.18.11
+    image: oneledgertech/mainnet:v0.18.13
     imagePullPolicy: "Always"
     volumeMounts:
     - mountPath: /home
@@ -527,7 +527,7 @@ The node will take some time to catch up to Mainnet current height, wait until t
 
 **⚠️Make sure these two heights are same or with only 1~2 block difference before you send Mainnet OLT token to any account on this node!**
 
-22. After fullnode setup, Now to become validator please follow this [validator setup](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Staking-Tutorial-v0.18.11)
+22. After fullnode setup, Now to become validator please follow this [validator setup](https://github.com/Oneledger/protocol/wiki/Mainnet-Validator-&-Staking-Tutorial-v0.18.13)
 
 
 
