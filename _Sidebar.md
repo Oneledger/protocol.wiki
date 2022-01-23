@@ -4,7 +4,7 @@
 
 [Set Up Instructions](Mainnet-Fullnode-Set-Up-Instructions-v0.18.13)
 
-[Instructions-to-update-Mainnet-to-v0.18.11](Instructions-to-update-to-Mainnet-v0.18.13)
+[Instructions-to-update-Mainnet-to-v0.18.13](Instructions-to-update-to-Mainnet-v0.18.13)
 
 [Account & Transfer](Mainnet-Account-&-Transfer-Tutorial-v0.18.13)
 
