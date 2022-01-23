@@ -48,7 +48,7 @@ sudo docker image rm IMAGE_ID
 ## Get the latest version of docker image
 
 ```
-sudo docker pull oneledgertech/mainnet:v0.18.11
+sudo docker pull oneledgertech/mainnet:v0.18.13
 ```
 List out docker images
 ```
@@ -57,7 +57,7 @@ sudo docker images
 The result will be similar to the below
 ```
 REPOSITORY              TAG                  IMAGE ID            CREATED             SIZE
-oneledgertech/mainnet   v0.18.11             e20d8d1abd0a        20 hours ago        971MB
+oneledgertech/mainnet   v0.18.13             e20d8d1abd0a        20 hours ago        971MB
 ```
 
 
@@ -81,7 +81,7 @@ sudo rm $OLDATA/consensus/config/genesis.json && wget https://raw.githubusercont
 
 4. Start the node use IMAGE_ID and PATH_TO_MY_NODE_FOLDER (Ex: $OLDATA) from previous steps
 ```
-sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE_ID (Image id should be the Latest docker image oneledgertech/mainnet:v0.18.11 )
+sudo docker run -d -p 8000:80 -v PATH_TO_MY_NODE_FOLDER:/home/node/go/data IMAGE_ID (Image id should be the Latest docker image oneledgertech/mainnet:v0.18.13 )
 ```
 5. List out docker container where our mainnet image is running
 ```
