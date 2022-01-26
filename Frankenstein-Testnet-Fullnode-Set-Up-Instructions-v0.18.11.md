@@ -170,21 +170,31 @@ After configuration is done, run the nodes as introduced in step 6 above.
 
 3. Now you are up and running. Click on SSH to run your node.
 
-4. Once the SSH Client is launched 
+4. Check the Fullnode service and check the status
 
 ```
-cd /opt/.olfullnode
-sudo mv genesis.json /opt/.olfullnode/data
-cd data
-sudo olfullnode init --genesis genesis.json --node_name "your preferred name" --root ./
+cd $OLDATA
 ```
-start the service file and check the status
 
 ```
-cd /opt/.olfullnode/data
-sudo service olfullnode start
 sudo olfullnode status
 ```
+the result should be similar to below:
+```
+2020/12/14 20:05:31 Profiling listen to: [::]:41721
+RPC Port: 26604 on 10.168.0.5  ✓
+P2P Port: 26605 on 10.168.0.5  ✓
+SDK Port: 26606 on 10.168.0.5  ✓
+✓ Looks all good ✓
+```
+
+5. Validate node status
+
+- Go to [Frankenstein explorer](https://frankenstein-explorer.oneledger.network/), check out the current block height
+- Use `sudo olclient validatorset` command to see the block height showing on this node
+
+The node will take some time to catch up to Testnet current height, wait until two heights are same or with only 1~2 block difference
+
 
 ### Docker Image
 
