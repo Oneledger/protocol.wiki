@@ -1,7 +1,7 @@
 ## Summary
 This document explains how to update config.toml for mainnet.
 
-## Before update please kill olfullnode.
+## Before update please kill olfullnode
 
 ## Update config.toml file
 
